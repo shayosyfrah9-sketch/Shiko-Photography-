@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build home.html (the gallery home page) from tools/home.src.html.
+"""Build gallery.html (the gallery page) from tools/home.src.html.
 
 The event list is read from the ROOMS block in index.html (the 3D village),
 so both versions of the site always show the same events and photos.
@@ -46,5 +46,5 @@ from PIL import Image
 im = Image.open(os.path.join(ROOT, "media/home/hero-fest-m.webp")).convert("RGB"); im.thumbnail((24, 40))
 buf = io.BytesIO(); im.save(buf, "WEBP", quality=40)
 out = tpl.replace("/*@DATA@*/[]", data).replace("@LQIP@", base64.b64encode(buf.getvalue()).decode())
-open(os.path.join(ROOT, "home.html"), "w", encoding="utf-8").write(out)
-print("home.html:", len(out.encode()), "bytes,", len(events), "events,", len(ids), "photos")
+open(os.path.join(ROOT, "gallery.html"), "w", encoding="utf-8").write(out)
+print("gallery.html:", len(out.encode()), "bytes,", len(events), "events,", len(ids), "photos")
