@@ -482,7 +482,7 @@ $("#form").addEventListener("submit",function(ev){
   if(!v("n")||!v("p")){ $("#err").textContent=t("errReq"); return; } $("#err").textContent="";
   var m=t("hi")+"\n"+t("kName")+": "+v("n")+"\n"+t("kPhone")+": "+v("p")+"\n"+t("kType")+": "+t("types")[chosen];
   if(v("d")) m+="\n"+t("kDate")+": "+v("d"); if(v("l")) m+="\n"+t("kPlace")+": "+v("l"); if(v("m")) m+="\n"+t("kMsg")+": "+v("m");
-  window.open(wa(m),"_blank","noopener");
+  var ln=document.createElement("a"); ln.href=wa(m); ln.target="_blank"; ln.rel="noopener"; document.body.appendChild(ln); ln.click(); ln.remove();
 });
 
 /* ---------- pages: #/cat and #/cat/event ---------- */
