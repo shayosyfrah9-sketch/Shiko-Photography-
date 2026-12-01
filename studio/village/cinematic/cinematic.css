@@ -1,0 +1,6 @@
+/* CINEMATIC PREVIEW: restrained typography for the village entrance only (experiment; v153 untouched) */
+body.v-entrance #hub .hinfo{gap:10px}
+body.v-entrance #hub .hinfo h2{font-weight:300;letter-spacing:.14em!important;text-transform:uppercase;font-size:clamp(26px,3vw,46px);text-shadow:0 1px 18px rgba(0,0,0,.55)}
+body.v-entrance #hub .hinfo p{font-size:13px;letter-spacing:.03em;color:rgba(244,243,239,.62);max-width:46ch}
+body.v-entrance #hub .hinfo small{letter-spacing:.5em;font-size:10px;opacity:.7}
+body.v-entrance #hub .hevents{opacity:.92}
