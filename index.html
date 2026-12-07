@@ -8147,7 +8147,7 @@ function mRoom(s){ var d=T[lang], m=$("mroom"), sc=$("mrSc"); roomSel=null;
   $("mrT").textContent=s.title; sc.innerHTML=""; var n=s.photos.length;
   var grid=document.createElement("div"); grid.className="mr-grid"; sc.appendChild(grid);
   s.photos.forEach(function(p,i){ var b=document.createElement("button"); b.type="button"; b.className="mr-t "+(p[1]==="v"?"v":"h");
-    var im=document.createElement("img"); im.alt=s.title+" "+(i+1); im.decoding="async"; im.loading=i<6?"eager":"lazy"; im.onload=function(){ im.classList.add("ok"); }; im.src=TH(p[0]);
+    var im=document.createElement("img"); im.alt=s.title+" "+(i+1); im.decoding="async"; im.loading=i<6?"eager":"lazy"; im.onload=function(){ im.classList.add("ok"); }; im.onerror=function(){ imgRetry(im,p[0]); }; im.src=TH(p[0]);
     b.appendChild(im); b.onclick=function(){ openLb(s,i); }; b.__a=(typeof ASP!=="undefined"&&ASP[p[0]])||(p[1]==="v"?2/3:1.5); grid.appendChild(b); });
   mLay(grid);
   var end=document.createElement("div"); end.className="mr-end";
@@ -8172,6 +8172,8 @@ function mClose(after,fast){ var m=$("mroom"); if(m.hidden) return; m.classList.
   $("mrX").onclick=function(){ mClose(); };
   addEventListener("keydown",function(e){ if(e.key==="Escape"&&window.__mroomOn&&$("book").hidden&&lb.hidden) mClose(); });
 })();
+/* a thumbnail that failed once (network blip) retries twice, then falls back to the full photo */
+function imgRetry(im,id){ var n=(+im.dataset.rt||0)+1; im.dataset.rt=n; if(n>3) return; setTimeout(function(){ im.src=(n<3?TH(id)+"?r="+n:"media/photos/"+id+".jpg"); },400*n); }
 var THUMBS=1; function TH(id){ return THUMBS?"media/th/"+id+".jpg":SM(id); }
 function cover(s){ if(s.cov) return s.cov; return s.photos&&s.photos.length?TH(s.photos[0][0]):""; }
 function card(img,num,title,meta,onClick,cls){
@@ -8281,7 +8283,7 @@ function galLayout(fresh){ var s=galSet; if(!s) return; var box=$("galGrid"), W=
   function flush(last){ if(!row.length) return; var hh=last?Math.min(Ht,(W-gap*(row.length-1))/sum):(W-gap*(row.length-1))/sum, r=document.createElement("div"); r.className="gal-row";
     row.forEach(function(it,j){ var w=Math.floor(it.a*hh), b=document.createElement("button"); b.type="button"; b.className="gi"; b.style.width=w+"px"; b.style.height=Math.round(hh)+"px"; b.style.setProperty("--d",(j*.07)+"s");
       b.setAttribute("data-n",String(it.k+1).padStart(2,"0")); b.setAttribute("aria-label",s.title+" "+(it.k+1));
-      var im=new Image(); im.alt=""; im.decoding="async"; im.loading=it.k<6?"eager":"lazy"; im.src=THUMBS?TH(it.id):SM(it.id); if(!THUMBS&&!ONE[it.id]) im.srcset=P+it.id+"-sm.jpg 900w, "+P+it.id+".jpg 2400w"; im.sizes=w+"px"; b.appendChild(im);
+      var im=new Image(); im.alt=""; im.decoding="async"; im.loading=it.k<6?"eager":"lazy"; im.onerror=function(){ imgRetry(im,it.id); }; im.src=THUMBS?TH(it.id):SM(it.id); if(!THUMBS&&!ONE[it.id]) im.srcset=P+it.id+"-sm.jpg 900w, "+P+it.id+".jpg 2400w"; im.sizes=w+"px"; b.appendChild(im);
       b.onclick=function(){ openLb(s,it.k); }; r.appendChild(b); if(galIO) galIO.observe(b); else b.classList.add("in"); });
     box.appendChild(r); row=[]; sum=0; }
   /* v133 (his ask: no empty gap at the end of a gallery): optimal row breaks so every row, the last one included, fills the full width */
