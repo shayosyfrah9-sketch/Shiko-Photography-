@@ -811,6 +811,33 @@ html[lang=he] .form label{letter-spacing:.04em;font-size:12.5px!important}
 @media (max-width:900px){.book{grid-template-columns:1fr!important;gap:48px!important}.form .row2{grid-template-columns:1fr!important}}
 .form input{height:34px!important}
 .form label>span{display:block;line-height:1.2}
+
+/* ================= BOOKING: split screen ================= */
+.bk{display:grid;grid-template-columns:1fr 1fr;min-height:100vh;margin-top:clamp(90px,10vw,150px);background:var(--paper)}
+.bk-img{position:relative;overflow:hidden;min-height:100vh}
+.bk-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 2.4s var(--ease)}
+.bk-img.in img{transform:none}
+.bk-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.72) 100%)}
+.bk-img.rv{clip-path:none!important;opacity:1!important;transform:none!important}
+.bk-cap{position:absolute;z-index:2;inset-inline:clamp(28px,4vw,64px);bottom:clamp(30px,5vw,64px);color:#fff;text-align:start}
+.bk-cap .lab{color:#e6d3b0!important}
+.bk-cap h2{color:#fff;margin:12px 0 0;font-size:clamp(32px,3.4vw,52px)!important}
+.bk-cap p{color:rgba(255,255,255,.8);font-size:15px;line-height:1.75;max-width:28em;margin:14px 0 0}
+.bk-cap .steps{margin:28px 0 0!important;display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.bk-cap .steps li{color:#fff!important;border-top:1px solid rgba(255,255,255,.28)!important;border-bottom:0!important;font-size:13px!important;padding:12px 0!important}
+.bk-cap .steps li:last-child{border-bottom:0!important}
+.bk-form{display:flex;flex-direction:column;justify-content:center;padding:clamp(40px,6vw,110px) clamp(28px,6vw,110px);text-align:start}
+.bk-form>.cam{width:34px;color:var(--gold)}
+.bk-form h3{font-weight:300;font-size:clamp(22px,2vw,30px);margin:16px 0 clamp(26px,3vw,44px);letter-spacing:-.005em}
+.bk-form .form{max-width:560px;gap:26px!important}
+.ty .tl{display:block;font-size:12.5px;color:var(--mute);margin-bottom:12px}
+.bk-form .btn-k{font-size:16px!important;padding:8px 0!important;margin-top:8px}
+.bk-wa{display:inline-flex;align-items:center;gap:10px;margin-top:34px;color:var(--mute);font-size:13px;letter-spacing:.06em;align-self:flex-start}
+.bk-wa .ico{width:18px;height:18px;color:#25d366}
+.bk-wa:hover{color:var(--ink)}
+@media (max-width:900px){.bk{grid-template-columns:1fr}.bk-img{min-height:88svh}.bk-cap .steps{grid-template-columns:1fr}.bk-form{padding:56px var(--pad) 70px}}
+.bk-img::after{background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.55) 62%,rgba(0,0,0,.85) 100%)!important}
+@media (max-width:900px){.bk-img{min-height:100svh}.bk-cap .steps{display:none}.bk-form .form,.bk-form .form .row2{gap:18px!important}}
 </style>
 </head>
 <body>
@@ -917,20 +944,24 @@ setTimeout(function(){d.classList.add("go");setTimeout(function(){d.remove();},1
   <a class="vw rv" href="#" data-world aria-label="Shiko world"><img src="media/home/village.webp" alt="" loading="lazy" decoding="async" width="750" height="1000"><b><span data-t="worldShort"></span><svg class="ico flip"><use href="#i-arr"/></svg></b></a>
 </div></section>
 
-<section class="tsec" id="book"><div class="tbg" aria-hidden="true"><div class="tst"><div class="tgrp"></div><div class="tvig"></div></div></div>
-  <div class="w"><div class="book">
-    <div class="rv">
+<section class="bk" id="book">
+  <div class="bk-img rv"><img src="media/home/book.webp" alt="" loading="lazy" decoding="async" width="1400" height="2100">
+    <div class="bk-cap">
       <span class="lab" data-t="bLab"></span>
       <h2 data-t="bTitle"></h2>
-      <p style="color:var(--mute);margin:22px 0 0;max-width:30em" data-t="bLead"></p>
+      <p data-t="bLead"></p>
       <ol class="steps"><li><span data-t="s1"></span></li><li><span data-t="s2"></span></li><li><span data-t="s3"></span></li><li><span data-t="s4"></span></li></ol>
     </div>
+  </div>
+  <div class="bk-form">
+    <span class="cam" data-cam></span>
+    <h3 data-t="bFormT"></h3>
     <form class="form rv" id="form" novalidate>
       <div class="row2">
         <label><span data-t="lName"></span><input name="n" autocomplete="name"></label>
         <label><span data-t="lPhone"></span><input name="p" type="tel" inputmode="tel" autocomplete="tel"></label>
       </div>
-      <div><label style="margin-bottom:10px"><span data-t="lType"></span></label><div class="chips" id="chips"></div></div>
+      <div class="ty"><span class="tl" data-t="lType"></span><div class="chips" id="chips"></div></div>
       <div class="row2">
         <label><span data-t="lDate"></span><input name="d" type="text" data-tp="dateP"></label>
         <label><span data-t="lPlace"></span><input name="l"></label>
@@ -939,8 +970,8 @@ setTimeout(function(){d.classList.add("go");setTimeout(function(){d.remove();},1
       <p class="err" id="err" aria-live="polite"></p>
       <button class="btn btn-k" type="submit"><svg class="ico"><use href="#i-wa"/></svg><span data-t="send"></span></button>
     </form>
+    <a class="bk-wa" href="#" data-wa><svg class="ico"><use href="#i-wa"/></svg><span>054-4351955</span></a>
   </div>
-</div>
 </section>
 </main>
 
@@ -999,7 +1030,7 @@ he:{h1:"רגעים אמיתיים. באנרגיה מלאה.",heroLead:"צילו�
  cd:{fest:"הרחבה, הצבעים והאנשים שעושים את הפסטיבל.",sport:"כדורגל, כדורסל וגלישה. אקשן, רגשות וחגיגות.",model:"פורטרטים בטבע ובאור אמיתי. רגעים שקטים, אנשים אמיתיים.",video:"השואוריל עולה בקרוב. כבר עכשיו אפשר להזמין צילום וידאו לאירוע, למותג או להפקה."},
  g:{football:"כדורגל",basketball:"כדורסל",surfing:"גלישה"},
  introLab:"הרגע המכריע",introQ:"אני מחפש את השנייה שבה הכול מתחבר: האור, התנועה והרגש. השנייה הזאת לא חוזרת, ולכן אני שם בשבילה.",
- fieldsLab:"תחומים",toTop:"חזרה למעלה",seeG:"לגלריות",fieldsT:"מה אני מצלם",fieldsP:"ארבעה עולמות, סגנון אחד. בחרו תחום ותיכנסו לאירועים.",
+ fieldsLab:"תחומים",bFormT:"ספרו לי על האירוע",toTop:"חזרה למעלה",seeG:"לגלריות",fieldsT:"מה אני מצלם",fieldsP:"ארבעה עולמות, סגנון אחד. בחרו תחום ותיכנסו לאירועים.",
  colLab:"גלריות",colT:"כל האירועים",colP:"כל אירוע הוא גלריה שלמה. גללו הצידה ולחצו כדי להיכנס.",all:"הכול",allIn:"כל",
  workLab:"נבחרות",workT:"עבודות נבחרות",workP:"תמונה אחת מכל רגע ששווה לזכור. לחצו להגדלה.",
  worldLab:"חוויה תלת־ממדית",worldT:"היכנסו לעולם של Shiko",worldP:"למי שרוצה לטייל: כפר שלם שבו כל תחום הוא בית וכל אירוע הוא חדר, עם מוזיקה ואווירה.",worldBtn:"כניסה לעולם",worldShort:"העולם של Shiko",world:"העולם של Shiko",
@@ -1017,7 +1048,7 @@ en:{h1:"Real moments. Full energy.",heroLead:"Festivals and parties, sport, port
  cd:{fest:"The floor, the colour and the people who make the festival.",sport:"Football, basketball and surfing. Action, emotion, celebration.",model:"Portraits in nature and real light. Quiet moments, real people.",video:"The showreel lands soon. Video for events, brands and productions can already be booked."},
  g:{football:"Football",basketball:"Basketball",surfing:"Surfing"},
  introLab:"The decisive moment",introQ:"I look for the second where everything connects: the light, the movement and the feeling. That second never comes back, so I'm there for it.",
- fieldsLab:"Fields",seeG:"View galleries",toTop:"Back to top",fieldsT:"What I shoot",fieldsP:"Four worlds, one style. Pick a field and step into the events.",
+ fieldsLab:"Fields",seeG:"View galleries",bFormT:"Tell me about your event",toTop:"Back to top",fieldsT:"What I shoot",fieldsP:"Four worlds, one style. Pick a field and step into the events.",
  colLab:"Galleries",colT:"All events",colP:"Every event is a complete gallery. Swipe sideways and tap to step in.",all:"All",allIn:"All of",
  workLab:"Selected",workT:"Selected work",workP:"One frame from every moment worth keeping. Tap to open.",
  worldLab:"3D experience",worldT:"Enter the world of Shiko",worldP:"For those who like to wander: a whole village where every field is a house and every event is a room, with music and atmosphere.",worldBtn:"Enter the world",worldShort:"The world of Shiko",world:"The world of Shiko",
@@ -1155,7 +1186,7 @@ function buildSel(){ var h=""; SELECTED.forEach(function(id,i){ if(PHOTO[id]) h+
     sec.addEventListener("pointermove",function(e){ mx=e.clientX/innerWidth-.5; my=e.clientY/innerHeight-.5;
       var f=$("#abFig img"); if(f&&sec.id==="about"){ f.style.setProperty("--ry",(mx*14).toFixed(2)+"deg"); f.style.setProperty("--rx",(-my*10).toFixed(2)+"deg"); } },{passive:true});
   }
-  if(!matchMedia("(prefers-reduced-motion:reduce)").matches){ setup($("#about"),0); setup($("#book"),Math.floor(pool.length/2)); }
+  if(!matchMedia("(prefers-reduced-motion:reduce)").matches){ setup($("#about"),0); }
 })();
 
 /* ---------- booking form ---------- */
@@ -1302,7 +1333,7 @@ window.paintCams=paintCams; function paintCams(root){ (root||document).querySele
 function camClick(el){ if(!el) return; el.classList.remove("clk"); void el.offsetWidth; el.classList.add("clk"); }
 paintCams();
 (function(){ var io=new IntersectionObserver(function(es){ es.forEach(function(x){ if(x.isIntersecting){ camClick(x.target); io.unobserve(x.target); } }); },{threshold:.8});
-  document.querySelectorAll(".shead .cam,.ftcam .cam").forEach(function(e){ io.observe(e); });
+  document.querySelectorAll(".shead .cam,.ftcam .cam,.bk-form .cam").forEach(function(e){ io.observe(e); });
   document.querySelectorAll(".logo").forEach(function(l){ l.addEventListener("mouseenter",function(){ camClick(l); }); });
   $("#ftcam").addEventListener("click",function(){ camClick(this.querySelector(".cam")); setTimeout(function(){ scrollTo({top:0,behavior:"smooth"}); },320); });
   var it=$("#intro .cam"); if(it) setTimeout(function(){ camClick(it); },780);
