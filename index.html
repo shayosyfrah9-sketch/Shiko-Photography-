@@ -1113,7 +1113,7 @@ function buildFields(){
   observe();
 }
 function vthumb(e){ var id=coverId(e,true); return e.r[e.p.indexOf(id)]<1? TH+id+".jpg" : HM+"ev-"+e.id+".webp"; }
-function card(e,k){ return '<a class="card rv" style="--i:'+Math.min(k||0,5)+'" href="#/'+e.c+'/'+e.id+'"><div class="im"><img src="'+vthumb(e)+'" alt="" loading="lazy" decoding="async"></div><div class="cp"><h4>'+esc(e.t)+'</h4><div class="m">'+meta(e)+'</div></div></a>'; }
+function card(e,k){ return '<a class="card rv" style="--i:'+Math.min(k||0,5)+'" href="#/'+e.c+'/'+e.id+'"><div class="im"><img src="'+vthumb(e)+'" alt="" loading="lazy" decoding="async"></div><div class="cp"><h4>'+esc(e.t.replace(/\s*Portraits$/i,""))+'</h4><div class="m">'+meta(e)+'</div></div></a>'; }
 function buildCols(){
   $("#strips").innerHTML=CATS.filter(function(c){ return evOf(c).length; }).map(function(c,i){
     var ev=evOf(c);
@@ -1174,7 +1174,7 @@ $("#form").addEventListener("submit",function(ev){
 
 /* ---------- pages: #/cat and #/cat/event ---------- */
 var pg=$("#pg"), pbar=$("#pbar"), curRoute="", lastScroll=0, hasCover=false;
-function evCard(e){ return '<a class="col rv" href="#/'+e.c+'/'+e.id+'"><div class="im"><img src="'+HM+'ev-'+e.id+'.webp" alt="" loading="lazy" decoding="async" width="960" height="640"></div><h4>'+esc(e.t)+'</h4><div class="m">'+e.p.length+' '+t("photos")+'</div></a>'; }
+function evCard(e){ return '<a class="col rv" href="#/'+e.c+'/'+e.id+'"><div class="im"><img src="'+HM+'ev-'+e.id+'.webp" alt="" loading="lazy" decoding="async" width="960" height="640"></div><h4>'+esc(e.t.replace(/\s*Portraits$/i,""))+'</h4><div class="m">'+e.p.length+' '+t("photos")+'</div></a>'; }
 function catPage(c){
   var ev=evOf(c), h='<div class="w ctop"><span class="lab">'+(ev.length? ev.length+" "+t("events")+" · "+count(c)+" "+t("photos") : t("soon"))+'</span><h1>'+esc(t("c")[c])+'</h1><p class="sub">'+esc(t("cd")[c])+'</p>';
   if(!ev.length){ h+='<div class="soon"><span class="lab">'+t("soon")+'</span><h3 style="font-size:clamp(26px,3vw,40px);margin:12px 0 14px">'+esc(t("like"))+'</h3><p>'+esc(t("cd").video)+'</p><a class="btn btn-k" target="_blank" rel="noopener" href="'+wa(t("waHi"))+'">'+SVG("i-wa")+'<span>'+t("bookWa")+'</span></a></div>'; }
