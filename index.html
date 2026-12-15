@@ -681,6 +681,19 @@ footer .big{font-size:clamp(24px,2.6vw,38px)!important;font-weight:300}
 /* tunnel: keep photos at the edges, text area clean */
 .tvig{background:radial-gradient(ellipse 66% 62% at 50% 50%,rgba(247,244,239,.97) 0,rgba(247,244,239,.9) 55%,rgba(247,244,239,0) 100%),linear-gradient(180deg,var(--paper) 0,transparent 18%,transparent 82%,var(--paper) 100%)!important}
 @media (max-width:800px){.tvig{background:rgba(247,244,239,.9)!important}}
+
+/* event-name line on a deep, luxurious band */
+.mqw{background:#141312;margin-block:0;padding-block:0}
+.mq{border:0!important}
+.mq div{padding:26px 0!important}
+.mq span,.mq span:nth-child(4n+1){color:#f3eee6!important}
+.mq span:nth-child(4n+3){color:#8f877b!important}
+.mq i{color:var(--gold)!important}
+.mqh{margin-bottom:22px}
+/* floating WhatsApp: just the icon, no box */
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.fwa{background:transparent!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;width:58px;height:58px;padding:0!important;justify-content:center}
+.fwa .ico{width:46px!important;height:46px!important;color:#25d366!important;filter:drop-shadow(0 4px 10px rgba(0,0,0,.28))}
 </style>
 </head>
 <body>
@@ -766,7 +779,6 @@ setTimeout(function(){d.classList.add("go");setTimeout(function(){d.remove();},1
       <h2 data-t="abT"></h2>
       <p class="q" data-t="introQ"></p>
       <p class="lead" data-t="abLead"></p>
-      <div class="sig" id="stats"></div>
       <a class="lnk" style="margin-top:30px" href="#book"><span data-t="abCta"></span><svg class="ico flip"><use href="#i-arr"/></svg></a>
     </div>
   </div>
@@ -831,7 +843,7 @@ setTimeout(function(){d.classList.add("go");setTimeout(function(){d.remove();},1
   </div>
 </footer>
 
-<a class="fwa" id="fwa" href="#" data-wa><svg class="ico"><use href="#i-wa"/></svg><span data-t="bookShort"></span></a>
+<a class="fwa" id="fwa" href="#" data-wa><svg class="ico"><use href="#i-wa"/></svg><span class="sr" data-t="bookShort"></span></a>
 
 <div class="pg" id="pg"></div>
 <div class="pbar w" id="pbar">
@@ -916,7 +928,7 @@ EV.forEach(function(e){ BYID[e.id]=e; e.p.forEach(function(p,i){ PHOTO[p]={e:e,o
 function evOf(c){ return EV.filter(function(e){ return e.c===c; }); }
 function count(c){ return evOf(c).reduce(function(n,e){ return n+e.p.length; },0); }
 function SVG(id,cl){ return '<svg class="ico'+(cl?" "+cl:"")+'"><use href="#'+id+'"/></svg>'; }
-function meta(e){ return "<bdi>"+esc(e.c==="sport"&&e.g? t("g")[e.g] : t("c")[e.c])+"</bdi> · <bdi>"+e.p.length+" "+t("photos")+"</bdi>"; }
+function meta(e){ return "<bdi>"+esc(e.c==="sport"&&e.g? t("g")[e.g] : t("c")[e.c])+"</bdi>"; }
 var toastT=0;
 function toast(s){ var n=$("#toast"); n.textContent=s; n.classList.add("on"); clearTimeout(toastT); toastT=setTimeout(function(){ n.classList.remove("on"); },2200); }
 function share(url,title){
@@ -973,7 +985,6 @@ document.addEventListener("visibilitychange",function(){ clearTimeout(stimer); i
 /* ---------- home sections ---------- */
 function buildStats(){
   var n=EV.reduce(function(a,e){ return a+e.p.length; },0);
-  $("#stats").innerHTML='<div><b>'+EV.length+'</b><span>'+t("stE")+'</span></div><div><b>'+n+'</b><span>'+t("stP")+'</span></div><div><b>4</b><span>'+t("stF")+'</span></div>';
 }
 function buildFields(){
   $("#flds").innerHTML=CATS.map(function(c,i){
