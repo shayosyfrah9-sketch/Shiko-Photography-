@@ -870,6 +870,50 @@ footer .bot{padding-top:20px!important}
 footer .bot{border-top:1px solid rgba(246,244,239,.14);padding-top:22px!important}
 .ftcam{margin-bottom:22px!important}
 #work.sec{padding-bottom:0!important}#strips>*:last-child{margin-bottom:0!important}
+
+/* 12-15 round 3 */
+#about.tsec{padding-bottom:clamp(30px,4vw,60px)!important}
+#work.sec{padding-top:clamp(36px,4vw,64px)!important}
+#work .shead p{display:none}
+#work .shead{margin-bottom:clamp(20px,2.5vw,36px)!important}
+.strip-s{margin-top:clamp(30px,4vw,56px)!important}
+.strip-s:first-child{margin-top:0!important}
+/* stable cards: no reveal motion, move only sideways */
+.row .card.rv,.row .card.rv .im,.row .card.rv .im img,.strip-s.rv{opacity:1!important;transform:none!important;clip-path:none!important;transition:none!important}
+.row{overscroll-behavior-x:contain;scroll-snap-type:x mandatory;align-items:flex-start}
+.card{width:clamp(220px,22vw,340px)!important;scroll-snap-align:start}
+@media (max-width:700px){.card{width:62vw!important}}
+.card .im{aspect-ratio:4/5;border-radius:0!important;outline:1px solid rgba(255,255,255,.28);outline-offset:-10px}
+.card .im::after{display:none!important}
+.card .cp{position:static!important;padding:14px 0 0!important;display:flex;flex-direction:column;gap:6px;text-align:start}
+.card h4{color:var(--ink)!important;text-shadow:none!important;font-weight:300!important;font-size:clamp(17px,1.4vw,21px)!important;letter-spacing:.01em}
+.card .m{color:var(--gold)!important;font-size:10.5px!important;letter-spacing:.24em;text-transform:uppercase;order:-1;margin:0!important}
+html[lang=he] .card .m{letter-spacing:.12em;font-size:11.5px!important}
+.card .cp::after{content:"";width:22px;height:1px;background:var(--gold);margin-top:6px;transition:width .6s var(--ease)}
+@media (hover:hover){.card img{transition:transform 1.6s var(--ease)!important}.card:hover img{transform:scale(1.04)!important}.card:hover .cp::after{width:56px}}
+.card.all{aspect-ratio:4/5;border:1px solid var(--line)!important;font-weight:300}
+/* sentence booking form */
+.mlf{display:block!important;max-width:620px}
+.ml{font-size:clamp(20px,1.9vw,27px);font-weight:300;line-height:2.15;color:var(--ink);margin:0}
+.ml input{display:inline-block;height:auto!important;font:inherit!important;font-size:inherit!important;color:var(--ink);background:none;border:0;border-bottom:1px solid rgba(27,26,24,.35)!important;padding:0 2px!important;margin:0 4px;max-width:100%;text-align:center!important;line-height:1.3;border-radius:0}
+.ml input::placeholder{color:#b9ad9a;font-weight:300}
+.ml input:focus{outline:0;border-bottom-color:var(--gold)!important}
+.ml .chips{display:inline!important}
+.ml .chips button{display:inline;background:none!important;border:0!important;padding:0 2px!important;font:inherit!important;font-size:inherit!important;color:#b9ad9a!important;cursor:pointer;border-bottom:1px solid transparent!important;border-radius:0!important;transition:color .3s}
+.ml .chips button[aria-pressed=true]{color:var(--ink)!important;border-bottom-color:var(--gold)!important}
+.ml .chips i{font-style:normal;color:#d6cdbf;margin:0 4px}
+.mlm{display:block;margin-top:26px}
+.mlm>span{font-size:12px;color:var(--mute);letter-spacing:.08em}
+.mlm textarea{display:block;width:100%;height:56px!important;font-size:16px!important;background:none;border:0;border-bottom:1px solid rgba(27,26,24,.22)!important;resize:none;padding:8px 0!important}
+.mlf .btn-k{margin-top:26px!important}
+.bk-form h3{font-size:clamp(13px,1vw,14px)!important;letter-spacing:.24em;color:var(--gold);font-weight:400;text-transform:uppercase;margin:14px 0 22px!important}
+html[lang=he] .bk-form h3{letter-spacing:.1em}
+@media (max-width:900px){.ml{font-size:20px;line-height:2.1}}
+.ml input{width:auto!important;min-width:0!important}
+.ml input[name=n]{width:6.5em!important}.ml input[name=d]{width:4.6em!important}.ml input[name=l]{width:5.4em!important}.ml input[name=p]{width:6.6em!important}
+.row .card .m{display:none!important}
+#work .shead .cam{display:none}
+#about.tsec{padding-bottom:clamp(20px,3vw,44px)!important}
 </style>
 </head>
 <body>
@@ -965,7 +1009,7 @@ setTimeout(function(){d.classList.add("go");setTimeout(function(){d.remove();},1
 </section>
 
 <section class="bk" id="book">
-  <div class="bk-img rv"><img src="media/home/book.webp" alt="" loading="lazy" decoding="async" width="1400" height="2100">
+  <div class="bk-img rv"><img src="media/home/book.webp" alt="" loading="lazy" decoding="async" width="1600" height="2400">
     <div class="bk-cap">
       <span class="lab" data-t="bLab"></span>
       <h2 data-t="bTitle"></h2>
@@ -976,17 +1020,14 @@ setTimeout(function(){d.classList.add("go");setTimeout(function(){d.remove();},1
   <div class="bk-form">
     <span class="cam" data-cam></span>
     <h3 data-t="bFormT"></h3>
-    <form class="form rv" id="form" novalidate>
-      <div class="row2">
-        <label><span data-t="lName"></span><input name="n" autocomplete="name"></label>
-        <label><span data-t="lPhone"></span><input name="p" type="tel" inputmode="tel" autocomplete="tel"></label>
-      </div>
-      <div class="ty"><span class="tl" data-t="lType"></span><div class="chips" id="chips"></div></div>
-      <div class="row2">
-        <label><span data-t="lDate"></span><input name="d" type="text" data-tp="dateP"></label>
-        <label><span data-t="lPlace"></span><input name="l"></label>
-      </div>
-      <label><span data-t="lMsg"></span><textarea name="m"></textarea></label>
+    <form class="form mlf" id="form" novalidate>
+      <p class="ml">
+        <span data-t="m1"></span> <input name="n" autocomplete="name" data-tp="pName" size="9">
+        <span data-t="m2"></span><span class="chips" id="chips"></span><span data-t="m3"></span>
+        <input name="d" type="text" data-tp="dateP" size="7"> <span data-t="m4"></span> <input name="l" data-tp="pPlace" size="8"><span>.</span>
+        <span data-t="m5"></span> <input name="p" type="tel" inputmode="tel" autocomplete="tel" data-tp="pPhone" size="10"><span>.</span>
+      </p>
+      <label class="mlm"><span data-t="lMsg"></span><textarea name="m" rows="2"></textarea></label>
       <p class="err" id="err" aria-live="polite"></p>
       <button class="btn btn-k" type="submit"><svg class="ico"><use href="#i-wa"/></svg><span data-t="send"></span></button>
     </form>
@@ -1053,8 +1094,8 @@ he:{h1:"רגעים אמיתיים. באנרגיה מלאה.",heroLead:"צילו�
  stE:"אירועים",stP:"תמונות",stF:"תחומים",
  bLab:"הזמנות",bTitle:"בואו נצלם",bLead:"הרגעים הכי טובים קורים פעם אחת. ספרו לי מה אתם מתכננים, פסטיבל, משחק, בוק או וידאו, ואחזור אליכם עם הצעה שמותאמת בדיוק לכם.",
  s1:"שולחים לי הודעה בוואטסאפ עם התאריך, המקום וסוג האירוע.",s2:"מתאמים יחד את הסגנון, הזמנים ומה הכי חשוב לכם.",s3:"יום הצילום: אני שם בשביל הרגעים, ואתם נהנים מהאירוע.",s4:"מקבלים גלריה אונליין מעוצבת, מוכנה לשיתוף ולהורדה.",shotAt:"אירועים שצילמתי",cview:"צפייה",p1:"צילום שמרגיש את האנרגיה, את הצבעים ואת האנשים, לא רק מתעד.",p2:"כל התמונות בגלריה מקוונת מעוצבת, מוכנה לשיתוף ולהורדה.",p3:"מדברים ישירות איתי בוואטסאפ, בלי טפסים מסובכים ובלי מתווכים.",
- lName:"שם",lPhone:"טלפון",lType:"מה מצלמים?",lDate:"תאריך",dateP:"למשל 12.03",lPlace:"מיקום",lMsg:"פרטים נוספים",send:"שליחה בוואטסאפ",
- types:["מסיבה / פסטיבל","ספורט","פורטרט / בוק","וידאו"],errReq:"כדי שאוכל לחזור אליך, מלא שם וטלפון.",hi:"היי שיקו, אשמח לפרטים על צילום",kName:"שם",kPhone:"טלפון",kType:"סוג",kDate:"תאריך",kPlace:"מיקום",kMsg:"פרטים",
+ lName:"שם",lPhone:"טלפון",lType:"מה מצלמים?",lDate:"תאריך",dateP:"תאריך",lPlace:"מיקום",lMsg:"פרטים נוספים",send:"שליחה בוואטסאפ",
+ types:["מסיבה / פסטיבל","ספורט","פורטרט / בוק","וידאו"],typesS:["פסטיבל","ספורט","פורטרט","וידאו"],m1:"היי שיקו, קוראים לי",m2:"ואני מחפש/ת צלם ל",m3:". האירוע ב־",m4:"ב",m5:"אפשר לחזור אליי ב־",pName:"השם שלך",pPlace:"מיקום",pPhone:"טלפון",errReq:"כדי שאוכל לחזור אליך, מלא שם וטלפון.",hi:"היי שיקו, אשמח לפרטים על צילום",kName:"שם",kPhone:"טלפון",kType:"סוג",kDate:"תאריך",kPlace:"מיקום",kMsg:"פרטים",
  ftBig:"יש לכם אירוע? בואו נדבר.",
  home:"בית",events:"אירועים",photos:"תמונות",full:"לגלריה המלאה",view:"לצפייה בגלריה",soon:"בקרוב",like:"רוצים צילום כזה?",likeT:"רוצים גלריה כזאת מהאירוע שלכם?",next:"האירוע הבא",back:"חזרה",share:"שיתוף",copied:"הקישור הועתק",fromEv:"מתוך",matcha:"הגלריות מוגשות ב־Matcha",waHi:"היי שיקו, ראיתי את האתר ואשמח לפרטים על צילום",waEv:"היי שיקו, ראיתי את הגלריה של {e} ואשמח לפרטים על צילום דומה"},
 en:{h1:"Real moments. Full energy.",heroLead:"Festivals and parties, sport, portraits and video. Moments that happen once, in photos that stay.",bookWa:"Book on WhatsApp",bookShort:"Book",seeWork:"View galleries",scroll:"Scroll",
@@ -1071,8 +1112,8 @@ en:{h1:"Real moments. Full energy.",heroLead:"Festivals and parties, sport, port
  stE:"Events",stP:"Photos",stF:"Fields",
  bLab:"Booking",bTitle:"Let's shoot",bLead:"The best moments happen once. Tell me what you're planning, a festival, a game, a model book or video, and I'll get back to you with an offer built around it.",
  s1:"Send me a WhatsApp with the date, the place and the kind of event.",s2:"We agree on the style, the timing and what matters most to you.",s3:"Shoot day: I'm there for the moments, you enjoy the event.",s4:"You get a designed online gallery, ready to share and download.",shotAt:"Events I've shot",cview:"View",p1:"Photos that carry the energy, the colour and the people, not just a record.",p2:"Every shot in a designed online gallery, ready to share and download.",p3:"You talk to me directly on WhatsApp. No complicated forms, no middlemen.",
- lName:"Name",lPhone:"Phone",lType:"What are we shooting?",lDate:"Date",dateP:"e.g. 12.03",lPlace:"Location",lMsg:"More details",send:"Send on WhatsApp",
- types:["Party / festival","Sport","Portrait / book","Video"],errReq:"Add your name and phone so I can get back to you.",hi:"Hi Shiko, I'd like details about a shoot",kName:"Name",kPhone:"Phone",kType:"Type",kDate:"Date",kPlace:"Location",kMsg:"Details",
+ lName:"Name",lPhone:"Phone",lType:"What are we shooting?",lDate:"Date",dateP:"date",lPlace:"Location",lMsg:"More details",send:"Send on WhatsApp",
+ types:["Party / festival","Sport","Portrait / book","Video"],typesS:["festival","sport","portrait","video"],m1:"Hi Shiko, my name is",m2:"and I'm looking for a photographer for a",m3:". The event is on",m4:"in",m5:"You can reach me at",pName:"your name",pPlace:"location",pPhone:"phone",errReq:"Add your name and phone so I can get back to you.",hi:"Hi Shiko, I'd like details about a shoot",kName:"Name",kPhone:"Phone",kType:"Type",kDate:"Date",kPlace:"Location",kMsg:"Details",
  ftBig:"Got an event? Let's talk.",
  home:"Home",events:"events",photos:"photos",full:"Full gallery",view:"View gallery",soon:"Coming soon",like:"Want a shoot like this?",likeT:"Want a gallery like this from your event?",next:"Next event",back:"Back",share:"Share",copied:"Link copied",fromEv:"From",matcha:"Galleries served by Matcha",waHi:"Hi Shiko, I saw your site and I'd like details about a shoot",waEv:"Hi Shiko, I saw the {e} gallery and I'd like details about a similar shoot"}
 };
@@ -1208,7 +1249,7 @@ function buildSel(){ var h=""; SELECTED.forEach(function(id,i){ if(PHOTO[id]) h+
 /* ---------- booking form ---------- */
 var chosen=0;
 function buildChips(){
-  $("#chips").innerHTML=t("types").map(function(s,i){ return '<button type="button" aria-pressed="'+(i===chosen)+'" data-c="'+i+'">'+esc(s)+'</button>'; }).join("");
+  $("#chips").innerHTML=t("types").map(function(s,i){ return '<button type="button" aria-pressed="'+(i===chosen)+'" data-c="'+i+'">'+esc(t("typesS")[i])+'</button>'; }).join('<i>/</i>');
   $$("#chips button").forEach(function(b){ b.addEventListener("click",function(){ chosen=+b.dataset.c; $$("#chips button").forEach(function(x){ x.setAttribute("aria-pressed",x===b); }); }); });
 }
 $("#form").addEventListener("submit",function(ev){
