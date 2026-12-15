@@ -780,6 +780,37 @@ footer .btn,footer .btn-l{color:#f3eee6!important}
 .form .btn-k{width:auto!important;justify-self:start}
 .btn,.pl{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 #book .tvig{background:radial-gradient(ellipse 90% 78% at 50% 50%,rgba(247,244,239,.98) 0,rgba(247,244,239,.94) 60%,rgba(247,244,239,0) 100%),linear-gradient(180deg,var(--paper) 0,transparent 16%,transparent 84%,var(--paper) 100%)!important}
+
+/* ================= headings flush to the reading side (right in Hebrew) ================= */
+.shead{align-items:flex-start!important;text-align:start!important}
+.shead>div{align-items:flex-start!important}
+.shead .cam{margin-top:14px}
+/* ================= BOOKING, redesigned ================= */
+#book .tvig{background:rgba(247,244,239,.95)!important}
+.book{grid-template-columns:minmax(0,5fr) minmax(0,7fr)!important;gap:clamp(40px,8vw,140px)!important;align-items:start}
+.book>div:first-child{text-align:start}
+.book h2{margin:14px 0 0}
+.book>div:first-child>p{font-size:15px!important;line-height:1.8!important;max-width:26em!important;margin-top:18px!important}
+.steps{margin-top:44px!important;counter-reset:none;padding:0;list-style:none}
+.steps li{display:flex!important;align-items:baseline;gap:16px;padding:15px 0!important;font-size:14px!important;line-height:1.6;border-top:1px solid var(--line)!important;border-bottom:0!important;color:var(--ink)!important}
+.steps li:last-child{border-bottom:1px solid var(--line)!important}
+.steps li::before{content:"";flex:0 0 6px;height:6px;border-radius:50%;background:var(--gold);transform:translateY(-2px)}
+.form{gap:30px!important;padding:0!important;text-align:start}
+.form .row2{gap:30px!important}
+.form label{gap:4px!important;font-size:11px!important;letter-spacing:.12em;color:var(--mute)!important}
+html[lang=he] .form label{letter-spacing:.04em;font-size:12.5px!important}
+.form input,.form textarea{height:42px!important;font-size:16px!important;padding:0!important;text-align:start;border-bottom:1px solid rgba(27,26,24,.22)!important;transition:border-color .3s}
+.form textarea{height:78px!important;padding-top:10px!important;resize:none}
+.form input::placeholder,.form textarea::placeholder{color:#b9b2a7}
+.form input:focus,.form textarea:focus{border-bottom-color:var(--ink)!important}
+.form>div>label{margin-bottom:12px!important}
+.chips{justify-content:flex-start;flex-wrap:wrap}
+.chips button{font-size:15px!important}
+.form .btn-k{justify-self:start;margin-top:4px;font-size:15px}
+.err{margin:0;min-height:0}
+@media (max-width:900px){.book{grid-template-columns:1fr!important;gap:48px!important}.form .row2{grid-template-columns:1fr!important}}
+.form input{height:34px!important}
+.form label>span{display:block;line-height:1.2}
 </style>
 </head>
 <body>
