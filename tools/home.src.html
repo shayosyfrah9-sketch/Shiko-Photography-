@@ -514,6 +514,88 @@ html .ix.rv.in{transform:none}
 .shead.rv.in h2{transform:none}
 @media (hover:hover){.rv.in.card:hover img,.card:hover img{transform:scale(1.06)}}
 @media (prefers-reduced-motion:reduce){.rv,.rv .im,.rv.tile,.rv .im img,.rv.tile img,.shead.rv h2{transform:none!important;clip-path:none!important;opacity:1!important}}
+
+/* ================= LUXE LAYER (quiet, high-end, light) ================= */
+:root{--paper:#f7f4ef;--paper2:#efebe4;--card:#e8e3da;--ink:#1b1a18;--mute:#8b857c;--line:rgba(27,26,24,.12);--gold:#a8916b;--sky:#f7f4ef}
+body{font-weight:300;letter-spacing:.005em}
+h1,h2,h3{font-weight:300}
+h2{letter-spacing:-.02em}
+.lab{color:var(--gold);font-weight:400;letter-spacing:.3em;font-size:11px}
+html[lang=he] .lab{letter-spacing:.2em;font-size:12px}
+.btn{border-radius:0;height:52px;padding:0 34px;letter-spacing:.08em;font-size:14px}
+.btn-k{background:var(--ink);color:var(--paper);box-shadow:none}
+.btn-k:hover{background:#000}
+.btn-l{background:#fff;color:var(--ink)}
+.cur{display:none!important}
+
+/* opening: full-bleed photos only, no headlines, no frame */
+.hero{margin:0;height:100vh;height:100svh;border-radius:0;background:#1b1a18}
+@media (max-width:640px){.hero{margin:0;height:100svh;border-radius:0}.hdr{top:0;left:0;right:0}}
+.hdr{top:0;left:0;right:0;border-radius:0}
+.hero::after{background:linear-gradient(180deg,rgba(0,0,0,.38) 0,rgba(0,0,0,0) 24%,rgba(0,0,0,0) 72%,rgba(0,0,0,.42) 100%)!important}
+.hcopy .lab,.hcopy p,.hcta{display:none!important}
+.hcopy h1{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hero .slide[data-k=fest] picture img{animation-name:hinlux}
+@keyframes hinlux{0%{opacity:0;transform:scale(1.14)}100%{opacity:1;transform:scale(1.06)}}
+.dot{font-size:11px;letter-spacing:.28em}
+.hdr.solid{background:rgba(247,244,239,.9)}
+.hdr.solid .logo img,.pbar .logo img{filter:invert(1)}
+.pbar.ov .logo img{filter:none}
+
+/* fields */
+.ix b{font-weight:300}
+.ix .th{border-radius:0}
+.ix .m .ico{color:var(--ink)}
+@media (hover:hover){.idx:hover .ix{opacity:.3}.idx .ix:hover b{color:var(--ink)}}
+
+/* quiet line of event names instead of a coloured band */
+.mq{background:transparent;transform:none;box-shadow:none;border-block:1px solid var(--line)}
+.mq span{font-size:clamp(30px,4.4vw,64px);font-weight:300;-webkit-text-stroke:0;color:var(--ink)}
+.mq span:nth-child(4n+1){color:var(--ink)}
+.mq span:nth-child(4n+3){color:var(--mute)}
+.mq i{color:var(--gold);font-size:clamp(14px,1.4vw,20px)}
+.mq div{animation-duration:120s}
+
+/* galleries: open, no rounded panel */
+#work{background:transparent;border-radius:0;margin-inline:0;box-shadow:none}
+.card .im,.cgrid .card .im,.nx .im{border-radius:0}
+.card h4{font-weight:400;letter-spacing:.01em}
+.card.all{border-radius:0;border:1px solid var(--line)}
+.card.all:hover{border-color:var(--ink);color:var(--ink)}
+.sh .nv button{border-color:var(--line)}
+.tile{border-radius:0}
+.jg{--g:8px}
+.rv .im,.rv.tile{clip-path:inset(8% 6% 8% 6%)}
+.rv.in .im,.rv.in.tile{clip-path:inset(0 0 0 0)}
+
+/* tunnel on ivory */
+.tsec{background:var(--paper)}
+.tvig{background:radial-gradient(ellipse 58% 54% at 50% 50%,rgba(247,244,239,.86),rgba(247,244,239,.5) 68%,rgba(247,244,239,0)),linear-gradient(180deg,var(--paper) 0,transparent 16%,transparent 84%,var(--paper) 100%)}
+@media (max-width:800px){.tvig{background:rgba(247,244,239,.74)}}
+.tgrp img{border-radius:0;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.about figure img{border-radius:0;box-shadow:0 40px 80px -40px rgba(0,0,0,.45)}
+.sig b{color:var(--ink);font-weight:300}
+.steps b{color:var(--gold);font-weight:400}
+.tsec .form{background:rgba(255,255,255,.9);border-radius:0;border:1px solid var(--line);box-shadow:0 40px 90px -50px rgba(0,0,0,.4)}
+.chips button{border-radius:0}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+
+/* village band: quiet, dark */
+.world{background:#1b1a18;border-radius:0;margin:clamp(80px,10vw,150px) 0 0;color:#f7f4ef}
+.world .lab{color:var(--gold)}
+.world .vw{border-radius:0}
+.world .btn-l{background:#f7f4ef}
+
+footer{background:#121211;border-radius:0}
+.fwa{background:var(--ink);color:var(--paper);border-radius:0;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.fwa .ico{color:#3ddc84}
+.pbar .pl.k{background:var(--ink);color:var(--paper);border-radius:0}
+.pbar.ov .pl.k{background:#fff;color:var(--ink)}
+.soon{border-radius:0}
+.lb .st img{border-radius:0}
+.strip button.on{outline-color:var(--ink)}
+.toast{border-radius:0}
+
 </style>
 </head>
 <body>
@@ -681,7 +763,6 @@ html .ix.rv.in{transform:none}
   <div class="foot"><div class="cap" id="lbC"></div><div class="strip" id="strip"></div></div>
 </div>
 <div class="toast" id="toast" role="status"></div>
-<div class="cur" id="cur" aria-hidden="true"></div>
 
 <script>
 (function(){
@@ -934,7 +1015,7 @@ function route(keep){
 }
 var vtImg=null;
 document.addEventListener("click",function(ev){ var a=ev.target.closest&&ev.target.closest("a.card,a.col,a.nx"); vtImg=a? a.querySelector("img") : null; },true);
-addEventListener("hashchange",function(){ closeLb(true); $("#cur").classList.remove("on");
+addEventListener("hashchange",function(){ closeLb(true);
   var im=vtImg; vtImg=null;
   if(!document.startViewTransition||!im||matchMedia("(prefers-reduced-motion:reduce)").matches){ route(); return; }
   im.style.viewTransitionName="shiko-pic"; document.documentElement.classList.add("vt");
@@ -984,13 +1065,6 @@ var tx=0,ty=0;
 lb.addEventListener("touchstart",function(e){ tx=e.touches[0].clientX; ty=e.touches[0].clientY; },{passive:true});
 lb.addEventListener("touchend",function(e){ var dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty;
   if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){ play(false); step((dx<0?1:-1)*(L==="he"?-1:1)); } else if(dy>90&&Math.abs(dy)>Math.abs(dx)) closeLb(); },{passive:true});
-
-/* ---------- cursor label over photos ---------- */
-(function(){ if(!matchMedia("(hover:hover)").matches) return; var c=$("#cur"), x=0,y=0,cx=0,cy=0,raf=0;
-  function loop(){ cx+=(x-cx)*.22; cy+=(y-cy)*.22; c.style.left=cx+"px"; c.style.top=cy+"px"; raf=Math.abs(x-cx)+Math.abs(y-cy)>.5? requestAnimationFrame(loop):0; }
-  addEventListener("mousemove",function(e){ x=e.clientX; y=e.clientY; var on=!!(e.target.closest&&e.target.closest(".tile,.card:not(.all),.col,.nx,.ix")&&!lbOpen);
-    if(on&&!c.classList.contains("on")){ cx=x; cy=y; c.textContent=t("cview"); } c.classList.toggle("on",on); if(!raf) raf=requestAnimationFrame(loop); },{passive:true});
-})();
 
 /* ---------- scroll: header, floating button, reveal ---------- */
 var hdr=$("#hdr"), fwa=$("#fwa"), lastY=0;
