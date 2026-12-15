@@ -761,6 +761,7 @@ html[lang=he] .ft em{letter-spacing:.08em;font-size:12px}
 html[lang=he] .ftcam small{letter-spacing:.1em}
 .ftcam:hover .cam{color:var(--gold)}.ftcam:hover small{color:#f3eee6}
 @media (prefers-reduced-motion:reduce){.cam .sh,.cam .lens,.cam svg,.cam path,.cam circle{animation:none!important;stroke-dashoffset:0!important}}
+.steps li{grid-template-columns:1fr!important;display:block!important}
 </style>
 </head>
 <body>
@@ -873,7 +874,7 @@ setTimeout(function(){d.classList.add("go");setTimeout(function(){d.remove();},1
       <span class="lab" data-t="bLab"></span>
       <h2 data-t="bTitle"></h2>
       <p style="color:var(--mute);margin:22px 0 0;max-width:30em" data-t="bLead"></p>
-      <ol class="steps"><li><b>01</b><span data-t="s1"></span></li><li><b>02</b><span data-t="s2"></span></li><li><b>03</b><span data-t="s3"></span></li><li><b>04</b><span data-t="s4"></span></li></ol>
+      <ol class="steps"><li><span data-t="s1"></span></li><li><span data-t="s2"></span></li><li><span data-t="s3"></span></li><li><span data-t="s4"></span></li></ol>
     </div>
     <form class="form rv" id="form" novalidate>
       <div class="row2">
@@ -1057,7 +1058,7 @@ function buildStats(){
 function buildFields(){
   $("#flds").innerHTML=CATS.map(function(c,i){
     var ev=evOf(c), im=[HM+'cat-'+c+'.webp'].concat(ev.map(vthumb)).slice(0,6);
-    return '<a class="ft rv" style="--i:'+i+'" data-c="'+c+'" href="#/'+c+'"><span class="ths">'+im.map(function(u,k){ return '<img class="th'+(k?'':' on')+'" src="'+u+'" alt="" loading="lazy" decoding="async">'; }).join("")+'</span><span class="fn">0'+(i+1)+'</span><span class="fc"><b>'+esc(t("c")[c])+'</b><em>'+(ev.length? esc(t("seeG")) : esc(t("soon")))+'</em></span></a>';
+    return '<a class="ft rv" style="--i:'+i+'" data-c="'+c+'" href="#/'+c+'"><span class="ths">'+im.map(function(u,k){ return '<img class="th'+(k?'':' on')+'" src="'+u+'" alt="" loading="lazy" decoding="async">'; }).join("")+'</span><span class="fc"><b>'+esc(t("c")[c])+'</b><em>'+(ev.length? esc(t("seeG")) : esc(t("soon")))+'</em></span></a>';
   }).join("");
   var nm=EV.map(function(e){ return "<span>"+esc(e.t)+"</span><i class=\"cam\" data-cam></i>"; }).join(""); $("#mq").innerHTML=nm+nm; if(window.paintCams) paintCams();
   observe();
