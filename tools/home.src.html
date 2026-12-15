@@ -719,6 +719,48 @@ footer .big{font-size:clamp(24px,2.6vw,38px)!important;font-weight:300}
 .fwa{width:44px!important;height:44px!important}
 .fwa .ico{width:32px!important;height:32px!important}
 html[lang=he] .ft em{letter-spacing:.08em;font-size:12px}
+
+/* ================= LIVING LOGO ================= */
+.cam{display:inline-block;line-height:0}
+.cam svg{width:100%;height:auto;overflow:visible}
+.cam .lens{transform-origin:89px 53px}
+.cam .sh{transform-origin:89px 53px;transform:scale(0)}
+.cam.clk .sh{animation:shut .5s cubic-bezier(.6,0,.3,1)}
+.cam.clk .lens{animation:lrot .9s cubic-bezier(.2,.7,.2,1)}
+.cam.clk svg{animation:camk .5s ease}
+@keyframes shut{0%{transform:scale(0)}42%{transform:scale(1)}100%{transform:scale(0)}}
+@keyframes lrot{from{transform:rotate(-90deg)}to{transform:none}}
+@keyframes camk{0%,100%{transform:none}35%{transform:scale(.94)}}
+.cam.draw path,.cam.draw circle:not(.sh):not(.gl){stroke-dasharray:1;stroke-dashoffset:1;animation:cdraw .8s cubic-bezier(.6,0,.2,1) forwards}
+.cam.draw circle{animation-delay:.12s!important}.cam.draw .arc{animation-delay:.3s!important}
+@keyframes cdraw{to{stroke-dashoffset:0}}
+/* intro */
+.ilg{display:flex;flex-direction:column;align-items:center;color:var(--ink)}
+.ilg .cam{width:92px}
+.ilg b{font-weight:300;font-size:30px;letter-spacing:.04em;margin-top:12px;opacity:0;animation:ilogo .7s ease .55s forwards}
+.ilg small{font-size:9px;letter-spacing:.5em;margin-top:4px;color:var(--gold);opacity:0;animation:ilogo .7s ease .7s forwards}
+#intro::after{content:"";position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;animation:iflash .5s ease 1s}
+@keyframes iflash{30%{opacity:.7}100%{opacity:0}}
+/* header logo: the lens blinks on hover */
+.logo{position:relative}
+.logo .iris{position:absolute;left:60.1%;top:33.1%;width:40%;aspect-ratio:1;margin:-20% 0 0 -20%;border-radius:50%;background:currentColor;color:#fff;transform:scale(0);pointer-events:none}
+.hdr.solid .logo .iris,.pbar:not(.ov) .logo .iris{color:var(--ink)}
+.logo.clk .iris{animation:shut .5s cubic-bezier(.6,0,.3,1)}
+/* section heads */
+.shead h2::after{display:none!important}
+.shead .cam{width:26px;color:var(--gold);margin-top:16px;stroke-width:4}
+.shead .cam svg{stroke-width:5}
+/* marquee separators */
+.mq i.cam{width:20px;color:var(--gold);margin-inline:6px;vertical-align:middle;opacity:.9}
+.mq i.cam svg{stroke-width:6}
+.mq span:hover+i.cam .sh{transform:scale(1);transition:transform .3s}
+/* footer camera */
+.ftcam{display:flex;flex-direction:column;align-items:center;gap:12px;margin:0 auto clamp(40px,5vw,70px);background:none;border:0;color:#f3eee6;cursor:pointer;font:inherit}
+.ftcam .cam{width:64px;transition:color .4s}
+.ftcam small{font-size:11px;letter-spacing:.3em;color:#8f877b;transition:color .4s}
+html[lang=he] .ftcam small{letter-spacing:.1em}
+.ftcam:hover .cam{color:var(--gold)}.ftcam:hover small{color:#f3eee6}
+@media (prefers-reduced-motion:reduce){.cam .sh,.cam .lens,.cam svg,.cam path,.cam circle{animation:none!important;stroke-dashoffset:0!important}}
 </style>
 </head>
 <body>
@@ -738,7 +780,7 @@ html[lang=he] .ft em{letter-spacing:.08em;font-size:12px}
 
 <header class="hdr w" id="hdr">
   <nav class="hnav s" id="hcats"></nav>
-  <a class="logo" href="#" aria-label="Shiko Photography"><img src="media/home/logo.png" alt="Shiko Photography" width="148" height="160"></a>
+  <a class="logo" href="#" aria-label="Shiko Photography"><img src="media/home/logo.png" alt="Shiko Photography" width="148" height="160"><span class="iris"></span></a>
   <nav class="hnav e">
     <a class="tx" href="#about" data-t="navAbout"></a>
     <a class="tx" href="#book" data-t="navBook"></a>
@@ -759,9 +801,9 @@ html[lang=he] .ft em{letter-spacing:.08em;font-size:12px}
   </div>
 </div>
 
-<div id="intro" aria-hidden="true"><img src="media/home/logo.png" alt=""><i></i></div>
+<div id="intro" aria-hidden="true"><div class="ilg"><span class="cam draw" data-cam></span><b>Shiko</b><small>PHOTOGRAPHY</small></div></div>
 <script>(function(){var d=document.getElementById("intro");try{if(sessionStorage.getItem("shk-in")){d.remove();return;}sessionStorage.setItem("shk-in",1);}catch(e){}
-setTimeout(function(){d.classList.add("go");setTimeout(function(){d.remove();},1300);},1050);})();</script>
+setTimeout(function(){d.classList.add("go");setTimeout(function(){d.remove();},1300);},1500);})();</script>
 <main>
 <section class="hero" id="top">
   <div class="slide on" data-k="fest">
@@ -784,7 +826,7 @@ setTimeout(function(){d.classList.add("go");setTimeout(function(){d.remove();},1
 </section>
 
 <section class="sec w" id="fields">
-  <div class="shead rv"><div><span class="lab" data-t="fieldsLab"></span><h2 data-t="fieldsT"></h2></div><p data-t="fieldsP"></p></div>
+  <div class="shead rv"><div><span class="lab" data-t="fieldsLab"></span><h2 data-t="fieldsT"></h2><span class="cam" data-cam></span></div><p data-t="fieldsP"></p></div>
   <nav class="idx" id="flds"></nav>
 </section>
 
@@ -792,7 +834,7 @@ setTimeout(function(){d.classList.add("go");setTimeout(function(){d.remove();},1
 <div class="mqw"><div class="mq" aria-hidden="true"><div id="mq"></div></div></div>
 
 <section class="sec" id="work">
-  <div class="shead rv w"><div><span class="lab" data-t="colLab"></span><h2 data-t="colT"></h2></div><p data-t="colP"></p></div>
+  <div class="shead rv w"><div><span class="lab" data-t="colLab"></span><h2 data-t="colT"></h2><span class="cam" data-cam></span></div><p data-t="colP"></p></div>
   <div id="strips"></div>
 </section>
 
@@ -811,7 +853,7 @@ setTimeout(function(){d.classList.add("go");setTimeout(function(){d.remove();},1
 </section>
 
 <section class="sec w" id="selected">
-  <div class="shead rv"><div><span class="lab" data-t="workLab"></span><h2 data-t="workT"></h2></div><p data-t="workP"></p></div>
+  <div class="shead rv"><div><span class="lab" data-t="workLab"></span><h2 data-t="workT"></h2><span class="cam" data-cam></span></div><p data-t="workP"></p></div>
   <div class="jg" id="sel"></div>
 </section>
 
@@ -853,6 +895,7 @@ setTimeout(function(){d.classList.add("go");setTimeout(function(){d.remove();},1
 </main>
 
 <footer class="w">
+  <button class="ftcam" type="button" id="ftcam" aria-label="Top"><span class="cam" data-cam></span><small data-t="toTop"></small></button>
   <div class="top">
     <p class="big" data-t="ftBig"></p>
     <a class="btn btn-l" href="#" data-wa><svg class="ico"><use href="#i-wa"/></svg><span>054-4351955</span></a>
@@ -906,7 +949,7 @@ he:{h1:"רגעים אמיתיים. באנרגיה מלאה.",heroLead:"צילו�
  cd:{fest:"הרחבה, הצבעים והאנשים שעושים את הפסטיבל.",sport:"כדורגל, כדורסל וגלישה. אקשן, רגשות וחגיגות.",model:"פורטרטים בטבע ובאור אמיתי. רגעים שקטים, אנשים אמיתיים.",video:"השואוריל עולה בקרוב. כבר עכשיו אפשר להזמין צילום וידאו לאירוע, למותג או להפקה."},
  g:{football:"כדורגל",basketball:"כדורסל",surfing:"גלישה"},
  introLab:"הרגע המכריע",introQ:"אני מחפש את השנייה שבה הכול מתחבר: האור, התנועה והרגש. השנייה הזאת לא חוזרת, ולכן אני שם בשבילה.",
- fieldsLab:"תחומים",seeG:"לגלריות",fieldsT:"מה אני מצלם",fieldsP:"ארבעה עולמות, סגנון אחד. בחרו תחום ותיכנסו לאירועים.",
+ fieldsLab:"תחומים",toTop:"חזרה למעלה",seeG:"לגלריות",fieldsT:"מה אני מצלם",fieldsP:"ארבעה עולמות, סגנון אחד. בחרו תחום ותיכנסו לאירועים.",
  colLab:"גלריות",colT:"כל האירועים",colP:"כל אירוע הוא גלריה שלמה. גללו הצידה ולחצו כדי להיכנס.",all:"הכול",allIn:"כל",
  workLab:"נבחרות",workT:"עבודות נבחרות",workP:"תמונה אחת מכל רגע ששווה לזכור. לחצו להגדלה.",
  worldLab:"חוויה תלת־ממדית",worldT:"היכנסו לעולם של Shiko",worldP:"למי שרוצה לטייל: כפר שלם שבו כל תחום הוא בית וכל אירוע הוא חדר, עם מוזיקה ואווירה.",worldBtn:"כניסה לעולם",worldShort:"העולם של Shiko",world:"העולם של Shiko",
@@ -924,7 +967,7 @@ en:{h1:"Real moments. Full energy.",heroLead:"Festivals and parties, sport, port
  cd:{fest:"The floor, the colour and the people who make the festival.",sport:"Football, basketball and surfing. Action, emotion, celebration.",model:"Portraits in nature and real light. Quiet moments, real people.",video:"The showreel lands soon. Video for events, brands and productions can already be booked."},
  g:{football:"Football",basketball:"Basketball",surfing:"Surfing"},
  introLab:"The decisive moment",introQ:"I look for the second where everything connects: the light, the movement and the feeling. That second never comes back, so I'm there for it.",
- fieldsLab:"Fields",seeG:"View galleries",fieldsT:"What I shoot",fieldsP:"Four worlds, one style. Pick a field and step into the events.",
+ fieldsLab:"Fields",seeG:"View galleries",toTop:"Back to top",fieldsT:"What I shoot",fieldsP:"Four worlds, one style. Pick a field and step into the events.",
  colLab:"Galleries",colT:"All events",colP:"Every event is a complete gallery. Swipe sideways and tap to step in.",all:"All",allIn:"All of",
  workLab:"Selected",workT:"Selected work",workP:"One frame from every moment worth keeping. Tap to open.",
  worldLab:"3D experience",worldT:"Enter the world of Shiko",worldP:"For those who like to wander: a whole village where every field is a house and every event is a room, with music and atmosphere.",worldBtn:"Enter the world",worldShort:"The world of Shiko",world:"The world of Shiko",
@@ -1016,7 +1059,7 @@ function buildFields(){
     var ev=evOf(c), im=[HM+'cat-'+c+'.webp'].concat(ev.map(vthumb)).slice(0,6);
     return '<a class="ft rv" style="--i:'+i+'" data-c="'+c+'" href="#/'+c+'"><span class="ths">'+im.map(function(u,k){ return '<img class="th'+(k?'':' on')+'" src="'+u+'" alt="" loading="lazy" decoding="async">'; }).join("")+'</span><span class="fn">0'+(i+1)+'</span><span class="fc"><b>'+esc(t("c")[c])+'</b><em>'+(ev.length? esc(t("seeG")) : esc(t("soon")))+'</em></span></a>';
   }).join("");
-  var nm=EV.map(function(e){ return "<span>"+esc(e.t)+"</span><i>✦</i>"; }).join(""); $("#mq").innerHTML=nm+nm;
+  var nm=EV.map(function(e){ return "<span>"+esc(e.t)+"</span><i class=\"cam\" data-cam></i>"; }).join(""); $("#mq").innerHTML=nm+nm; if(window.paintCams) paintCams();
   observe();
 }
 function vthumb(e){ var id=coverId(e,true); return e.r[e.p.indexOf(id)]<1? TH+id+".jpg" : HM+"ev-"+e.id+".webp"; }
@@ -1197,6 +1240,23 @@ lb.addEventListener("touchend",function(e){ var dx=e.changedTouches[0].clientX-t
     var r=a.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return;
     var k=[].findIndex.call(im,function(x){ return x.classList.contains("on"); }); im[k].classList.remove("on"); im[(k+1)%im.length].classList.add("on"); });
 },1400); })();
+
+/* ---------- living logo: camera mark with a shutter that clicks ---------- */
+var CAM='<svg viewBox="0 0 148 92" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+
+ '<path pathLength="1" d="M8 68V25q0-6 6-6h44l6-15q1.5-3 5-3h40q3.5 0 5 3l6 15h14q6 0 6 6v37"/>'+
+ '<path pathLength="1" d="M20 13h17"/>'+
+ '<circle pathLength="1" cx="89" cy="53" r="31"/>'+
+ '<path pathLength="1" class="arc" d="M53 56q1 13 9 21"/>'+
+ '<g class="lens"><circle class="sh" cx="89" cy="53" r="29.5" fill="currentColor" stroke="none"/><circle class="gl" cx="98" cy="43" r="4" fill="currentColor" stroke="none" opacity=".5"/></g></svg>';
+window.paintCams=paintCams; function paintCams(root){ (root||document).querySelectorAll("[data-cam]:not([data-done])").forEach(function(e){ e.innerHTML=CAM; e.setAttribute("data-done",""); }); }
+function camClick(el){ if(!el) return; el.classList.remove("clk"); void el.offsetWidth; el.classList.add("clk"); }
+paintCams();
+(function(){ var io=new IntersectionObserver(function(es){ es.forEach(function(x){ if(x.isIntersecting){ camClick(x.target); io.unobserve(x.target); } }); },{threshold:.8});
+  document.querySelectorAll(".shead .cam,.ftcam .cam").forEach(function(e){ io.observe(e); });
+  document.querySelectorAll(".logo").forEach(function(l){ l.addEventListener("mouseenter",function(){ camClick(l); }); });
+  $("#ftcam").addEventListener("click",function(){ camClick(this.querySelector(".cam")); setTimeout(function(){ scrollTo({top:0,behavior:"smooth"}); },320); });
+  var it=$("#intro .cam"); if(it) setTimeout(function(){ camClick(it); },780);
+})();
 /* ---------- scroll: header, floating button, reveal ---------- */
 var hdr=$("#hdr"), fwa=$("#fwa"), lastY=0;
 function onScroll(){ var y=scrollY, h=innerHeight;
