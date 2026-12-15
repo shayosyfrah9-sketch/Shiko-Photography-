@@ -914,6 +914,9 @@ html[lang=he] .bk-form h3{letter-spacing:.1em}
 .row .card .m{display:none!important}
 #work .shead .cam{display:none}
 #about.tsec{padding-bottom:clamp(20px,3vw,44px)!important}
+.bk-wa{background:none;border:0;cursor:pointer;font:inherit;margin-top:30px!important;color:var(--ink)!important;font-size:19px!important;letter-spacing:.08em!important;padding:0 0 8px!important;border-bottom:1px solid var(--ink)!important;display:inline-flex!important;gap:12px!important}
+.bk-wa .ico{width:22px!important;height:22px!important}
+.fwa{inset-inline-start:auto!important;inset-inline-end:auto!important;left:16px!important;right:auto!important}
 </style>
 </head>
 <body>
@@ -1029,9 +1032,8 @@ setTimeout(function(){d.classList.add("go");setTimeout(function(){d.remove();},1
       </p>
       <label class="mlm"><span data-t="lMsg"></span><textarea name="m" rows="2"></textarea></label>
       <p class="err" id="err" aria-live="polite"></p>
-      <button class="btn btn-k" type="submit"><svg class="ico"><use href="#i-wa"/></svg><span data-t="send"></span></button>
+      <button class="bk-wa" type="submit"><svg class="ico"><use href="#i-wa"/></svg><span>054-4351955</span></button>
     </form>
-    <a class="bk-wa" href="#" data-wa><svg class="ico"><use href="#i-wa"/></svg><span>054-4351955</span></a>
   </div>
 </section>
 </main>
@@ -1082,7 +1084,7 @@ var CATS=["fest","sport","model","video"];
 var T={
 he:{h1:"רגעים אמיתיים. באנרגיה מלאה.",heroLead:"צילום פסטיבלים ומסיבות, ספורט, פורטרטים ווידאו. רגעים שקורים פעם אחת, בתמונות שנשארות.",bookWa:"להזמנה בוואטסאפ",bookShort:"להזמנה",seeWork:"לגלריות",scroll:"גלילה",
  navAbout:"עליי",navBook:"הזמנות",
- c:{fest:"פסטיבלים",sport:"ספורט",model:"Portrait",video:"וידאו"},
+ c:{fest:"פסטיבלים",sport:"ספורט",model:"פורטרטים",video:"וידאו"},
  cd:{fest:"הרחבה, הצבעים והאנשים שעושים את הפסטיבל.",sport:"כדורגל, כדורסל וגלישה. אקשן, רגשות וחגיגות.",model:"פורטרטים בטבע ובאור אמיתי. רגעים שקטים, אנשים אמיתיים.",video:"השואוריל עולה בקרוב. כבר עכשיו אפשר להזמין צילום וידאו לאירוע, למותג או להפקה."},
  g:{football:"כדורגל",basketball:"כדורסל",surfing:"גלישה"},
  introLab:"הרגע המכריע",introQ:"אני מחפש את השנייה שבה הכול מתחבר: האור, התנועה והרגש. השנייה הזאת לא חוזרת, ולכן אני שם בשבילה.",
@@ -1100,7 +1102,7 @@ he:{h1:"רגעים אמיתיים. באנרגיה מלאה.",heroLead:"צילו�
  home:"בית",events:"אירועים",photos:"תמונות",full:"לגלריה המלאה",view:"לצפייה בגלריה",soon:"בקרוב",like:"רוצים צילום כזה?",likeT:"רוצים גלריה כזאת מהאירוע שלכם?",next:"האירוע הבא",back:"חזרה",share:"שיתוף",copied:"הקישור הועתק",fromEv:"מתוך",matcha:"הגלריות מוגשות ב־Matcha",waHi:"היי שיקו, ראיתי את האתר ואשמח לפרטים על צילום",waEv:"היי שיקו, ראיתי את הגלריה של {e} ואשמח לפרטים על צילום דומה"},
 en:{h1:"Real moments. Full energy.",heroLead:"Festivals and parties, sport, portraits and video. Moments that happen once, in photos that stay.",bookWa:"Book on WhatsApp",bookShort:"Book",seeWork:"View galleries",scroll:"Scroll",
  navAbout:"About",navBook:"Booking",
- c:{fest:"Festivals",sport:"Sport",model:"Portrait",video:"Video"},
+ c:{fest:"Festivals",sport:"Sport",model:"Portraits",video:"Video"},
  cd:{fest:"The floor, the colour and the people who make the festival.",sport:"Football, basketball and surfing. Action, emotion, celebration.",model:"Portraits in nature and real light. Quiet moments, real people.",video:"The showreel lands soon. Video for events, brands and productions can already be booked."},
  g:{football:"Football",basketball:"Basketball",surfing:"Surfing"},
  introLab:"The decisive moment",introQ:"I look for the second where everything connects: the light, the movement and the feeling. That second never comes back, so I'm there for it.",
@@ -1254,8 +1256,8 @@ function buildChips(){
 }
 $("#form").addEventListener("submit",function(ev){
   ev.preventDefault(); var f=ev.target, v=function(n){ return f.elements[n].value.trim(); };
-  if(!v("n")||!v("p")){ $("#err").textContent=t("errReq"); return; } $("#err").textContent="";
-  var m=t("hi")+"\n"+t("kName")+": "+v("n")+"\n"+t("kPhone")+": "+v("p")+"\n"+t("kType")+": "+t("types")[chosen];
+  $("#err").textContent=""; if(!v("n")&&!v("p")&&!v("d")&&!v("l")&&!v("m")){ var l0=document.createElement("a"); l0.href=wa(); l0.target="_blank"; l0.rel="noopener"; document.body.appendChild(l0); l0.click(); l0.remove(); return; }
+  var m=t("hi")+(v("n")?"\n"+t("kName")+": "+v("n"):"")+(v("p")?"\n"+t("kPhone")+": "+v("p"):"")+"\n"+t("kType")+": "+t("types")[chosen];
   if(v("d")) m+="\n"+t("kDate")+": "+v("d"); if(v("l")) m+="\n"+t("kPlace")+": "+v("l"); if(v("m")) m+="\n"+t("kMsg")+": "+v("m");
   var ln=document.createElement("a"); ln.href=wa(m); ln.target="_blank"; ln.rel="noopener"; document.body.appendChild(ln); ln.click(); ln.remove();
 });
