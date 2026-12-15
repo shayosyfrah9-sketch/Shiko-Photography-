@@ -762,6 +762,24 @@ html[lang=he] .ftcam small{letter-spacing:.1em}
 .ftcam:hover .cam{color:var(--gold)}.ftcam:hover small{color:#f3eee6}
 @media (prefers-reduced-motion:reduce){.cam .sh,.cam .lens,.cam svg,.cam path,.cam circle{animation:none!important;stroke-dashoffset:0!important}}
 .steps li{grid-template-columns:1fr!important;display:block!important}
+
+/* ================= NO BACKGROUNDS on buttons and boxes (his rule) ================= */
+.btn,.btn-k,.btn-l,.btn-lo,.btn-o,.pl,.pl.k,.pbar .pl.k,.pbar.ov .pl.k,.chips button,.chips button[aria-pressed=true],.world .btn-l{background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important}
+.btn{height:auto!important;padding:6px 0!important;border-bottom:1px solid currentColor!important;gap:10px;letter-spacing:.06em}
+.btn-k,.btn-o,.chips button[aria-pressed=true]{color:var(--ink)!important}
+.btn-l,.btn-lo,.world .btn-l,.cover .btn,.pbar.ov .pl,.pbar.ov .pl.k{color:#fff!important}
+footer .btn,footer .btn-l{color:#f3eee6!important}
+.btn .ico{color:inherit}
+.btn:hover{opacity:.7}
+.pl,.pl.k{padding:4px 0!important;border-bottom:1px solid currentColor!important}
+.pbar .pl.k:not(.ov *){color:var(--ink)}
+.chips{gap:22px!important}
+.chips button{padding:4px 0!important;color:var(--mute)!important;border-bottom:1px solid transparent!important}
+.chips button[aria-pressed=true]{border-bottom-color:var(--ink)!important}
+.tsec .form,.form{background:transparent!important;border:0!important;box-shadow:none!important;padding-inline:0!important}
+.form .btn-k{width:auto!important;justify-self:start}
+.btn,.pl{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#book .tvig{background:radial-gradient(ellipse 90% 78% at 50% 50%,rgba(247,244,239,.98) 0,rgba(247,244,239,.94) 60%,rgba(247,244,239,0) 100%),linear-gradient(180deg,var(--paper) 0,transparent 16%,transparent 84%,var(--paper) 100%)!important}
 </style>
 </head>
 <body>
@@ -954,7 +972,7 @@ he:{h1:"רגעים אמיתיים. באנרגיה מלאה.",heroLead:"צילו�
  colLab:"גלריות",colT:"כל האירועים",colP:"כל אירוע הוא גלריה שלמה. גללו הצידה ולחצו כדי להיכנס.",all:"הכול",allIn:"כל",
  workLab:"נבחרות",workT:"עבודות נבחרות",workP:"תמונה אחת מכל רגע ששווה לזכור. לחצו להגדלה.",
  worldLab:"חוויה תלת־ממדית",worldT:"היכנסו לעולם של Shiko",worldP:"למי שרוצה לטייל: כפר שלם שבו כל תחום הוא בית וכל אירוע הוא חדר, עם מוזיקה ואווירה.",worldBtn:"כניסה לעולם",worldShort:"העולם של Shiko",world:"העולם של Shiko",
- abLab:"מי אני",abT:"שיקו, צלם · בן 27",abLead:"הכול התחיל באוקטובר 2025, כשעמדתי מול נוף יפה ופתאום ראיתי אותו כתמונה. באותו רגע ידעתי שאני רוצה לצלם. אחרי שירות מילואים ארוך, המצלמה הפכה לדרך שלי להסתכל על העולם, ומאז היא לא יורדת ממני.",abCta:"בואו נעבוד ביחד",
+ abLab:"מי אני",abT:"שי יפרח (שיקו), צלם · בן 27",abLead:"הכול התחיל באוקטובר 2025, כשעמדתי מול נוף יפה ופתאום ראיתי אותו כתמונה. באותו רגע ידעתי שאני רוצה לצלם. אחרי שירות מילואים ארוך, המצלמה הפכה לדרך שלי להסתכל על העולם, ומאז היא לא יורדת ממני.",abCta:"בואו נעבוד ביחד",
  stE:"אירועים",stP:"תמונות",stF:"תחומים",
  bLab:"הזמנות",bTitle:"בואו נצלם",bLead:"הרגעים הכי טובים קורים פעם אחת. ספרו לי מה אתם מתכננים, פסטיבל, משחק, בוק או וידאו, ואחזור אליכם עם הצעה שמותאמת בדיוק לכם.",
  s1:"שולחים לי הודעה בוואטסאפ עם התאריך, המקום וסוג האירוע.",s2:"מתאמים יחד את הסגנון, הזמנים ומה הכי חשוב לכם.",s3:"יום הצילום: אני שם בשביל הרגעים, ואתם נהנים מהאירוע.",s4:"מקבלים גלריה אונליין מעוצבת, מוכנה לשיתוף ולהורדה.",shotAt:"אירועים שצילמתי",cview:"צפייה",p1:"צילום שמרגיש את האנרגיה, את הצבעים ואת האנשים, לא רק מתעד.",p2:"כל התמונות בגלריה מקוונת מעוצבת, מוכנה לשיתוף ולהורדה.",p3:"מדברים ישירות איתי בוואטסאפ, בלי טפסים מסובכים ובלי מתווכים.",
@@ -972,7 +990,7 @@ en:{h1:"Real moments. Full energy.",heroLead:"Festivals and parties, sport, port
  colLab:"Galleries",colT:"All events",colP:"Every event is a complete gallery. Swipe sideways and tap to step in.",all:"All",allIn:"All of",
  workLab:"Selected",workT:"Selected work",workP:"One frame from every moment worth keeping. Tap to open.",
  worldLab:"3D experience",worldT:"Enter the world of Shiko",worldP:"For those who like to wander: a whole village where every field is a house and every event is a room, with music and atmosphere.",worldBtn:"Enter the world",worldShort:"The world of Shiko",world:"The world of Shiko",
- abLab:"Who I am",abT:"Shiko, photographer · 27",abLead:"It all started in October 2025, when I stood in front of a beautiful view and suddenly saw it as a photograph. In that moment I knew I wanted to shoot. After a long reserve-duty service, the camera became my way of looking at the world, and I haven't put it down since.",abCta:"Let's work together",
+ abLab:"Who I am",abT:"Shay Ifrah (Shiko), photographer · 27",abLead:"It all started in October 2025, when I stood in front of a beautiful view and suddenly saw it as a photograph. In that moment I knew I wanted to shoot. After a long reserve-duty service, the camera became my way of looking at the world, and I haven't put it down since.",abCta:"Let's work together",
  stE:"Events",stP:"Photos",stF:"Fields",
  bLab:"Booking",bTitle:"Let's shoot",bLead:"The best moments happen once. Tell me what you're planning, a festival, a game, a model book or video, and I'll get back to you with an offer built around it.",
  s1:"Send me a WhatsApp with the date, the place and the kind of event.",s2:"We agree on the style, the timing and what matters most to you.",s3:"Shoot day: I'm there for the moments, you enjoy the event.",s4:"You get a designed online gallery, ready to share and download.",shotAt:"Events I've shot",cview:"View",p1:"Photos that carry the energy, the colour and the people, not just a record.",p2:"Every shot in a designed online gallery, ready to share and download.",p3:"You talk to me directly on WhatsApp. No complicated forms, no middlemen.",
