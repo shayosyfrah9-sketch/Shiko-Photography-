@@ -50,7 +50,7 @@ data = json.dumps(events, ensure_ascii=False, separators=(",", ":"))
 tpl = open(os.path.join(ROOT, "tools/home.src.html"), encoding="utf-8").read()
 import base64, io
 from PIL import Image
-im = Image.open(os.path.join(ROOT, "media/home/hero-fest-m.webp")).convert("RGB"); im.thumbnail((24, 40))
+im = Image.open(os.path.join(ROOT, "media/home/hero-01-m.webp")).convert("RGB"); im.thumbnail((24, 40))
 buf = io.BytesIO(); im.save(buf, "WEBP", quality=40)
 out = tpl.replace("/*@DATA@*/[]", data).replace("@LQIP@", base64.b64encode(buf.getvalue()).decode())
 open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(out)

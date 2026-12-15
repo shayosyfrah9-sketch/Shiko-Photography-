@@ -14,8 +14,8 @@
 <meta name="theme-color" content="#fbf7f0">
 <link rel="icon" href="media/home/icon.png">
 <link rel="apple-touch-icon" href="media/home/icon.png">
-<link rel="preload" as="image" href="media/home/hero-fest-m.webp" media="(max-aspect-ratio: 1/1)" fetchpriority="high">
-<link rel="preload" as="image" href="media/home/hero-fest.webp" media="(min-aspect-ratio: 1/1)" fetchpriority="high">
+<link rel="preload" as="image" href="media/home/hero-01-m.webp" media="(max-aspect-ratio: 1/1)" fetchpriority="high">
+<link rel="preload" as="image" href="media/home/hero-01.webp" media="(min-aspect-ratio: 1/1)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500&display=swap">
@@ -958,6 +958,11 @@ html[dir=rtl] .mnu .mtop{flex-direction:row-reverse}
 .mnu .mwa .ico{color:#25d366}
 
 .about .lead{white-space:pre-line}
+
+/* 12 slides: thin progress lines, no labels */
+.dots{gap:8px!important;flex-wrap:nowrap}
+.dot{font-size:0!important;min-width:0!important;width:clamp(18px,2.4vw,34px);padding-top:14px!important}
+@media (max-width:640px){.dot{width:calc((100vw - 2*var(--ge,20px) - 11*6px)/12)!important}.dots{gap:6px!important}}
 </style>
 </head>
 <body>
@@ -1005,11 +1010,19 @@ setTimeout(function(){d.classList.add("go");setTimeout(function(){d.remove();},1
 <section class="hero" id="top">
   <div class="slide on" data-k="fest">
     <img class="lq" alt="" aria-hidden="true" src="data:image/webp;base64,@LQIP@">
-    <picture><source media="(max-aspect-ratio: 1/1)" srcset="media/home/hero-fest-m.webp"><img src="media/home/hero-fest.webp" alt="" fetchpriority="high" decoding="async" onload="this.parentNode.previousElementSibling.remove()"></picture>
+    <picture><source media="(max-aspect-ratio: 1/1)" srcset="media/home/hero-01-m.webp"><img src="media/home/hero-01.webp" alt="" fetchpriority="high" decoding="async" onload="this.parentNode.previousElementSibling.remove()"></picture>
   </div>
-  <div class="slide" data-k="sport" data-d="media/home/hero-sport.webp" data-m="media/home/hero-sport-m.webp"></div>
-  <div class="slide" data-k="model" data-d="media/home/hero-portrait.webp" data-m="media/home/hero-portrait-m.webp"></div>
-  <div class="slide" data-k="surf" data-d="media/home/hero-surf.webp" data-m="media/home/hero-surf-m.webp"></div>
+  <div class="slide" data-k="sport" data-d="media/home/hero-02.webp" data-m="media/home/hero-02-m.webp"></div>
+  <div class="slide" data-k="model" data-d="media/home/hero-03.webp" data-m="media/home/hero-03-m.webp"></div>
+  <div class="slide" data-k="fest" data-d="media/home/hero-04.webp" data-m="media/home/hero-04-m.webp"></div>
+  <div class="slide" data-k="sport" data-d="media/home/hero-05.webp" data-m="media/home/hero-05-m.webp"></div>
+  <div class="slide" data-k="model" data-d="media/home/hero-06.webp" data-m="media/home/hero-06-m.webp"></div>
+  <div class="slide" data-k="fest" data-d="media/home/hero-07.webp" data-m="media/home/hero-07-m.webp"></div>
+  <div class="slide" data-k="sport" data-d="media/home/hero-08.webp" data-m="media/home/hero-08-m.webp"></div>
+  <div class="slide" data-k="model" data-d="media/home/hero-09.webp" data-m="media/home/hero-09-m.webp"></div>
+  <div class="slide" data-k="fest" data-d="media/home/hero-10.webp" data-m="media/home/hero-10-m.webp"></div>
+  <div class="slide" data-k="sport" data-d="media/home/hero-11.webp" data-m="media/home/hero-11-m.webp"></div>
+  <div class="slide" data-k="model" data-d="media/home/hero-12.webp" data-m="media/home/hero-12-m.webp"></div>
   <div class="hcopy w">
     <span class="lab">Shiko Photography</span>
     <h1 class="h1" id="h1"></h1>
