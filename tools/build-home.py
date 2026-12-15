@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Build gallery.html (the gallery page) from tools/home.src.html.
+"""Build index.html (the gallery home page) from tools/home.src.html.
 
-The event list is read from the ROOMS block in index.html (the 3D village),
+The event list is read from the ROOMS block in world.html (the 3D village),
 so both versions of the site always show the same events and photos.
 Run from the repository root:  python3 tools/build-home.py
 """
 import json, re, os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-src = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
+src = open(os.path.join(ROOT, "world.html"), encoding="utf-8").read()
 i = src.find("var ROOMS=[")
 j = src.find("var T={", i)
 block = src[i:j]
@@ -39,6 +39,13 @@ for p in ids:
 for e in events:
     assert os.path.exists(os.path.join(ROOT, "media/home", "ev-" + e["id"] + ".webp")), "missing cover " + e["id"]
 
+from PIL import Image as _I
+for e in events:
+    e["r"] = []
+    for p in e["p"]:
+        w, h = _I.open(os.path.join(ROOT, "media/w", p + ".webp")).size
+        e["r"].append(round(w / h, 3))
+
 data = json.dumps(events, ensure_ascii=False, separators=(",", ":"))
 tpl = open(os.path.join(ROOT, "tools/home.src.html"), encoding="utf-8").read()
 import base64, io
@@ -46,5 +53,5 @@ from PIL import Image
 im = Image.open(os.path.join(ROOT, "media/home/hero-fest-m.webp")).convert("RGB"); im.thumbnail((24, 40))
 buf = io.BytesIO(); im.save(buf, "WEBP", quality=40)
 out = tpl.replace("/*@DATA@*/[]", data).replace("@LQIP@", base64.b64encode(buf.getvalue()).decode())
-open(os.path.join(ROOT, "gallery.html"), "w", encoding="utf-8").write(out)
-print("gallery.html:", len(out.encode()), "bytes,", len(events), "events,", len(ids), "photos")
+open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(out)
+print("index.html:", len(out.encode()), "bytes,", len(events), "events,", len(ids), "photos")
