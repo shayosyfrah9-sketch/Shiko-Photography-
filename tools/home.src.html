@@ -956,6 +956,8 @@ html[dir=rtl] .mnu .mtop{flex-direction:row-reverse}
 .mnu .mwa,.mnu .mig{display:flex;align-items:center;gap:12px;color:rgba(247,244,239,.85);font-size:15px;font-weight:300;letter-spacing:.04em;text-decoration:none}
 .mnu .mwa .ico,.mnu .mig .ico{width:18px;height:18px}
 .mnu .mwa .ico{color:#25d366}
+
+.about .lead{white-space:pre-line}
 </style>
 </head>
 <body>
@@ -1034,7 +1036,6 @@ setTimeout(function(){d.classList.add("go");setTimeout(function(){d.remove();},1
     <div class="rv">
       <span class="lab" data-t="abLab"></span>
       <h2 data-t="abT"></h2>
-      <p class="q" data-t="introQ"></p>
       <p class="lead" data-t="abLead"></p>
       <a class="lnk" style="margin-top:30px" href="#book"><span data-t="abCta"></span><svg class="ico flip"><use href="#i-arr"/></svg></a>
     </div>
@@ -1140,7 +1141,7 @@ he:{h1:"רגעים אמיתיים. באנרגיה מלאה.",heroLead:"צילו�
  colLab:"גלריות",colT:"כל האירועים",colP:"כל אירוע הוא גלריה שלמה. גללו הצידה ולחצו כדי להיכנס.",all:"הכול",allIn:"כל",
  workLab:"נבחרות",workT:"עבודות נבחרות",workP:"תמונה אחת מכל רגע ששווה לזכור. לחצו להגדלה.",
  worldLab:"חוויה תלת־ממדית",worldT:"היכנסו לעולם של Shiko",worldP:"למי שרוצה לטייל: כפר שלם שבו כל תחום הוא בית וכל אירוע הוא חדר, עם מוזיקה ואווירה.",worldBtn:"כניסה לעולם",worldShort:"העולם של Shiko",world:"העולם של Shiko",
- abLab:"מי אני",abT:"שי יפרח (שיקו), צלם · בן 27",abLead:"הכול התחיל באוקטובר 2025, כשעמדתי מול נוף יפה ופתאום ראיתי אותו כתמונה. באותו רגע ידעתי שאני רוצה לצלם. אחרי שירות מילואים ארוך, המצלמה הפכה לדרך שלי להסתכל על העולם, ומאז היא לא יורדת ממני.",abCta:"בואו נעבוד ביחד",
+ abLab:"מי אני",abT:"שי יפרח (שיקו), צלם · בן 27",abLead:"אני שי יפרח, צלם, יוצר וחובב מושבע של אנשים ורגעים אמיתיים. האהבה שלי לצילום נולדה דווקא בתקופה פחות פשוטה בחיים, כשהמצלמה עזרה לי להסתכל על העולם קצת אחרת ולגלות בו הרבה יותר אור, צבע ויופי. מאז, מה שהתחיל כמסע אישי הפך לתשוקה אמיתית ולדרך חיים.\n\nבין פסטיבלים, מגרשי ספורט ומפגשים עם אנשים, אני מחפש את החיוכים הלא מתוכננים, את החיבוקים, את הטירוף ואת הרגעים הקטנים שעושים לנו טוב בלב. הצילום לימד אותי להעריך את החיים קצת יותר, והיום אני זוכה להפוך את התחושה הזאת לזיכרונות עבור אחרים.\n\nבסופו של דבר, אם התמונות שלי הצליחו לגרום לכם לחייך, להתרגש או לרצות לחזור לרגע שכבר עבר - מבחינתי, זה הניצחון.",abCta:"בואו נעבוד ביחד",
  stE:"אירועים",stP:"תמונות",stF:"תחומים",
  bLab:"הזמנות",bTitle:"בואו נצלם",bLead:"הרגעים הכי טובים קורים פעם אחת. ספרו לי מה אתם מתכננים, פסטיבל, משחק, בוק או וידאו, ואחזור אליכם עם הצעה שמותאמת בדיוק לכם.",
  s1:"שולחים לי הודעה בוואטסאפ עם התאריך, המקום וסוג האירוע.",s2:"מתאמים יחד את הסגנון, הזמנים ומה הכי חשוב לכם.",s3:"יום הצילום: אני שם בשביל הרגעים, ואתם נהנים מהאירוע.",s4:"מקבלים גלריה אונליין מעוצבת, מוכנה לשיתוף ולהורדה.",shotAt:"אירועים שצילמתי",cview:"צפייה",p1:"צילום שמרגיש את האנרגיה, את הצבעים ואת האנשים, לא רק מתעד.",p2:"כל התמונות בגלריה מקוונת מעוצבת, מוכנה לשיתוף ולהורדה.",p3:"מדברים ישירות איתי בוואטסאפ, בלי טפסים מסובכים ובלי מתווכים.",
@@ -1158,7 +1159,7 @@ en:{h1:"Real moments. Full energy.",heroLead:"Festivals and parties, sport, port
  colLab:"Galleries",colT:"All events",colP:"Every event is a complete gallery. Swipe sideways and tap to step in.",all:"All",allIn:"All of",
  workLab:"Selected",workT:"Selected work",workP:"One frame from every moment worth keeping. Tap to open.",
  worldLab:"3D experience",worldT:"Enter the world of Shiko",worldP:"For those who like to wander: a whole village where every field is a house and every event is a room, with music and atmosphere.",worldBtn:"Enter the world",worldShort:"The world of Shiko",world:"The world of Shiko",
- abLab:"Who I am",abT:"Shay Ifrah (Shiko), photographer · 27",abLead:"It all started in October 2025, when I stood in front of a beautiful view and suddenly saw it as a photograph. In that moment I knew I wanted to shoot. After a long reserve-duty service, the camera became my way of looking at the world, and I haven't put it down since.",abCta:"Let's work together",
+ abLab:"Who I am",abT:"Shay Ifrah (Shiko), photographer · 27",abLead:"I'm Shay Ifrah, a photographer, creator and a devoted lover of people and real moments. My love for photography was born in a not-so-simple time in my life, when the camera helped me look at the world a little differently and find much more light, colour and beauty in it. Since then, what began as a personal journey has become a true passion and a way of life.\n\nBetween festivals, sports fields and meetings with people, I look for the unplanned smiles, the hugs, the madness and the small moments that warm our hearts. Photography taught me to appreciate life a little more, and today I get to turn that feeling into memories for others.\n\nIn the end, if my photos made you smile, feel something or want to go back to a moment that has passed, for me that's the win.",abCta:"Let's work together",
  stE:"Events",stP:"Photos",stF:"Fields",
  bLab:"Booking",bTitle:"Let's shoot",bLead:"The best moments happen once. Tell me what you're planning, a festival, a game, a model book or video, and I'll get back to you with an offer built around it.",
  s1:"Send me a WhatsApp with the date, the place and the kind of event.",s2:"We agree on the style, the timing and what matters most to you.",s3:"Shoot day: I'm there for the moments, you enjoy the event.",s4:"You get a designed online gallery, ready to share and download.",shotAt:"Events I've shot",cview:"View",p1:"Photos that carry the energy, the colour and the people, not just a record.",p2:"Every shot in a designed online gallery, ready to share and download.",p3:"You talk to me directly on WhatsApp. No complicated forms, no middlemen.",
