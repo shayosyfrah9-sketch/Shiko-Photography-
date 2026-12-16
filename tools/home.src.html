@@ -1312,7 +1312,7 @@ EV.sort(function(a,b){ return CATS.indexOf(a.c)-CATS.indexOf(b.c); });
 var BYID={}, PHOTO={};
 EV.forEach(function(e){ BYID[e.id]=e; e.p.forEach(function(p,i){ PHOTO[p]={e:e,o:e.o[i],r:e.r[i]}; }); });
 function evOf(c){ return EV.filter(function(e){ return e.c===c; }); }
-var VID=[{id:"yuval-forest",t:"Yuval Forest",src:"media/video/yuval-forest.mp4",tz:"media/video/yuval-forest-teaser.mp4",po:"media/video/yuval-forest.jpg"}];
+var VID=[{id:"yuval-forest",t:"Yuval Forest",src:"media/video/yuval-forest.mp4",tz:"media/video/yuval-forest-teaser.mp4",po:"media/video/yuval-forest.webp"}];
 function nOf(c){ return c==="video"? VID.length : evOf(c).length; }
 function count(c){ return evOf(c).reduce(function(n,e){ return n+e.p.length; },0); }
 function SVG(id,cl){ return '<svg class="ico'+(cl?" "+cl:"")+'"><use href="#'+id+'"/></svg>'; }
