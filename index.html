@@ -14,8 +14,8 @@
 <meta name="theme-color" content="#fbf7f0">
 <link rel="icon" href="media/home/icon.png">
 <link rel="apple-touch-icon" href="media/home/icon.png">
-<link rel="preload" as="image" href="media/home/hero-fest-m.webp" media="(max-aspect-ratio: 1/1)" fetchpriority="high">
-<link rel="preload" as="image" href="media/home/hero-fest.webp" media="(min-aspect-ratio: 1/1)" fetchpriority="high">
+<link rel="preload" as="image" href="media/home/hero-01-m.webp" media="(max-aspect-ratio: 1/1)" fetchpriority="high">
+<link rel="preload" as="image" href="media/home/hero-01.webp" media="(min-aspect-ratio: 1/1)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500&display=swap">
@@ -958,6 +958,66 @@ html[dir=rtl] .mnu .mtop{flex-direction:row-reverse}
 .mnu .mwa .ico{color:#25d366}
 
 .about .lead{white-space:pre-line}
+
+/* 12 slides: thin progress lines, no labels */
+.dots{gap:8px!important;flex-wrap:nowrap}
+.dot{font-size:0!important;min-width:0!important;width:clamp(18px,2.4vw,34px);padding-top:14px!important}
+@media (max-width:640px){.dot{width:calc((100vw - 2*var(--ge,20px) - 11*6px)/12)!important}.dots{gap:6px!important}}
+
+/* booking wizard */
+.wz{max-width:620px;width:100%;justify-content:flex-start!important}
+.wz-top{display:flex;justify-content:space-between;align-items:baseline}
+.wz-top .lab{color:var(--gold)!important}
+.wz-n{font-size:12px;letter-spacing:.2em;color:var(--mute)}
+.wz-bar{height:1px;background:rgba(27,26,24,.12);margin:14px 0 22px;overflow:hidden}
+.wz-bar i{display:block;height:100%;background:var(--gold);transform-origin:right;transform:scaleX(.2);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+html[dir=ltr] .wz-bar i{transform-origin:left}
+.wz-vf{position:relative;aspect-ratio:16/10;overflow:hidden;background:#141312;--blur:10px;--zoom:1.18;--sat:0}
+.wz-vf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(var(--zoom));filter:blur(var(--blur)) saturate(var(--sat));transition:opacity .7s,transform 1.2s cubic-bezier(.2,.7,.2,1),filter 1.2s}
+.wz-vf img.on{opacity:1}
+.wz-vf b{position:absolute;width:18px;height:18px;border:0 solid rgba(255,255,255,.85);z-index:2}
+.wz-vf .c1{top:12px;left:12px;border-top-width:1px;border-left-width:1px}.wz-vf .c2{top:12px;right:12px;border-top-width:1px;border-right-width:1px}
+.wz-vf .c3{bottom:12px;left:12px;border-bottom-width:1px;border-left-width:1px}.wz-vf .c4{bottom:12px;right:12px;border-bottom-width:1px;border-right-width:1px}
+.wz-vf .fo{position:absolute;left:50%;top:50%;width:46px;height:30px;transform:translate(-50%,-50%);border:1px solid rgba(255,255,255,.6);z-index:2;transition:border-color .4s}
+.wz-vf .hud{position:absolute;z-index:2;color:#fff;font-size:11px;letter-spacing:.18em;text-transform:uppercase;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.wz-vf .h1{top:16px;inset-inline-start:40px}.wz-vf .h2{bottom:16px;inset-inline-start:40px}.wz-vf .h3{bottom:16px;inset-inline-end:40px}
+.wz-vf .fl{position:absolute;inset:0;background:#fff;opacity:0;z-index:3;pointer-events:none}
+.wz-vf.shot .fl{animation:wzfl .9s ease-out}
+.wz-vf.shot .fo{border-color:#9fd36b}
+@keyframes wzfl{0%{opacity:0}8%{opacity:.95}100%{opacity:0}}
+#form{position:relative;margin-top:26px;min-height:250px}
+.wz .st{border:0;margin:0;padding:0;min-width:0;display:none}
+.wz .st.on{display:block;animation:wzin .55s cubic-bezier(.2,.7,.2,1)}
+@keyframes wzin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.wz legend{padding:0;font-weight:300;font-size:clamp(24px,2.6vw,32px);letter-spacing:-.005em;margin-bottom:18px;color:var(--ink)}
+.wz .opts{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(27,26,24,.12)}
+.wz .opts button{background:none;border:0;border-bottom:1px solid rgba(27,26,24,.12);padding:18px 0;font:inherit;font-size:18px;font-weight:300;color:var(--ink);text-align:start;cursor:pointer;position:relative;transition:color .2s,padding .3s}
+.wz .opts button:nth-child(odd){border-inline-end:1px solid rgba(27,26,24,.12)}
+.wz .opts button:nth-child(even){padding-inline-start:18px}
+.wz .opts button::after{content:"";position:absolute;bottom:-1px;inset-inline-start:0;height:1px;width:0;background:var(--gold);transition:width .4s}
+.wz .opts button:hover::after,.wz .opts button[aria-pressed=true]::after{width:100%}
+.wz .opts button[aria-pressed=true]{color:var(--gold)}
+.wz .fld{display:block;margin-bottom:18px}
+.wz .fld span{display:block;font-size:12px;letter-spacing:.14em;color:var(--mute);margin-bottom:4px}
+.wz .fld input,.wz .fld textarea{width:100%!important;background:none!important;border:0!important;border-bottom:1px solid rgba(27,26,24,.2)!important;border-radius:0!important;padding:8px 0!important;font:inherit;font-size:18px!important;font-weight:300;color:var(--ink);outline:0;box-shadow:none!important;resize:none}
+.wz .fld input:focus,.wz .fld textarea:focus{border-bottom-color:var(--gold)!important}
+.wz .fld input[dir=ltr]{text-align:right}
+html[dir=ltr] .wz .fld input[dir=ltr]{text-align:left}
+.wz .sum{margin:0 0 22px;border-top:1px solid rgba(27,26,24,.12)}
+.wz .sum div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid rgba(27,26,24,.12)}
+.wz .sum dt{font-size:12px;letter-spacing:.14em;color:var(--mute)}
+.wz .sum dd{margin:0;font-weight:300;text-align:end}
+.wz .bk-wa span{font-size:17px}
+.wz-nav{display:flex;justify-content:flex-start;gap:34px;margin-top:12px}
+.wz-nav .wz-f{order:-1}
+.wz-nav button{background:none;border:0;padding:6px 0;font:inherit;font-size:14px;letter-spacing:.12em;color:var(--ink);cursor:pointer;border-bottom:1px solid transparent}
+.wz-nav .wz-f{border-bottom-color:var(--gold)}
+.wz-nav .wz-f::after{content:" ←"}
+html[dir=ltr] .wz-nav .wz-f::after{content:" →"}
+.wz-nav .wz-b{color:var(--mute)}
+.wz-direct{display:block;margin-top:30px;font-size:13px;color:var(--mute);text-decoration:none;letter-spacing:.04em}
+.wz-direct span[dir]{color:var(--ink);border-bottom:1px solid rgba(27,26,24,.25)}
+@media (max-width:640px){.wz .opts button{font-size:17px;padding:16px 0}.wz-vf{aspect-ratio:4/3}}
 </style>
 </head>
 <body>
@@ -1004,12 +1064,20 @@ setTimeout(function(){d.classList.add("go");setTimeout(function(){d.remove();},1
 <main>
 <section class="hero" id="top">
   <div class="slide on" data-k="fest">
-    <img class="lq" alt="" aria-hidden="true" src="data:image/webp;base64,UklGRmIBAABXRUJQVlA4IFYBAABwCACdASoWACgAPu1opk+ppiMiKqwBMB2JbACsMvtIp+bhVWP++6DDWyiMi2Cy6/rMBs2D8IGr8133859oH+Y6rb23hiBufezf1hIwAP61Vj2xJ8o/APH+la4q+VXTmG8FtEyNzdfFXYjUFSP2BLCT0Ss78yueWV767MbArVg8kI4u2fByhHljxXuwkBKnU8QkDeuqX03i8TNuEhBO9K9q06/lVogfGnmt1QBeCZHUVblhZvvExDlVU+H/uzeZNsE/cq1/S+iYGpv+chENqK6Bq7XmmLl8c/27is1JYv8ctvTyjuTndoYGuM6Zs/XNfSEQaBY27K6mAYRFQ6NFW3rXsFzATc4whOPwEEbtm7G0lSb0CnXR+VokBjcAE+1qgWRwTF3ZpZlwWBvRAEHU9lIIid+4SXEwr2kvquc81C8Ac5DSXJkGNgNvGMclQuji5vdmu85PAAA=">
-    <picture><source media="(max-aspect-ratio: 1/1)" srcset="media/home/hero-fest-m.webp"><img src="media/home/hero-fest.webp" alt="" fetchpriority="high" decoding="async" onload="this.parentNode.previousElementSibling.remove()"></picture>
+    <img class="lq" alt="" aria-hidden="true" src="data:image/webp;base64,UklGRhwBAABXRUJQVlA4IBABAABwBwCdASoWACgAPu1oq1AppiOiqqoBMB2JZQCsAYzGkhePVtcJmUeQOvgDWZD6R7GBeQqa2EDdJ+SRX/gLwNfQyrrkgAD+af05Wj/0da0RV7jnagoeKywycZVnEehPXI7dBtXoUyUyeqFaed91YgMP1XGqeXKwRH1xWtAM8hZ5Q+zApczGKSX1AbVnzVxEjBiRBNxc/7otqH55/M1B7bQtI82xxh6VNkamgL0JXtGM8eBh+ksjiQli8KXRmtQCvD7bLWZQCJmAGjTwa/BWZeLBoIfcTPi82OO3iIr3ATZMW+M0gpR7jKZsKbW7gQBA6wBkMkLbUwt64B4AHu+l5Dm3t0d4hGktPFmwAzUzJ3AAAA==">
+    <picture><source media="(max-aspect-ratio: 1/1)" srcset="media/home/hero-01-m.webp"><img src="media/home/hero-01.webp" alt="" fetchpriority="high" decoding="async" onload="this.parentNode.previousElementSibling.remove()"></picture>
   </div>
-  <div class="slide" data-k="sport" data-d="media/home/hero-sport.webp" data-m="media/home/hero-sport-m.webp"></div>
-  <div class="slide" data-k="model" data-d="media/home/hero-portrait.webp" data-m="media/home/hero-portrait-m.webp"></div>
-  <div class="slide" data-k="surf" data-d="media/home/hero-surf.webp" data-m="media/home/hero-surf-m.webp"></div>
+  <div class="slide" data-k="sport" data-d="media/home/hero-02.webp" data-m="media/home/hero-02-m.webp"></div>
+  <div class="slide" data-k="model" data-d="media/home/hero-03.webp" data-m="media/home/hero-03-m.webp"></div>
+  <div class="slide" data-k="fest" data-d="media/home/hero-04.webp" data-m="media/home/hero-04-m.webp"></div>
+  <div class="slide" data-k="sport" data-d="media/home/hero-05.webp" data-m="media/home/hero-05-m.webp"></div>
+  <div class="slide" data-k="model" data-d="media/home/hero-06.webp" data-m="media/home/hero-06-m.webp"></div>
+  <div class="slide" data-k="fest" data-d="media/home/hero-07.webp" data-m="media/home/hero-07-m.webp"></div>
+  <div class="slide" data-k="sport" data-d="media/home/hero-08.webp" data-m="media/home/hero-08-m.webp"></div>
+  <div class="slide" data-k="model" data-d="media/home/hero-09.webp" data-m="media/home/hero-09-m.webp"></div>
+  <div class="slide" data-k="fest" data-d="media/home/hero-10.webp" data-m="media/home/hero-10-m.webp"></div>
+  <div class="slide" data-k="sport" data-d="media/home/hero-11.webp" data-m="media/home/hero-11-m.webp"></div>
+  <div class="slide" data-k="model" data-d="media/home/hero-12.webp" data-m="media/home/hero-12-m.webp"></div>
   <div class="hcopy w">
     <span class="lab">Shiko Photography</span>
     <h1 class="h1" id="h1"></h1>
@@ -1069,20 +1137,31 @@ setTimeout(function(){d.classList.add("go");setTimeout(function(){d.remove();},1
       <ol class="steps"><li><span data-t="s1"></span></li><li><span data-t="s2"></span></li><li><span data-t="s3"></span></li><li><span data-t="s4"></span></li></ol>
     </div>
   </div>
-  <div class="bk-form">
-    <span class="cam" data-cam></span>
-    <h3 data-t="bFormT"></h3>
-    <form class="form mlf" id="form" novalidate>
-      <p class="ml">
-        <span data-t="m1"></span> <input name="n" autocomplete="name" data-tp="pName" size="9">
-        <span data-t="m2"></span><span class="chips" id="chips"></span><span data-t="m3"></span>
-        <input name="d" type="text" data-tp="dateP" size="7"> <span data-t="m4"></span> <input name="l" data-tp="pPlace" size="8"><span>.</span>
-        <span data-t="m5"></span> <input name="p" type="tel" inputmode="tel" autocomplete="tel" data-tp="pPhone" size="10"><span>.</span>
-      </p>
-      <label class="mlm"><span data-t="lMsg"></span><textarea name="m" rows="2"></textarea></label>
+  <div class="bk-form wz" id="wz">
+    <div class="wz-top"><span class="lab" data-t="bFormT"></span><span class="wz-n" id="wzN" dir="ltr"></span></div>
+    <div class="wz-bar"><i id="wzBar"></i></div>
+    <div class="wz-vf" id="wzVf" aria-hidden="true">
+      <img src="media/home/vf-fest.webp" alt="" loading="lazy" decoding="async"><img src="media/home/vf-sport.webp" alt="" loading="lazy" decoding="async"><img src="media/home/vf-model.webp" alt="" loading="lazy" decoding="async"><img src="media/home/vf-video.webp" alt="" loading="lazy" decoding="async">
+      <b class="c1"></b><b class="c2"></b><b class="c3"></b><b class="c4"></b><span class="fo"></span>
+      <span class="hud h1" id="hud1"></span><span class="hud h2" id="hud2"></span><span class="hud h3" id="hud3"></span>
+      <span class="fl"></span>
+    </div>
+    <form id="form" novalidate>
+      <fieldset class="st on"><legend data-t="q1"></legend><div class="opts" id="chips"></div></fieldset>
+      <fieldset class="st"><legend data-t="q2"></legend>
+        <label class="fld"><span data-t="lDate2"></span><input name="d" type="text" data-tp="dateP2"></label>
+        <label class="fld"><span data-t="lPlace2"></span><input name="l" data-tp="pPlace2"></label></fieldset>
+      <fieldset class="st"><legend data-t="q3"></legend>
+        <label class="fld"><span data-t="lName2"></span><input name="n" autocomplete="name"></label>
+        <label class="fld"><span data-t="lPhone2"></span><input name="p" type="tel" inputmode="tel" autocomplete="tel" dir="ltr"></label></fieldset>
+      <fieldset class="st"><legend data-t="q4"></legend>
+        <label class="fld"><span data-t="lMsg2"></span><textarea name="m" rows="3"></textarea></label></fieldset>
+      <fieldset class="st"><legend data-t="q5"></legend><dl class="sum" id="wzSum"></dl>
+        <button class="bk-wa" type="submit"><svg class="ico"><use href="#i-wa"/></svg><span data-t="wzSend"></span></button></fieldset>
       <p class="err" id="err" aria-live="polite"></p>
-      <button class="bk-wa" type="submit"><svg class="ico"><use href="#i-wa"/></svg><span>054-4351955</span></button>
+      <div class="wz-nav"><button type="button" class="wz-b" id="wzBack"><span data-t="wzBack"></span></button><button type="button" class="wz-f" id="wzNext"><span data-t="wzNext"></span></button></div>
     </form>
+    <a class="wz-direct" href="#" data-wa><span data-t="wzDirect"></span> <span dir="ltr">054-4351955</span></a>
   </div>
 </section>
 </main>
@@ -1123,7 +1202,7 @@ setTimeout(function(){d.classList.add("go");setTimeout(function(){d.remove();},1
 <script>
 (function(){
 "use strict";
-var EV=[{"id":"freeearth","c":"fest","g":null,"t":"FreeEarth","l":"https://matcha.photo/g/preview/cSkYXQLIHUmHdjJbrnpwLabesEyTwSQ7BF-8uFf98Eg","p":["2w2a1130","2w2a7353","2w2a0325","2w2a6163","2w2a6703","2w2a0481","2w2a7893","2w2a2044","2w2a1851","2w2a7788","2w2a0816"],"o":"vvvvvvvvvvv","r":[0.666,0.666,0.666,0.666,0.666,0.666,0.666,0.666,0.666,0.666,0.666]},{"id":"ozora","c":"fest","g":null,"t":"Ozora","l":"https://matcha.photo/g/preview/nL-4dUKJHeX4TCjdM3Wiw15tXVEi7Ach3oJy9ozav6w","p":["2w2a8093","2w2a5519","2w2a4138","2w2a4100","2w2a6354","2w2a7970","2w2a1484","2w2a6379","2w2a8084","2w2a9805","2w2a4101","2w2a6071","2w2a7998","2w2a8543","2w2a8614"],"o":"hhvhvhhvhhhhhhh","r":[1.499,1.499,0.666,1.499,0.666,1.499,1.499,0.666,1.499,1.499,1.499,1.499,1.499,1.499,1.499]},{"id":"zoodana","c":"fest","g":null,"t":"Zoodana","l":"https://drive.google.com/drive/folders/1dXHjTlNmW-bS1gmnrZGxtuIH2gwf07CH?usp=sharing","p":["2w2a4026","2w2a5837","2w2a4574","2w2a3767","2w2a3137","2w2a5677","2w2a3212","2w2a4978","2w2a5193","2w2a5570","2w2a3726","2w2a6068","2w2a6018","2w2a4572","2w2a2735","2w2a2634","2w2a2597","2w2a4593","2w2a4221","2w2a6117","2w2a5667","2w2a5449","2w2a6239"],"o":"hvhhvhvhvhvhvhhvhvhvhvv","r":[1.499,0.666,1.499,1.499,0.666,1.499,0.666,1.499,0.666,1.499,0.666,1.499,0.666,1.499,1.499,0.666,1.499,0.666,1.499,0.666,1.499,0.666,0.666]},{"id":"goaland","c":"fest","g":null,"t":"Goaland","l":"https://shikophotography.pixieset.com/goaland/","p":["goa0413","goa0462","goa0571","goa0659","goa0709","goa0717","goa0754","goa0818","goa0871","goa0954","goa0997","goa1022","goa1070","goa1167","goa1214","goa1240","goa1288","goa1398","goa1501","goa1720"],"o":"hvvvvhhvvvvhhhvhhvvh","r":[1.499,0.666,0.666,0.666,0.666,1.499,1.499,0.666,0.666,0.666,0.666,1.499,1.499,1.499,0.666,1.499,1.499,0.666,0.666,1.513]},{"id":"bardak","c":"fest","g":null,"t":"Bardak","l":"https://shikophotography.pixieset.com/bardak/","p":["bar0034","bar0101","bar0132","bar0234","bar0318","bar0470","bar0507","bar0566","bar0650","bar0700","bar0713","bar0971","bar0365","bar1239","bar8860","bar8960","bar9429","bar9552","bar9684","bar9809"],"o":"hhvhhvvhvvvvhhvhvvvh","r":[1.499,1.499,0.666,1.499,1.499,0.666,0.666,1.499,0.666,0.666,0.666,0.666,1.499,1.499,0.666,1.499,0.666,0.666,0.666,1.499]},{"id":"hippietipi","c":"fest","g":null,"t":"Hippietipi","l":"https://shikophotography.pixieset.com/hippietipi/","p":["hip5076","hip5106","hip5146","hip5179","hip5285","hip5340","hip5371","hip5456","hip5522","hip5592","hip5789","hip5799","hip5850","hip5855","hip6003","hip6118","hip6176","hip6227","hip6337","hip6474"],"o":"vvhvvvvvvvvvvvvvvhvh","r":[0.666,0.666,1.499,0.666,0.666,0.666,0.666,0.666,0.666,0.666,0.666,0.666,0.666,0.666,0.666,0.666,0.666,1.499,0.666,1.499]},{"id":"soundsoflove","c":"fest","g":null,"t":"Sounds of Love","l":"https://shikophotography.pixieset.com/soundsoflove/","p":["sol0177","sol0153","sol0412","sol0712","sol0566","sol0567","sol0254","sol0626","sol0702","sol0759","sol0839","sol1049","sol1175","sol1217","sol1322","sol1368","sol1429","sol1740","sol1826","sol1838"],"o":"vvhhhhvhvvvvvvvvvvvv","r":[0.666,0.666,1.499,1.499,1.499,1.499,0.777,1.499,0.666,0.666,0.863,0.666,0.666,0.666,0.666,0.666,0.666,0.666,0.666,0.666]},{"id":"sfera","c":"fest","g":null,"t":"Sfera","l":"https://shikophotography.pixieset.com/sfera/","p":["sfr1937","sfr3021","sfr1973","sfr2061","sfr1984","sfr2080","sfr2102","sfr2122","sfr2217","sfr2417","sfr2465","sfr2553","sfr2647","sfr2799","sfr2835","sfr2947","sfr2962","sfr3127","sfr2014","sfr3213","sfr3246","sfr3282","sfr3456","sfr3066"],"o":"hvhvhvhhhhhvvvvvhhhvvvvv","r":[1.499,0.667,1.499,0.667,1.499,0.667,1.499,1.499,1.499,1.499,1.499,0.667,0.667,0.667,0.667,0.667,1.499,1.499,1.499,0.667,0.667,0.667,0.667,0.667]},{"id":"matchday","c":"sport","g":"football","t":"מכבי תל אביב","l":"","p":["2w2a0676","2w2a9504","2w2a0537","2w2a0518","2w2a0492","2w2a9638","2w2a0827","2w2a9642"],"o":"hvhvhhhh","r":[1.499,0.666,1.499,0.666,1.499,1.499,1.499,1.499]},{"id":"rishon","c":"sport","g":"basketball","t":"מכבי ראשון","l":"https://shikophotography.pixieset.com/mkbyrashvnltsyvnbaryqb/","p":["2w2a7135","2w2a7143","2w2a6475","2w2a7285","2w2a7307","2w2a6990","2w2a7546","2w2a7005","2w2a7647","2w2a6498","2w2a7278","2w2a7022","2w2a7734","2w2a6462","2w2a6537","2w2a6585","2w2a6668","2w2a6810","2w2a6917","2w2a6939"],"o":"hhhhhhhhhhhvvhhhvhvv","r":[1.499,1.499,1.499,1.499,1.499,1.499,1.499,1.499,1.499,1.499,1.499,0.666,0.666,1.499,1.499,1.499,0.666,1.499,0.666,0.666]},{"id":"miluim","c":"sport","g":"basketball","t":"ליגת המילואימניקים","l":"","p":["2w2a7966","2w2a8009","2w2a8099","2w2a8176","2w2a8190","2w2a8244","2w2a8222","2w2a8445","2w2a8453","2w2a8454","2w2a8534"],"o":"hhhhhhvhhhh","r":[1.499,1.499,1.499,1.499,1.499,1.499,0.666,1.499,1.499,1.499,1.499]},{"id":"surf","c":"sport","g":"surfing","t":"Surfing","l":"","p":["surf0001","surf0002","surf0003","surf0004","surf0005","surf0006","surf0007"],"o":"hhhhhhh","r":[1.212,1.283,1.499,1.499,1.499,1.499,1.499]},{"id":"maya","c":"model","g":null,"t":"Mayu Portraits","l":"https://shikophotography.pixieset.com/mayuportraits","p":["2w2a5595","2w2a5597","2w2a5611","2w2a5613","2w2a5617","2w2a5634","2w2a5687","2w2a5720","2w2a5722","2w2a5738","2w2a5751","2w2a5757","2w2a5763","2w2a5765","2w2a5796","2w2a5807","2w2a5818","2w2a5858","2w2a6015","2w2a6046","2w2a6047","2w2a6058","2w2a6061","2w2a6069","2w2a6083","2w2a6128","2w2a6129","2w2a6147","2w2a6161","2w2a6193","2w2a6214","2w2a6227","2w2a6306","2w2a6336","2w2a6376","2w2a6384","2w2a6393","2w2a6398","2w2a6400"],"o":"hhhhhhvhhhhhhhhhvvhhhhhvhhhhvvvvvhvhvvv","r":[1.499,1.499,1.499,1.499,1.499,1.499,0.666,1.499,1.499,1.499,1.499,1.499,1.499,1.499,1.499,1.499,0.863,0.666,1.478,1.499,1.499,1.499,1.499,0.666,1.499,1.499,1.499,1.499,0.666,0.666,0.666,0.666,0.666,1.499,0.666,1.499,0.666,0.666,0.666]},{"id":"yuval","c":"model","g":null,"t":"Yuval Portraits","l":"https://shikophotography.pixieset.com/yuvalportraits/","p":["yuv5072","yuv4590","yuv4604","yuv4508","yuv4519","yuv4561","yuv4571","yuv4587","yuv4614","yuv4633","yuv4679","yuv4689","yuv4711","yuv4729","yuv4749","yuv4754","yuv4827","yuv4917","yuv4934","yuv4970","yuv4980","yuv5029","yuv5077","yuv5094","yuv5120","yuv5180","yuv5200","yuv5227"],"o":"vvvvhhhvvhhvvvvhvhhvhhhhvhhv","r":[0.667,0.667,0.667,0.667,1.499,1.499,1.499,0.667,0.667,1.499,1.499,0.667,0.667,0.667,0.667,1.499,0.667,1.499,1.499,0.667,1.499,1.499,1.499,1.499,0.667,1.499,1.499,0.667]},{"id":"amit","c":"model","g":null,"t":"Amit","l":"https://shikophotography.pixieset.com/httpswame972544351955/","p":["2w2a8496","2w2a8512","2w2a8573","2w2a8517","2w2a8282","2w2a8610","2w2a8646","2w2a8777","2w2a8704","2w2a8728","2w2a8891","2w2a8279"],"o":"hhvhshhvhhvh","r":[1.499,1.499,0.666,1.499,1.0,1.499,1.499,0.666,1.499,1.499,0.666,1.499]},{"id":"shira","c":"model","g":null,"t":"Shira","l":"","p":["2w2a0403","2w2a0408","2w2a0413","2w2a0416","2w2a0421","2w2a0430","2w2a0440","2w2a0443","2w2a0448","2w2a0454","2w2a0480","2w2a0514","2w2a0523","2w2a0541","2w2a0581","2w2a0588","2w2a0599","2w2a0641","2w2a0649","2w2a0656","2w2a0728","2w2a0745","2w2a0751","2w2a0802","2w2a0843","2w2a0866","2w2a0953","2w2a0971","2w2a0990","2w2a1005","2w2a1019","2w2a1028","2w2a1059","2w2a1101","2w2a1125","2w2a1143","2w2a1190","2w2a1250","2w2a1252","2w2a1256","2w2a1269","2w2a1272"],"o":"vvvvvvvhhvhhhvhvvvhvhvvvhhvvvvvvvvhhhvvvhh","r":[0.666,0.666,0.666,0.666,0.666,0.666,0.666,1.499,1.499,0.666,1.499,1.499,1.499,0.666,1.499,0.666,0.666,0.666,1.499,0.666,1.499,0.666,0.666,0.666,1.499,1.499,0.666,0.666,0.666,0.666,0.666,0.666,0.666,0.666,1.499,1.499,1.499,0.666,0.666,0.666,1.499,1.499]},{"id":"noa","c":"model","g":null,"t":"Noa","l":"","p":["2w2a2961","2w2a2981","2w2a2988","2w2a2992","2w2a2997","2w2a3009","2w2a3037","2w2a3039","2w2a3049","2w2a3060","2w2a3067","2w2a3113","2w2a3119","2w2a3135","2w2a3153","2w2a3168","2w2a3173","2w2a3183","2w2a3226","2w2a3232","2w2a3247","2w2a3268","2w2a3283","2w2a3301","2w2a3324","2w2a3558","2w2a3577","2w2a3618","2w2a3620","2w2a3624","2w2a3654","2w2a3664","2w2a3680","2w2a3689","2w2a3699","2w2a3716","2w2a3727","2w2a3757","2w2a3770","2w2a3780"],"o":"hvhvvhvvvvvvvvhvvhvhvhvhvvvvvvvhvvhhvhvv","r":[1.499,0.666,1.499,0.666,0.666,1.368,0.666,0.666,0.666,0.666,0.666,0.666,0.666,0.666,1.499,0.666,0.666,1.499,0.588,1.702,0.666,1.499,0.666,1.499,0.666,0.666,0.666,0.666,0.666,0.666,0.666,1.499,0.666,0.666,1.448,1.499,0.666,1.499,0.666,0.666]},{"id":"eden","c":"model","g":null,"t":"Eden","l":"","p":["eden7441","eden7416","eden7492","eden7511","eden7563","eden7615","eden7633","eden7656","eden7672","eden7696","eden7713","eden7725","eden7744","eden7811","eden7850","eden7886","eden7926","eden7959","eden8028","eden8059","eden8123","eden8139","eden8207","eden8225","eden8262"],"o":"hhhhvvvhhvvhhhhhvvhhvvvhv","r":[1.499,1.499,1.499,1.499,0.666,0.666,0.666,1.499,1.499,0.666,0.666,1.499,1.499,1.499,1.499,1.499,0.666,0.666,1.499,1.499,0.666,0.666,0.666,1.499,0.666]},{"id":"maya2","c":"model","g":null,"t":"Maya Portraits","l":"https://shikophotography.pixieset.com/mayaportraits/","p":["maya8608","maya8612","maya8634","maya8640","maya8653","maya8680","maya8692","maya8714","maya8727","maya8740","maya8797","maya8822","maya8840","maya8846","maya8857","maya8862","maya8916","maya8924","maya8950","maya8965","maya8999","maya9011","maya9026","maya9033","maya9038"],"o":"vhvvhhvvhvhvvhhhvvvhvvvvv","r":[0.666,1.499,0.666,0.666,1.499,1.499,0.666,0.666,1.499,0.666,1.499,0.666,0.666,1.499,1.499,1.499,0.666,0.666,0.666,1.499,0.666,0.666,0.666,0.666,0.666]}];
+var EV=[{"id":"freeearth","c":"fest","g":null,"t":"FreeEarth","l":"https://matcha.photo/g/preview/cSkYXQLIHUmHdjJbrnpwLabesEyTwSQ7BF-8uFf98Eg","p":["2w2a1130","2w2a7353","2w2a0325","2w2a6163","2w2a6703","2w2a0481","2w2a7893","2w2a2044","2w2a1851","2w2a7788","2w2a0816"],"o":"vvvvvvvvvvv","r":[0.666,0.666,0.666,0.666,0.666,0.666,0.666,0.666,0.666,0.666,0.666]},{"id":"ozora","c":"fest","g":null,"t":"Ozora","l":"https://matcha.photo/g/preview/nL-4dUKJHeX4TCjdM3Wiw15tXVEi7Ach3oJy9ozav6w","p":["2w2a8093","2w2a5519","2w2a4138","2w2a4100","2w2a6354","2w2a7970","2w2a1484","2w2a6379","2w2a8084","2w2a9805","2w2a4101","2w2a6071","2w2a7998","2w2a8543","2w2a8614"],"o":"hhvhvhhvhhhhhhh","r":[1.499,1.499,0.666,1.499,0.666,1.499,1.499,0.666,1.499,1.499,1.499,1.499,1.499,1.499,1.499]},{"id":"zoodana","c":"fest","g":null,"t":"Zoodana","l":"https://drive.google.com/drive/folders/1dXHjTlNmW-bS1gmnrZGxtuIH2gwf07CH?usp=sharing","p":["2w2a4026","2w2a5837","2w2a4574","2w2a3767","2w2a3137","2w2a5677","2w2a3212","2w2a4978","2w2a5193","2w2a5570","2w2a3726","2w2a6068","2w2a6018","2w2a4572","2w2a2735","2w2a2634","2w2a2597","2w2a4593","2w2a4221","2w2a6117","2w2a5667","2w2a5449","2w2a6239"],"o":"hvhhvhvhvhvhvhhvhvhvhvv","r":[1.499,0.666,1.499,1.499,0.666,1.499,0.666,1.499,0.666,1.499,0.666,1.499,0.666,1.499,1.499,0.666,1.499,0.666,1.499,0.666,1.499,0.666,0.666]},{"id":"goaland","c":"fest","g":null,"t":"Goaland","l":"https://shikophotography.pixieset.com/goaland/","p":["goa0413","goa0462","goa0571","goa0659","goa0709","goa0717","goa0754","goa0818","goa0871","goa0954","goa0997","goa1022","goa1070","goa1167","goa1214","goa1240","goa1288","goa1398","goa1501","goa1720"],"o":"hvvvvhhvvvvhhhvhhvvh","r":[1.499,0.666,0.666,0.666,0.666,1.499,1.499,0.666,0.666,0.666,0.666,1.499,1.499,1.499,0.666,1.499,1.499,0.666,0.666,1.513]},{"id":"bardak","c":"fest","g":null,"t":"Bardak","l":"https://shikophotography.pixieset.com/bardak/","p":["bar0034","bar0101","bar0132","bar0234","bar0318","bar0470","bar0507","bar0566","bar0650","bar0700","bar0713","bar0971","bar0365","bar1239","bar8860","bar8960","bar9429","bar9552","bar9684","bar9809"],"o":"hhvhhvvhvvvvhhvhvvvh","r":[1.499,1.499,0.666,1.499,1.499,0.666,0.666,1.499,0.666,0.666,0.666,0.666,1.499,1.499,0.666,1.499,0.666,0.666,0.666,1.499]},{"id":"hippietipi","c":"fest","g":null,"t":"Hippietipi","l":"https://shikophotography.pixieset.com/hippietipi/","p":["hip5076","hip5106","hip5146","hip5179","hip5285","hip5340","hip5371","hip5456","hip5522","hip5592","hip5789","hip5799","hip5850","hip5855","hip6003","hip6118","hip6176","hip6227","hip6337","hip6474"],"o":"vvhvvvvvvvvvvvvvvhvh","r":[0.666,0.666,1.499,0.666,0.666,0.666,0.666,0.666,0.666,0.666,0.666,0.666,0.666,0.666,0.666,0.666,0.666,1.499,0.666,1.499]},{"id":"soundsoflove","c":"fest","g":null,"t":"Sounds of Love","l":"https://shikophotography.pixieset.com/soundsoflove/","p":["sol0177","sol0153","sol0412","sol0712","sol0566","sol0567","sol0254","sol0626","sol0702","sol0759","sol0839","sol1049","sol1175","sol1217","sol1322","sol1368","sol1429","sol1740","sol1826","sol1838"],"o":"vvhhhhvhvvvvvvvvvvvv","r":[0.666,0.666,1.499,1.499,1.499,1.499,0.777,1.499,0.666,0.666,0.863,0.666,0.666,0.666,0.666,0.666,0.666,0.666,0.666,0.666]},{"id":"sfera","c":"fest","g":null,"t":"Sfera","l":"https://shikophotography.pixieset.com/sfera/","p":["sfr1937","sfr3021","sfr1973","sfr2061","sfr1984","sfr2080","sfr2102","sfr2122","sfr2217","sfr2417","sfr2465","sfr2553","sfr2647","sfr2799","sfr2835","sfr2947","sfr2962","sfr3127","sfr2014","sfr3213","sfr3246","sfr3282","sfr3456","sfr3066"],"o":"hvhvhvhhhhhvvvvvhhhvvvvv","r":[1.499,0.667,1.499,0.667,1.499,0.667,1.499,1.499,1.499,1.499,1.499,0.667,0.667,0.667,0.667,0.667,1.499,1.499,1.499,0.667,0.667,0.667,0.667,0.667]},{"id":"matchday","c":"sport","g":"football","t":"מכבי תל אביב","l":"","p":["2w2a0676","2w2a9504","2w2a0537","2w2a0518","2w2a0492","2w2a9638","2w2a0827","2w2a9642"],"o":"hvhvhhhh","r":[1.499,0.666,1.499,0.666,1.499,1.499,1.499,1.499]},{"id":"rishon","c":"sport","g":"basketball","t":"מכבי ראשון","l":"https://shikophotography.pixieset.com/mkbyrashvnltsyvnbaryqb/","p":["2w2a7135","2w2a7143","2w2a6475","2w2a7285","2w2a7307","2w2a6990","2w2a7546","2w2a7005","2w2a7647","2w2a6498","2w2a7278","2w2a7022","2w2a7734","2w2a6462","2w2a6537","2w2a6585","2w2a6668","2w2a6810","2w2a6917","2w2a6939"],"o":"hhhhhhhhhhhvvhhhvhvv","r":[1.499,1.499,1.499,1.499,1.499,1.499,1.499,1.499,1.499,1.499,1.499,0.666,0.666,1.499,1.499,1.499,0.666,1.499,0.666,0.666]},{"id":"miluim","c":"sport","g":"basketball","t":"ליגת המילואימניקים","l":"","p":["2w2a7966","2w2a8009","2w2a8099","2w2a8176","2w2a8190","2w2a8244","2w2a8222","2w2a8445","2w2a8453","2w2a8454","2w2a8534"],"o":"hhhhhhvhhhh","r":[1.499,1.499,1.499,1.499,1.499,1.499,0.666,1.499,1.499,1.499,1.499]},{"id":"surf","c":"sport","g":"surfing","t":"Surfing","l":"","p":["surf0001","surf0002","surf0003","surf0004","surf0005","surf0006","surf0007"],"o":"hhhhhhh","r":[1.212,1.283,1.499,1.499,1.499,1.499,1.499]},{"id":"maya","c":"model","g":null,"t":"Mayu Portraits","l":"https://shikophotography.pixieset.com/mayuportraits","p":["2w2a5595","2w2a5597","2w2a5611","2w2a5613","2w2a5617","2w2a5634","2w2a5687","2w2a5720","2w2a5722","2w2a5738","2w2a5751","2w2a5757","2w2a5763","2w2a5765","2w2a5796","2w2a5807","2w2a5818","2w2a5858","2w2a6015","2w2a6046","2w2a6047","2w2a6058","2w2a6061","2w2a6069","2w2a6083","2w2a6128","2w2a6129","2w2a6147","2w2a6161","2w2a6193","2w2a6214","2w2a6227","2w2a6306","2w2a6336","2w2a6376","2w2a6384","2w2a6393","2w2a6398","2w2a6400"],"o":"hhhhhhvhhhhhhhhhvvhhhhhvhhhhvvvvvhvhvvv","r":[1.499,1.499,1.499,1.499,1.499,1.499,0.666,1.499,1.499,1.499,1.499,1.499,1.499,1.499,1.499,1.499,0.863,0.666,1.478,1.499,1.499,1.499,1.499,0.666,1.499,1.499,1.499,1.499,0.666,0.666,0.666,0.666,0.666,1.499,0.666,1.499,0.666,0.666,0.666]},{"id":"yuval","c":"model","g":null,"t":"Yuval Portraits","l":"https://shikophotography.pixieset.com/yuvalportraits/","p":["yuv5072","yuv4590","yuv4604","yuv4508","yuv4519","yuv4561","yuv4571","yuv4587","yuv4614","yuv4633","yuv4679","yuv4689","yuv4711","yuv4729","yuv4749","yuv4754","yuv4827","yuv4917","yuv4934","yuv4970","yuv4980","yuv5029","yuv5077","yuv5094","yuv5120","yuv5180","yuv5200","yuv5227"],"o":"vvvvhhhvvhhvvvvhvhhvhhhhvhhv","r":[0.667,0.667,0.667,0.667,1.499,1.499,1.499,0.667,0.667,1.499,1.499,0.667,0.667,0.667,0.667,1.499,0.667,1.499,1.499,0.667,1.499,1.499,1.499,1.499,0.667,1.499,1.499,0.667]},{"id":"amit","c":"model","g":null,"t":"Amit","l":"https://shikophotography.pixieset.com/httpswame972544351955/","p":["2w2a8496","2w2a8512","2w2a8573","2w2a8517","2w2a8282","2w2a8610","2w2a8646","2w2a8777","2w2a8704","2w2a8728","2w2a8891","2w2a8279"],"o":"hhvhshhvhhvh","r":[1.499,1.499,0.666,1.499,1.0,1.499,1.499,0.666,1.499,1.499,0.666,1.499]},{"id":"shira","c":"model","g":null,"t":"Shira","l":"","p":["2w2a0403","2w2a0408","2w2a0413","2w2a0416","2w2a0421","2w2a0430","2w2a0440","2w2a0443","2w2a0448","2w2a0454","2w2a0480","2w2a0514","2w2a0523","2w2a0541","2w2a0581","2w2a0588","2w2a0599","2w2a0641","2w2a0649","2w2a0656","2w2a0728","2w2a0745","2w2a0751","2w2a0802","2w2a0843","2w2a0866","2w2a0953","2w2a0971","2w2a0990","2w2a1005","2w2a1019","2w2a1028","2w2a1059","2w2a1101","2w2a1125","2w2a1143","2w2a1190","2w2a1250","2w2a1252","2w2a1256","2w2a1269","2w2a1272"],"o":"vvvvvvvhhvhhhvhvvvhvhvvvhhvvvvvvvvhhhvvvhh","r":[0.666,0.666,0.666,0.666,0.666,0.666,0.666,1.499,1.499,0.666,1.499,1.499,1.499,0.666,1.499,0.666,0.666,0.666,1.499,0.666,1.499,0.666,0.666,0.666,1.499,1.499,0.666,0.666,0.666,0.666,0.666,0.666,0.666,0.666,1.499,1.499,1.499,0.666,0.666,0.666,1.499,1.499]},{"id":"noa","c":"model","g":null,"t":"Noa","l":"","p":["2w2a2961","2w2a2981","2w2a2988","2w2a2992","2w2a2997","2w2a3009","2w2a3037","2w2a3039","2w2a3049","2w2a3060","2w2a3067","2w2a3113","2w2a3119","2w2a3135","2w2a3153","2w2a3168","2w2a3173","2w2a3183","2w2a3226","2w2a3232","2w2a3247","2w2a3268","2w2a3283","2w2a3301","2w2a3324","2w2a3558","2w2a3577","2w2a3618","2w2a3620","2w2a3624","2w2a3654","2w2a3664","2w2a3680","2w2a3689","2w2a3699","2w2a3716","2w2a3727","2w2a3757","2w2a3770","2w2a3780"],"o":"hvhvvhvvvvvvvvhvvhvhvhvhvvvvvvvhvvhhvhvv","r":[1.499,0.666,1.499,0.666,0.666,1.368,0.666,0.666,0.666,0.666,0.666,0.666,0.666,0.666,1.499,0.666,0.666,1.499,0.588,1.702,0.666,1.499,0.666,1.499,0.666,0.666,0.666,0.666,0.666,0.666,0.666,1.499,0.666,0.666,1.448,1.499,0.666,1.499,0.666,0.666]},{"id":"eden","c":"model","g":null,"t":"Eden","l":"","p":["eden7441","eden7416","eden7492","eden7511","eden7563","eden7615","eden7633","eden7656","eden7672","eden7696","eden7713","eden7725","eden7744","eden7811","eden7850","eden7886","eden7926","eden7959","eden8028","eden8059","eden8123","eden8139","eden8207","eden8225","eden8262"],"o":"hhhhvvvhhvvhhhhhvvhhvvvhv","r":[1.499,1.499,1.499,1.499,0.666,0.666,0.666,1.499,1.499,0.666,0.666,1.499,1.499,1.499,1.499,1.499,0.666,0.666,1.499,1.499,0.666,0.666,0.666,1.499,0.666]},{"id":"shairon","c":"model","g":null,"t":"Shai Ron Portraits","l":"https://shikophotography.pixieset.com/shaironportraits/","p":["shr9404","shr9513","shr9246","shr9256","shr9268","shr9278","shr9302","shr9322","shr9334","shr9337","shr9343","shr9362","shr9372","shr9378","shr9389","shr9398","shr9400","shr9415","shr9427","shr9438","shr9447","shr9533","shr9547","shr9550","shr9565","shr9571","shr9580","shr9592","shr9593","shr9596"],"o":"hvhvhvhvvhhhvhhvhvhvvvvvhvhvvv","r":[1.499,0.667,1.499,0.667,1.499,0.667,1.499,0.667,0.667,1.499,1.499,1.499,0.667,1.499,1.499,0.667,1.499,0.667,1.499,0.667,0.667,0.667,0.667,0.667,1.499,0.667,1.499,0.667,0.667,0.667]},{"id":"maya2","c":"model","g":null,"t":"Maya Portraits","l":"https://shikophotography.pixieset.com/mayaportraits/","p":["maya8608","maya8612","maya8634","maya8640","maya8653","maya8680","maya8692","maya8714","maya8727","maya8740","maya8797","maya8822","maya8840","maya8846","maya8857","maya8862","maya8916","maya8924","maya8950","maya8965","maya8999","maya9011","maya9026","maya9033","maya9038"],"o":"vhvvhhvvhvhvvhhhvvvhvvvvv","r":[0.666,1.499,0.666,0.666,1.499,1.499,0.666,0.666,1.499,0.666,1.499,0.666,0.666,1.499,1.499,1.499,0.666,0.666,0.666,1.499,0.666,0.666,0.666,0.666,0.666]}];
 var WA="972544351955";
 var WORLD="world.html";               /* the 3D village */
 var PH="media/photos/", TW="media/w/", TH="media/th/", HM="media/home/";
@@ -1148,7 +1227,7 @@ he:{h1:"רגעים אמיתיים. באנרגיה מלאה.",heroLead:"צילו�
  lName:"שם",lPhone:"טלפון",lType:"מה מצלמים?",lDate:"תאריך",dateP:"תאריך",lPlace:"מיקום",lMsg:"פרטים נוספים",send:"שליחה בוואטסאפ",
  types:["מסיבה / פסטיבל","ספורט","פורטרט / בוק","וידאו"],typesS:["פסטיבל","ספורט","פורטרט","וידאו"],m1:"היי שיקו, קוראים לי",m2:"ואני מחפש/ת צלם ל",m3:". האירוע ב־",m4:"ב",m5:"אפשר לחזור אליי ב־",pName:"השם שלך",pPlace:"מיקום",pPhone:"טלפון",errReq:"כדי שאוכל לחזור אליך, מלא שם וטלפון.",hi:"היי שיקו, אשמח לפרטים על צילום",kName:"שם",kPhone:"טלפון",kType:"סוג",kDate:"תאריך",kPlace:"מיקום",kMsg:"פרטים",
  ftBig:"יש לכם אירוע? בואו נדבר.",
- home:"בית",mnTalk:"בואו נדבר",mtLab:"המיזם שלי",mtTxt:"אחרי האירוע, כל אורח מקבל בוואטסאפ גלריה פרטית עם התמונות שהוא מופיע בהן. סלפי אחד בהרשמה, ו־Matcha מוצאת אותו בכל תמונה.",mtGo:"לדף של Matcha",events:"אירועים",photos:"תמונות",full:"לגלריה המלאה",view:"לצפייה בגלריה",soon:"בקרוב",like:"רוצים צילום כזה?",likeT:"רוצים גלריה כזאת מהאירוע שלכם?",next:"האירוע הבא",back:"חזרה",share:"שיתוף",copied:"הקישור הועתק",fromEv:"מתוך",matcha:"הגלריות מוגשות ב־Matcha",waHi:"היי שיקו, ראיתי את האתר ואשמח לפרטים על צילום",waEv:"היי שיקו, ראיתי את הגלריה של {e} ואשמח לפרטים על צילום דומה"},
+ home:"בית",q1:"מה מצלמים?",q2:"מתי ואיפה?",q3:"עם מי אני מדבר?",q4:"משהו שכדאי שאדע?",q5:"זה הפריים שלכם",lDate2:"תאריך",dateP2:"למשל 12.3",lPlace2:"מקום",pPlace2:"עיר / מקום האירוע",lName2:"שם",lPhone2:"טלפון",lMsg2:"פרטים נוספים (לא חובה)",wzSend:"שליחה בוואטסאפ",wzBack:"חזרה",wzNext:"המשך",wzDirect:"מעדיפים לדבר ישר?",mnTalk:"בואו נדבר",mtLab:"המיזם שלי",mtTxt:"אחרי האירוע, כל אורח מקבל בוואטסאפ גלריה פרטית עם התמונות שהוא מופיע בהן. סלפי אחד בהרשמה, ו־Matcha מוצאת אותו בכל תמונה.",mtGo:"לדף של Matcha",events:"אירועים",photos:"תמונות",full:"לגלריה המלאה",view:"לצפייה בגלריה",soon:"בקרוב",like:"רוצים צילום כזה?",likeT:"רוצים גלריה כזאת מהאירוע שלכם?",next:"האירוע הבא",back:"חזרה",share:"שיתוף",copied:"הקישור הועתק",fromEv:"מתוך",matcha:"הגלריות מוגשות ב־Matcha",waHi:"היי שיקו, ראיתי את האתר ואשמח לפרטים על צילום",waEv:"היי שיקו, ראיתי את הגלריה של {e} ואשמח לפרטים על צילום דומה"},
 en:{h1:"Real moments. Full energy.",heroLead:"Festivals and parties, sport, portraits and video. Moments that happen once, in photos that stay.",bookWa:"Book on WhatsApp",bookShort:"Book",seeWork:"View galleries",scroll:"Scroll",
  navAbout:"About",navBook:"Booking",
  c:{fest:"Festivals",sport:"Sport",model:"Portraits",video:"Video"},
@@ -1166,7 +1245,7 @@ en:{h1:"Real moments. Full energy.",heroLead:"Festivals and parties, sport, port
  lName:"Name",lPhone:"Phone",lType:"What are we shooting?",lDate:"Date",dateP:"date",lPlace:"Location",lMsg:"More details",send:"Send on WhatsApp",
  types:["Party / festival","Sport","Portrait / book","Video"],typesS:["festival","sport","portrait","video"],m1:"Hi Shiko, my name is",m2:"and I'm looking for a photographer for a",m3:". The event is on",m4:"in",m5:"You can reach me at",pName:"your name",pPlace:"location",pPhone:"phone",errReq:"Add your name and phone so I can get back to you.",hi:"Hi Shiko, I'd like details about a shoot",kName:"Name",kPhone:"Phone",kType:"Type",kDate:"Date",kPlace:"Location",kMsg:"Details",
  ftBig:"Got an event? Let's talk.",
- home:"Home",mnTalk:"Let's talk",mtLab:"My venture",mtTxt:"After the event, every guest gets a private WhatsApp gallery with the photos they appear in. One selfie at sign-up, and Matcha finds them in every photo.",mtGo:"Visit Matcha",events:"events",photos:"photos",full:"Full gallery",view:"View gallery",soon:"Coming soon",like:"Want a shoot like this?",likeT:"Want a gallery like this from your event?",next:"Next event",back:"Back",share:"Share",copied:"Link copied",fromEv:"From",matcha:"Galleries served by Matcha",waHi:"Hi Shiko, I saw your site and I'd like details about a shoot",waEv:"Hi Shiko, I saw the {e} gallery and I'd like details about a similar shoot"}
+ home:"Home",q1:"What are we shooting?",q2:"When and where?",q3:"Who am I talking to?",q4:"Anything I should know?",q5:"This is your frame",lDate2:"Date",dateP2:"e.g. 12.3",lPlace2:"Place",pPlace2:"City / venue",lName2:"Name",lPhone2:"Phone",lMsg2:"More details (optional)",wzSend:"Send on WhatsApp",wzBack:"Back",wzNext:"Next",wzDirect:"Rather talk directly?",mnTalk:"Let's talk",mtLab:"My venture",mtTxt:"After the event, every guest gets a private WhatsApp gallery with the photos they appear in. One selfie at sign-up, and Matcha finds them in every photo.",mtGo:"Visit Matcha",events:"events",photos:"photos",full:"Full gallery",view:"View gallery",soon:"Coming soon",like:"Want a shoot like this?",likeT:"Want a gallery like this from your event?",next:"Next event",back:"Back",share:"Share",copied:"Link copied",fromEv:"From",matcha:"Galleries served by Matcha",waHi:"Hi Shiko, I saw your site and I'd like details about a shoot",waEv:"Hi Shiko, I saw the {e} gallery and I'd like details about a similar shoot"}
 };
 
 var L="he";
@@ -1298,16 +1377,39 @@ function buildSel(){ var h=""; SELECTED.forEach(function(id,i){ if(PHOTO[id]) h+
   if(!matchMedia("(prefers-reduced-motion:reduce)").matches){ setup($("#about"),0); }
 })();
 
-/* ---------- booking form ---------- */
-var chosen=0;
+/* ---------- booking: step by step + viewfinder that develops ---------- */
+var chosen=-1, wst=0, WN=5;
 function buildChips(){
-  $("#chips").innerHTML=t("types").map(function(s,i){ return '<button type="button" aria-pressed="'+(i===chosen)+'" data-c="'+i+'">'+esc(t("typesS")[i])+'</button>'; }).join('<i>/</i>');
-  $$("#chips button").forEach(function(b){ b.addEventListener("click",function(){ chosen=+b.dataset.c; $$("#chips button").forEach(function(x){ x.setAttribute("aria-pressed",x===b); }); }); });
+  $("#chips").innerHTML=t("typesS").map(function(s,i){ return '<button type="button" aria-pressed="'+(i===chosen)+'" data-c="'+i+'"><span>'+esc(s)+'</span></button>'; }).join("");
+  $$("#chips button").forEach(function(b){ b.addEventListener("click",function(){ chosen=+b.dataset.c; $$("#chips button").forEach(function(x){ x.setAttribute("aria-pressed",x===b); }); wzView(); setTimeout(function(){ wzGo(1); },420); }); });
+  wzView();
 }
+function wzVal(n){ return $("#form").elements[n].value.trim(); }
+function wzView(){
+  var vf=$("#wzVf"); if(!vf) return;
+  $$("#wzVf img").forEach(function(im,i){ im.classList.toggle("on",i===(chosen<0?0:chosen)); });
+  vf.style.setProperty("--blur",(chosen<0?7:Math.max(0,8-wst*2.4))+"px"); vf.style.setProperty("--zoom",(1.18-wst*.035).toFixed(3)); vf.style.setProperty("--sat",chosen<0?.3:Math.min(1,.25+wst*.25));
+  $("#hud1").textContent=chosen<0?"":t("typesS")[chosen];
+  $("#hud2").textContent=[wzVal("d"),wzVal("l")].filter(Boolean).join(" · ");
+  $("#hud3").textContent=wzVal("n");
+  $("#wzN").textContent=(wst+1)+" / "+WN; $("#wzBar").style.transform="scaleX("+((wst+1)/WN)+")";
+  $("#wzBack").style.visibility=wst?"visible":"hidden"; $("#wzNext").style.display=(wst===0||wst===WN-1)?"none":"";
+}
+function wzGo(n){
+  n=Math.max(0,Math.min(WN-1,n)); if(n===wst) return;
+  var st=$$("#form .st"); st[wst].classList.remove("on"); wst=n; st[wst].classList.add("on");
+  if(wst===WN-1){ var rows=[[t("kType"),chosen<0?"":t("typesS")[chosen]],[t("lDate2"),wzVal("d")],[t("lPlace2"),wzVal("l")],[t("lName2"),wzVal("n")],[t("lPhone2"),wzVal("p")],[t("lMsg2").replace(/\s*\(.*\)/,""),wzVal("m")]];
+    $("#wzSum").innerHTML=rows.filter(function(r){ return r[1]; }).map(function(r){ return '<div><dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd></div>'; }).join("");
+    var vf=$("#wzVf"); vf.classList.remove("shot"); void vf.offsetWidth; vf.classList.add("shot"); }
+  wzView(); var f=st[wst].querySelector("input,textarea"); if(f&&matchMedia("(hover:hover)").matches) f.focus({preventScroll:true});
+}
+$("#wzNext").addEventListener("click",function(){ wzGo(wst+1); });
+$("#wzBack").addEventListener("click",function(){ wzGo(wst-1); });
+$("#form").addEventListener("input",wzView); wzView();
+$("#form").addEventListener("keydown",function(ev){ if(ev.key==="Enter"&&ev.target.tagName==="INPUT"){ ev.preventDefault(); wzGo(wst+1); } });
 $("#form").addEventListener("submit",function(ev){
-  ev.preventDefault(); var f=ev.target, v=function(n){ return f.elements[n].value.trim(); };
-  $("#err").textContent=""; if(!v("n")&&!v("p")&&!v("d")&&!v("l")&&!v("m")){ var l0=document.createElement("a"); l0.href=wa(); l0.target="_blank"; l0.rel="noopener"; document.body.appendChild(l0); l0.click(); l0.remove(); return; }
-  var m=t("hi")+(v("n")?"\n"+t("kName")+": "+v("n"):"")+(v("p")?"\n"+t("kPhone")+": "+v("p"):"")+"\n"+t("kType")+": "+t("types")[chosen];
+  ev.preventDefault(); var v=wzVal;
+  var m=t("hi")+(chosen<0?"":"\n"+t("kType")+": "+t("types")[chosen])+(v("n")?"\n"+t("kName")+": "+v("n"):"")+(v("p")?"\n"+t("kPhone")+": "+v("p"):"");
   if(v("d")) m+="\n"+t("kDate")+": "+v("d"); if(v("l")) m+="\n"+t("kPlace")+": "+v("l"); if(v("m")) m+="\n"+t("kMsg")+": "+v("m");
   var ln=document.createElement("a"); ln.href=wa(m); ln.target="_blank"; ln.rel="noopener"; document.body.appendChild(ln); ln.click(); ln.remove();
 });
