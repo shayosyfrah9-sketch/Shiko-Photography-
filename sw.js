@@ -1,6 +1,6 @@
 /* Shiko: keep the site's files on the visitor's device so a second visit opens almost instantly.
    Pages: network first (updates show at once). Files: from the device, refreshed in the background. */
-var C="shiko-v2"; /* v154: new name on each big release so visitors drop old files */
+var C="shiko-v3"; /* v154: new name on each big release so visitors drop old files */
 self.addEventListener("install",function(e){ self.skipWaiting(); });
 self.addEventListener("activate",function(e){ e.waitUntil(caches.keys().then(function(ks){ return Promise.all(ks.filter(function(k){ return /^shiko-/.test(k)&&k!==C; }).map(function(k){ return caches.delete(k); })); }).then(function(){ return self.clients.claim(); })); });
 self.addEventListener("fetch",function(e){ var r=e.request; if(r.method!=="GET") return; var u=new URL(r.url);
