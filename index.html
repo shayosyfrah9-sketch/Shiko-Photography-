@@ -1182,6 +1182,21 @@ html[dir=ltr] #about .tvig{background:linear-gradient(270deg,rgba(var(--pr),.86)
 #about .about>div.rv h2,#about .about>div.rv .lead,#about .about>div.rv .lab,#about .about>div.rv .lnk{text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 22px rgba(0,0,0,.85)!important}
 #about .about .lead{color:#f6ead4!important}
 @media (max-width:800px){#about .tvig{background:linear-gradient(180deg,var(--paper) 0,rgba(var(--pr),.25) 6%,rgba(var(--pr),.25) 32%,rgba(var(--pr),.58) 44%,rgba(var(--pr),.58) 94%,var(--paper) 100%)!important}}
+
+/* video slides in the opening */
+.slide video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#060605}
+
+/* how it works */
+.how{padding:clamp(70px,10vw,130px) 0;border-top:1px solid rgba(210,167,74,.16)}
+.how-h{text-align:center;margin-bottom:clamp(40px,6vw,70px)}
+.how-h .lab{display:block;margin-bottom:14px}
+.how-h h2{font-size:clamp(22px,2.6vw,30px);font-weight:300;color:var(--ink);letter-spacing:.01em}
+.how-s{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,4vw,64px);max-width:1040px;margin:0 auto}
+.how-i{text-align:center}
+.how-l{display:block;width:34px;height:1px;background:var(--gold);margin:0 auto 22px;opacity:.85}
+.how-i h3{font-size:17px;font-weight:400;color:var(--ink);margin-bottom:10px;letter-spacing:.02em}
+.how-i p{font-size:15px;line-height:1.75;color:rgba(var(--ir),.66);font-weight:300;max-width:290px;margin:0 auto}
+@media (max-width:800px){.how-s{grid-template-columns:1fr;gap:38px}.how-l{margin-bottom:16px}}
 </style>
 </head>
 <body>
@@ -1233,11 +1248,13 @@ setTimeout(function(){d.classList.add("go");setTimeout(function(){d.remove();},1
   </div>
   <div class="slide" data-k="sport" data-d="media/home/hero-02.webp" data-m="media/home/hero-02-m.webp"></div>
   <div class="slide" data-k="model" data-d="media/home/hero-03.webp" data-m="media/home/hero-03-m.webp"></div>
+  <div class="slide" data-k="video" data-v="media/home/hv-yuval.mp4" data-po="media/home/hv-yuval.webp"></div>
   <div class="slide" data-k="fest" data-d="media/home/hero-04.webp" data-m="media/home/hero-04-m.webp"></div>
   <div class="slide" data-k="sport" data-d="media/home/hero-05.webp" data-m="media/home/hero-05-m.webp"></div>
   <div class="slide" data-k="model" data-d="media/home/hero-06.webp" data-m="media/home/hero-06-m.webp"></div>
   <div class="slide" data-k="fest" data-d="media/home/hero-07.webp" data-m="media/home/hero-07-m.webp"></div>
   <div class="slide" data-k="sport" data-d="media/home/hero-08.webp" data-m="media/home/hero-08-m.webp"></div>
+  <div class="slide" data-k="video" data-v="media/home/hv-untamed.mp4" data-po="media/home/hv-untamed.webp"></div>
   <div class="slide" data-k="model" data-d="media/home/hero-09.webp" data-m="media/home/hero-09-m.webp"></div>
   <div class="slide" data-k="fest" data-d="media/home/hero-10.webp" data-m="media/home/hero-10-m.webp"></div>
   <div class="slide" data-k="sport" data-d="media/home/hero-11.webp" data-m="media/home/hero-11-m.webp"></div>
@@ -1290,6 +1307,15 @@ setTimeout(function(){d.classList.add("go");setTimeout(function(){d.remove();},1
   <img class="mtc-logo" src="a3/matcha-logo-w.webp" alt="Matcha" width="720" height="143" loading="lazy" decoding="async">
   <p class="mtc-t" data-t="mtTxt"></p>
   <a class="mtc-go" href="https://matcha.photo" target="_blank" rel="noopener"><span data-t="mtGo"></span></a>
+</div></section>
+
+<section class="how" id="how"><div class="how-in w">
+  <div class="how-h rv"><span class="lab" data-t="howLab"></span><h2 data-t="howT"></h2></div>
+  <div class="how-s">
+    <div class="how-i rv"><span class="how-l"></span><h3 data-t="how1"></h3><p data-t="how1p"></p></div>
+    <div class="how-i rv"><span class="how-l"></span><h3 data-t="how2"></h3><p data-t="how2p"></p></div>
+    <div class="how-i rv"><span class="how-l"></span><h3 data-t="how3"></h3><p data-t="how3p"></p></div>
+  </div>
 </div></section>
 
 <section class="bk" id="book">
@@ -1393,7 +1419,7 @@ he:{h1:"רגעים אמיתיים. באנרגיה מלאה.",heroLead:"צילו�
  lName:"שם",lPhone:"טלפון",lType:"מה מצלמים?",lDate:"תאריך",dateP:"תאריך",lPlace:"מיקום",lMsg:"פרטים נוספים",send:"שליחה בוואטסאפ",
  types:["מסיבה / פסטיבל","ספורט","פורטרט / בוק","וידאו"],typesS:["פסטיבל","ספורט","פורטרט","וידאו"],m1:"היי שיקו, קוראים לי",m2:"ואני מחפש/ת צלם ל",m3:". האירוע ב־",m4:"ב",m5:"אפשר לחזור אליי ב־",pName:"השם שלך",pPlace:"מיקום",pPhone:"טלפון",errReq:"כדי שאוכל לחזור אליך, מלא שם, טלפון ואימייל.",lMail2:"אימייל",kMail:"אימייל",wzForm:"שליחת הטופס",okT:"קיבלתי, תודה!",okP:"הפרטים אצלי במייל. אחזור אליך בהקדם.",errSend:"משהו השתבש בשליחה. אפשר לנסות שוב או לשלוח בוואטסאפ.",sending:"שולח...",hi:"היי שיקו, אשמח לפרטים על צילום",kName:"שם",kPhone:"טלפון",kType:"סוג",kDate:"תאריך",kPlace:"מיקום",kMsg:"פרטים",
  ftBig:"יש לכם אירוע? בואו נדבר.",
- home:"בית",q1:"מה מצלמים?",q2:"מתי ואיפה?",q3:"עם מי אני מדבר?",q4:"משהו שכדאי שאדע?",q5:"זה הפריים שלכם",lDate2:"תאריך",dateP2:"למשל 12.3",lPlace2:"מקום",pPlace2:"עיר / מקום האירוע",lName2:"שם",lPhone2:"טלפון",lMsg2:"פרטים נוספים (לא חובה)",wzSend:"או בוואטסאפ",wzBack:"חזרה",wzNext:"המשך",wzDirect:"מעדיפים לדבר ישר?",mnTalk:"בואו נדבר",mtLab:"המיזם שלי",mtTxt:"אחרי האירוע, כל אורח מקבל בוואטסאפ גלריה פרטית עם התמונות שהוא מופיע בהן. סלפי אחד בהרשמה, ו־Matcha מוצאת אותו בכל תמונה.",mtGo:"לדף של Matcha",events:"אירועים",photos:"תמונות",full:"לגלריה המלאה",view:"לצפייה בגלריה",soon:"בקרוב",like:"רוצים צילום כזה?",likeT:"רוצים גלריה כזאת מהאירוע שלכם?",next:"האירוע הבא",back:"חזרה",share:"שיתוף",copied:"הקישור הועתק",fromEv:"מתוך",matcha:"הגלריות מוגשות ב־Matcha",waHi:"היי שיקו, ראיתי את האתר ואשמח לפרטים על צילום",waEv:"היי שיקו, ראיתי את הגלריה של {e} ואשמח לפרטים על צילום דומה"},
+ home:"בית",howLab:"איך זה עובד",howT:"משיחה אחת ועד גלריה מוכנה",how1:"שיחה קצרה",how1p:"מספרים לי מה מתכננים, ואני בונה הצעה סביב האירוע שלכם.",how2:"יום הצילום",how2p:"מגיע מוכן, עובד בשקט ותופס את הרגעים כשהם קורים.",how3:"גלריה מוכנה",how3p:"גלריה ערוכה ומלוטשת, מוכנה לשיתוף ולהורדה.",q1:"מה מצלמים?",q2:"מתי ואיפה?",q3:"עם מי אני מדבר?",q4:"משהו שכדאי שאדע?",q5:"זה הפריים שלכם",lDate2:"תאריך",dateP2:"למשל 12.3",lPlace2:"מקום",pPlace2:"עיר / מקום האירוע",lName2:"שם",lPhone2:"טלפון",lMsg2:"פרטים נוספים (לא חובה)",wzSend:"או בוואטסאפ",wzBack:"חזרה",wzNext:"המשך",wzDirect:"מעדיפים לדבר ישר?",mnTalk:"בואו נדבר",mtLab:"המיזם שלי",mtTxt:"אחרי האירוע, כל אורח מקבל בוואטסאפ גלריה פרטית עם התמונות שהוא מופיע בהן. סלפי אחד בהרשמה, ו־Matcha מוצאת אותו בכל תמונה.",mtGo:"לדף של Matcha",events:"אירועים",photos:"תמונות",full:"לגלריה המלאה",view:"לצפייה בגלריה",soon:"בקרוב",like:"רוצים צילום כזה?",likeT:"רוצים גלריה כזאת מהאירוע שלכם?",next:"האירוע הבא",back:"חזרה",share:"שיתוף",copied:"הקישור הועתק",fromEv:"מתוך",matcha:"הגלריות מוגשות ב־Matcha",waHi:"היי שיקו, ראיתי את האתר ואשמח לפרטים על צילום",waEv:"היי שיקו, ראיתי את הגלריה של {e} ואשמח לפרטים על צילום דומה"},
 en:{h1:"Real moments. Full energy.",heroLead:"Festivals and parties, sport, portraits and video. Moments that happen once, in photos that stay.",bookWa:"Book on WhatsApp",bookShort:"Book",seeWork:"View galleries",scroll:"Scroll",
  navAbout:"About",navBook:"Booking",
  c:{fest:"Festivals",sport:"Sport",model:"Portraits",video:"Video"},
@@ -1411,7 +1437,7 @@ en:{h1:"Real moments. Full energy.",heroLead:"Festivals and parties, sport, port
  lName:"Name",lPhone:"Phone",lType:"What are we shooting?",lDate:"Date",dateP:"date",lPlace:"Location",lMsg:"More details",send:"Send on WhatsApp",
  types:["Party / festival","Sport","Portrait / book","Video"],typesS:["festival","sport","portrait","video"],m1:"Hi Shiko, my name is",m2:"and I'm looking for a photographer for a",m3:". The event is on",m4:"in",m5:"You can reach me at",pName:"your name",pPlace:"location",pPhone:"phone",errReq:"Add your name, phone and email so I can get back to you.",lMail2:"Email",kMail:"Email",wzForm:"Send the form",okT:"Got it, thank you!",okP:"Your details are in my inbox. I'll get back to you soon.",errSend:"Something went wrong. Try again or send on WhatsApp.",sending:"Sending...",hi:"Hi Shiko, I'd like details about a shoot",kName:"Name",kPhone:"Phone",kType:"Type",kDate:"Date",kPlace:"Location",kMsg:"Details",
  ftBig:"Got an event? Let's talk.",
- home:"Home",q1:"What are we shooting?",q2:"When and where?",q3:"Who am I talking to?",q4:"Anything I should know?",q5:"This is your frame",lDate2:"Date",dateP2:"e.g. 12.3",lPlace2:"Place",pPlace2:"City / venue",lName2:"Name",lPhone2:"Phone",lMsg2:"More details (optional)",wzSend:"or on WhatsApp",wzBack:"Back",wzNext:"Next",wzDirect:"Rather talk directly?",mnTalk:"Let's talk",mtLab:"My venture",mtTxt:"After the event, every guest gets a private WhatsApp gallery with the photos they appear in. One selfie at sign-up, and Matcha finds them in every photo.",mtGo:"Visit Matcha",events:"events",photos:"photos",full:"Full gallery",view:"View gallery",soon:"Coming soon",like:"Want a shoot like this?",likeT:"Want a gallery like this from your event?",next:"Next event",back:"Back",share:"Share",copied:"Link copied",fromEv:"From",matcha:"Galleries served by Matcha",waHi:"Hi Shiko, I saw your site and I'd like details about a shoot",waEv:"Hi Shiko, I saw the {e} gallery and I'd like details about a similar shoot"}
+ home:"Home",howLab:"How it works",howT:"From one call to a finished gallery",how1:"A short call",how1p:"Tell me what you are planning, and I build a proposal around your event.",how2:"The shoot",how2p:"I arrive prepared, work quietly and catch the moments as they happen.",how3:"Your gallery",how3p:"An edited, polished gallery, ready to share and download.",q1:"What are we shooting?",q2:"When and where?",q3:"Who am I talking to?",q4:"Anything I should know?",q5:"This is your frame",lDate2:"Date",dateP2:"e.g. 12.3",lPlace2:"Place",pPlace2:"City / venue",lName2:"Name",lPhone2:"Phone",lMsg2:"More details (optional)",wzSend:"or on WhatsApp",wzBack:"Back",wzNext:"Next",wzDirect:"Rather talk directly?",mnTalk:"Let's talk",mtLab:"My venture",mtTxt:"After the event, every guest gets a private WhatsApp gallery with the photos they appear in. One selfie at sign-up, and Matcha finds them in every photo.",mtGo:"Visit Matcha",events:"events",photos:"photos",full:"Full gallery",view:"View gallery",soon:"Coming soon",like:"Want a shoot like this?",likeT:"Want a gallery like this from your event?",next:"Next event",back:"Back",share:"Share",copied:"Link copied",fromEv:"From",matcha:"Galleries served by Matcha",waHi:"Hi Shiko, I saw your site and I'd like details about a shoot",waEv:"Hi Shiko, I saw the {e} gallery and I'd like details about a similar shoot"}
 };
 
 var L="he";
@@ -1469,16 +1495,18 @@ mnu.addEventListener("click",function(ev){ if(ev.target.closest("nav a")) menu(f
 /* ---------- hero slideshow ---------- */
 var slides=$$(".slide"), si=0, stimer=0;
 var portrait=matchMedia("(max-aspect-ratio: 1/1)");
-function fillSlide(s){ if(s.firstChild||!s.dataset.d) return; var im=new Image(); im.alt=""; im.decoding="async"; im.src=portrait.matches?s.dataset.m:s.dataset.d; s.appendChild(im); }
+function fillSlide(s){ if(s.firstChild) return; if(s.dataset.v){ var v=document.createElement("video"); v.muted=true; v.defaultMuted=true; v.setAttribute("muted",""); v.playsInline=true; v.setAttribute("playsinline",""); v.loop=true; v.preload="auto"; v.poster=s.dataset.po; v.src=s.dataset.v; s.appendChild(v); return; } if(!s.dataset.d) return; var im=new Image(); im.alt=""; im.decoding="async"; im.src=portrait.matches?s.dataset.m:s.dataset.d; s.appendChild(im); }
 function buildDots(){
   var d=$("#dots"); d.innerHTML="";
   slides.forEach(function(s,i){ var b=document.createElement("button"); b.type="button"; b.className="dot"+(i===si?" on":"");
     var k=s.dataset.k; b.innerHTML="<i></i>"+esc(k==="surf"?t("g").surfing:t("c")[k]); b.setAttribute("aria-label",k); b.addEventListener("click",function(){ show(i); }); d.appendChild(b); });
 }
 function show(i){
-  slides[si].classList.remove("on"); si=(i+slides.length)%slides.length; fillSlide(slides[si]);
-  var go=function(){ slides[si].classList.add("on"); }; var im=slides[si].querySelector("img:not(.lq)");
-  if(im&&!im.complete){ im.onload=go; setTimeout(go,900); } else go();
+  var pv=slides[si].querySelector("video"); slides[si].classList.remove("on"); if(pv) setTimeout(function(){ pv.pause(); },1700);
+  si=(i+slides.length)%slides.length; fillSlide(slides[si]);
+  var go=function(){ slides[si].classList.add("on"); }; var im=slides[si].querySelector("img:not(.lq)"), vd=slides[si].querySelector("video");
+  if(vd){ try{ vd.currentTime=0; }catch(e){} var pp=vd.play(); if(pp&&pp.catch) pp.catch(function(){}); if(vd.readyState<2){ vd.addEventListener("canplay",go,{once:true}); setTimeout(go,900); } else go(); }
+  else if(im&&!im.complete){ im.onload=go; setTimeout(go,900); } else go();
   $$(".dot").forEach(function(b,k){ b.classList.toggle("on",k===si); b.classList.toggle("done",k<si); var ii=b.querySelector("i"); ii.style.animation="none"; ii.offsetWidth; ii.style.animation=""; });
   fillSlide(slides[(si+1)%slides.length]);
   clearTimeout(stimer); stimer=setTimeout(function(){ show(si+1); },6500);
