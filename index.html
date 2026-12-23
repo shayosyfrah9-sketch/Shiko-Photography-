@@ -234,7 +234,7 @@ html[dir=rtl] .sh .nv button svg{transform:scaleX(-1)}
 .tsec .form{background:rgba(0,0,0,.45);border-color:rgba(255,255,255,.16);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);text-shadow:none}
 .about figure{perspective:900px;overflow:visible}
 .about figure img{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .3s ease-out;box-shadow:0 30px 80px rgba(0,0,0,.6)}
-@media (prefers-reduced-motion:reduce){.tgrp{display:none}}
+
 
 /* about */
 .about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,6vw,100px);align-items:center}
@@ -1174,6 +1174,14 @@ footer{background:#060605!important}
 #about .tbg{-webkit-mask-image:none!important;mask-image:none!important}
 #about .tvig{background:radial-gradient(ellipse 62% 58% at 50% 50%,rgba(var(--pr),.9) 0,rgba(var(--pr),.72) 55%,rgba(var(--pr),.25) 100%),linear-gradient(180deg,var(--paper) 0,transparent 10%,transparent 90%,var(--paper) 100%)!important}
 @media (max-width:800px){#about .tvig{background:linear-gradient(180deg,var(--paper) 0,rgba(var(--pr),.55) 7%,rgba(var(--pr),.8) 30%,rgba(var(--pr),.8) 92%,var(--paper) 100%)!important}}
+
+/* about: photos clear and bright, veil only where the text sits */
+#about .tvig{background:linear-gradient(90deg,rgba(var(--pr),.86) 0,rgba(var(--pr),.78) 50%,rgba(var(--pr),0) 64%),linear-gradient(180deg,var(--paper) 0,transparent 8%,transparent 92%,var(--paper) 100%)!important}
+html[dir=ltr] #about .tvig{background:linear-gradient(270deg,rgba(var(--pr),.86) 0,rgba(var(--pr),.78) 50%,rgba(var(--pr),0) 64%),linear-gradient(180deg,var(--paper) 0,transparent 8%,transparent 92%,var(--paper) 100%)!important}
+#about .tgrp img{filter:none!important;box-shadow:0 24px 50px -18px rgba(0,0,0,.85)!important}
+#about .about>div.rv h2,#about .about>div.rv .lead,#about .about>div.rv .lab,#about .about>div.rv .lnk{text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 22px rgba(0,0,0,.85)!important}
+#about .about .lead{color:#f6ead4!important}
+@media (max-width:800px){#about .tvig{background:linear-gradient(180deg,var(--paper) 0,rgba(var(--pr),.25) 6%,rgba(var(--pr),.25) 32%,rgba(var(--pr),.58) 44%,rgba(var(--pr),.58) 94%,var(--paper) 100%)!important}}
 </style>
 </head>
 <body>
@@ -1515,7 +1523,7 @@ function buildSel(){ var h=""; SELECTED.forEach(function(id,i){ if(PHOTO[id]) h+
 
 /* ---------- 3D photo tunnels (about): CSS 3D, dense photo flow, smooth + light ---------- */
 (function(){
-  var small=matchMedia("(max-width:800px)").matches, N=small?110:200, STEP=small?120:135;
+  var RM=matchMedia("(prefers-reduced-motion:reduce)").matches, small=matchMedia("(max-width:800px)").matches, N=small?110:200, STEP=small?120:135;
   var pool=[]; for(var k=0;k<24;k++) EV.forEach(function(e){ if(e.p[k]) pool.push(e.p[k]); });
   function setup(sec,off){
     var g=$(".tgrp",sec), items=[], vis=false, raf=0, mx=0, my=0, cz=0, T0=performance.now(), last=0;
@@ -1530,7 +1538,7 @@ function buildSel(){ var h=""; SELECTED.forEach(function(id,i){ if(PHOTO[id]) h+
       var dt=last? Math.min(.05,(now-last)/1000) : .016; last=now;
       var r=sec.getBoundingClientRect(), pr=Math.max(0,Math.min(1,(innerHeight-r.top)/(r.height+innerHeight))), T=(now-T0)/1000;
       var tz=pr*(LEN-STEP*30)+STEP*2, k=1-Math.pow(.88,dt*60); cz+=(tz-cz)*k;
-      g.style.transform="translate3d("+(-mx*40).toFixed(1)+"px,"+(-my*30).toFixed(1)+"px,"+cz.toFixed(1)+"px) rotateZ("+(pr*60+T*1.2).toFixed(2)+"deg)";
+      g.style.transform="translate3d("+(-mx*40).toFixed(1)+"px,"+(-my*30).toFixed(1)+"px,"+cz.toFixed(1)+"px) rotateZ("+(pr*60+(RM?0:T*1.2)).toFixed(2)+"deg)";
       for(var i=0;i<items.length;i++){ var it=items[i], d=it.z+cz;
         if(d>-6200&&d<450&&!ims[i].src) ims[i].src=ims[i].dataset.src;
         var o= d>450? 0 : d>150? (450-d)/300 : d<-3400? 0 : d<-2300? (d+3400)/1100 : 1;
@@ -1546,7 +1554,7 @@ function buildSel(){ var h=""; SELECTED.forEach(function(id,i){ if(PHOTO[id]) h+
     sec.addEventListener("pointermove",function(e){ mx=e.clientX/innerWidth-.5; my=e.clientY/innerHeight-.5;
       var f=$("#abFig img"); if(f&&sec.id==="about"){ f.style.setProperty("--ry",(mx*14).toFixed(2)+"deg"); f.style.setProperty("--rx",(-my*10).toFixed(2)+"deg"); } },{passive:true});
   }
-  if(!matchMedia("(prefers-reduced-motion:reduce)").matches){ setup($("#about"),0); }
+  setup($("#about"),0);
 })();
 
 /* ---------- booking: step by step + viewfinder that develops ---------- */
