@@ -30,7 +30,7 @@ COPY = {
       "אני מצלם גם סטילס, כך שאפשר לתאם איתי תמונות ווידאו לאותו אירוע."], h="סרטים"),
  "ui": dict(home="Shiko Photography", gal="לגלריה", faq="שאלות נפוצות", more="עוד תחומים", wa="להזמנה בוואטסאפ", lang="EN", all="לכל הגלריות", watch="לצפייה",
    place="בכל הארץ", alt="{t}: {e}, צילום Shiko Photography",
-   faqs=[("באילו אזורים אתה עובד?", "בכל הארץ."),
+   faqs=[("באילו אזורים אתה עובד?", "הבסיס שלי בתל אביב, ואני מגיע לצילומים בכל הארץ."),
          ("איך מזמינים צילום?", "שולחים לי הודעה בוואטסאפ למספר 054-4351955 עם התאריך, המקום וסוג האירוע. משם מתאמים יחד את הסגנון והזמנים, ואני בונה הצעה סביב האירוע שלכם."),
          ("איך מקבלים את התמונות?", "בגלריה אונליין ערוכה ומעוצבת, מוכנה לשיתוף ולהורדה."),
          ("מה עוד אתה מצלם?", "פסטיבלים ומסיבות, ספורט, פורטרטים ווידאו.")],
@@ -51,7 +51,7 @@ COPY = {
       "I also shoot stills, so photos and video for the same event can be arranged with me."], h="Films"),
  "ui": dict(home="Shiko Photography", gal="View gallery", faq="Common questions", more="More fields", wa="Book on WhatsApp", lang="עב", all="All galleries", watch="Watch",
    place="Across Israel", alt="{t}: {e}, photo by Shiko Photography",
-   faqs=[("Where do you work?", "Across Israel."),
+   faqs=[("Where do you work?", "I'm based in Tel Aviv and travel to shoots all over Israel."),
          ("How do I book a shoot?", "Send me a WhatsApp message at +972-54-435-1955 with the date, the place and the kind of event. We agree on style and timing, and I build a proposal around your event."),
          ("How do I receive the photos?", "In an edited online gallery, ready to share and download."),
          ("What else do you shoot?", "Festivals and parties, sport, portraits and video.")],
@@ -62,12 +62,13 @@ BUSINESS = {
  "@type": "ProfessionalService", "@id": SITE + "#business", "name": "Shiko Photography",
  "alternateName": ["שיקו צילום", "שי יפרח צלם", "Shay Ifrah Photography"], "url": SITE,
  "image": SITE + "media/home/hero-fest.webp", "logo": SITE + "media/home/logo.png",
- "telephone": "+972544351955", "areaServed": {"@type": "Country", "name": "Israel"},
+ "telephone": "+972544351955", "address": {"@type": "PostalAddress", "addressLocality": "Tel Aviv-Yafo", "addressCountry": "IL"},
+ "areaServed": {"@type": "Country", "name": "Israel"},
  "sameAs": ["https://instagram.com/shiko.photography_", "https://shikophotography.pixieset.com/"],
  "hasMap": "https://www.google.com/maps?cid=3207911273965223498",
  "openingHours": "Mo-Su 00:00-23:59",
  "founder": {"@type": "Person", "name": "Shay Ifrah", "alternateName": ["שי יפרח", "Shiko", "שיקו"], "jobTitle": "Photographer"},
- "description": "צלם פסטיבלים ומסיבות, ספורט, פורטרטים ווידאו. עובד בכל הארץ. Festival, sport, portrait and video photographer working across Israel.",
+ "description": "צלם פסטיבלים ומסיבות, ספורט, פורטרטים ווידאו. מתל אביב, עובד בכל הארץ. Festival, sport, portrait and video photographer based in Tel Aviv, working across Israel.",
 }
 
 def dump(o):
