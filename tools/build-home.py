@@ -53,5 +53,11 @@ from PIL import Image
 im = Image.open(os.path.join(ROOT, "media/home/hero-01-m.webp")).convert("RGB"); im.thumbnail((24, 40))
 buf = io.BytesIO(); im.save(buf, "WEBP", quality=40)
 out = tpl.replace("/*@DATA@*/[]", data).replace("@LQIP@", base64.b64encode(buf.getvalue()).decode())
+
+# Search engines and AI crawlers mostly do not run JavaScript, so the Hebrew texts are also
+# written into the HTML itself. The page script replaces them with the chosen language.
+import build_pages
+out = build_pages.prerender(out, events)
+build_pages.write_pages(ROOT, out, events)
 open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(out)
 print("index.html:", len(out.encode()), "bytes,", len(events), "events,", len(ids), "photos")
