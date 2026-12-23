@@ -184,6 +184,7 @@ def page_html(lang, c, events, icon):
 <section><h2>{ui['more']}</h2><div class="mo">{more}</div></section>
 </main>
 <footer><div class="w"><span>Shiko Photography</span><a href="tel:+972544351955" dir="ltr">054-4351955</a><a href="https://instagram.com/shiko.photography_" target="_blank" rel="noopener">Instagram</a></div></footer>
+<script src="/source.js" defer></script>
 </body>
 </html>
 """
