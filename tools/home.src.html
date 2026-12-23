@@ -516,7 +516,7 @@ html .ix.rv.in{transform:none}
 @media (prefers-reduced-motion:reduce){.rv,.rv .im,.rv.tile,.rv .im img,.rv.tile img,.shead.rv h2{transform:none!important;clip-path:none!important;opacity:1!important}}
 
 /* ================= LUXE LAYER (quiet, high-end, light) ================= */
-:root{--pr:247,244,239;--ir:27,26,24;--paper:#f7f4ef;--paper2:#efebe4;--card:#e8e3da;--ink:#1b1a18;--mute:#8b857c;--line:rgba(var(--ir),.12);--gold:#a8916b;--sky:#f7f4ef}
+:root{--pr:247,244,239;--ir:27,26,24;--paper:#f7f4ef;--paper2:#efebe4;--card:#e8e3da;--ink:#1b1a18;--mute:#8b857c;--line:rgba(var(--ir),.12);--gold:var(--gold);--sky:#f7f4ef}
 body{font-weight:300;letter-spacing:.005em}
 h1,h2,h3{font-weight:300}
 h2{letter-spacing:-.02em}
@@ -921,11 +921,11 @@ html[lang=he] .bk-form h3{letter-spacing:.1em}
 /* Matcha band */
 .mtc{background:#141312;color:#f7f4ef;padding:clamp(56px,8vw,104px) 22px}
 .mtc-in{max-width:620px;margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px}
-.mtc .lab{color:#a8916b!important;font-weight:400!important}
+.mtc .lab{color:var(--gold)!important;font-weight:400!important}
 .mtc-logo{width:min(240px,62vw);height:auto;display:block;margin:6px 0}
 .mtc-t{margin:0;max-width:40ch;font-weight:300;font-size:clamp(15px,1.4vw,17px);line-height:1.8;color:rgba(var(--pr),.78)}
-.mtc-go{color:#f7f4ef;text-decoration:none;font-size:14px;letter-spacing:.06em;padding-bottom:4px;border-bottom:1px solid #a8916b;transition:color .2s,border-color .2s}
-.mtc-go:hover{color:#a8916b}
+.mtc-go{color:#f7f4ef;text-decoration:none;font-size:14px;letter-spacing:.06em;padding-bottom:4px;border-bottom:1px solid var(--gold);transition:color .2s,border-color .2s}
+.mtc-go:hover{color:var(--gold)}
 .mtc-go::after{content:" ↗";font-size:.9em}
 
 /* luxe menu */
@@ -948,11 +948,11 @@ html[dir=rtl] .mnu .mtop{flex-direction:row-reverse}
 .mnu nav a{font-size:clamp(26px,7.4vw,36px)!important;font-weight:300!important;color:#f7f4ef;border-bottom:1px solid rgba(var(--pr),.12)!important;padding:14px 0!important;align-items:center!important;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1),color .2s}
 .mnu nav a:first-child{border-top:1px solid rgba(var(--pr),.12)}
 .mnu.on nav a{opacity:1;transform:none;transition-delay:calc(.08s + var(--i,0)*.05s)}
-.mnu nav a:hover,.mnu nav a:active{color:#a8916b}
-.mnu nav a small{color:#a8916b!important;font-size:11px!important;letter-spacing:.2em!important;text-transform:uppercase}
+.mnu nav a:hover,.mnu nav a:active{color:var(--gold)}
+.mnu nav a small{color:var(--gold)!important;font-size:11px!important;letter-spacing:.2em!important;text-transform:uppercase}
 .mnu .mb{margin-top:0!important;display:flex!important;flex-direction:column;align-items:flex-start;gap:12px!important;opacity:0;transition:opacity .6s .4s}
 .mnu.on .mb{opacity:1}
-.mnu .mb .lab{color:#a8916b!important;font-weight:400!important}
+.mnu .mb .lab{color:var(--gold)!important;font-weight:400!important}
 .mnu .mwa,.mnu .mig{display:flex;align-items:center;gap:12px;color:rgba(var(--pr),.85);font-size:15px;font-weight:300;letter-spacing:.04em;text-decoration:none}
 .mnu .mwa .ico,.mnu .mig .ico{width:18px;height:18px}
 .mnu .mwa .ico{color:#25d366}
@@ -1075,7 +1075,7 @@ html[dir=ltr] .wz-nav .wz-f::after{content:" →"}
 .fxb{transform:rotateY(180deg);background:#1b1a18;display:grid;place-items:center}
 .fxb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.32;filter:blur(2px)}
 .fxb b{position:relative;color:#f7f4ef;font-weight:300;font-size:clamp(26px,6vw,64px);letter-spacing:-.01em}
-.fxb b::after{content:"";display:block;width:34px;height:1px;background:#a8916b;margin:14px auto 0}
+.fxb b::after{content:"";display:block;width:34px;height:1px;background:var(--gold);margin:14px auto 0}
 .fxp{position:absolute;inset:0;background:var(--paper);opacity:0}
 
 /* events strip: always moving, smooth on iOS */
@@ -1146,22 +1146,22 @@ html[dir=ltr] .wz-nav .wz-f::after{content:" →"}
 @media (max-width:700px){.pbar{grid-template-columns:auto minmax(0,1fr) auto}.pbar .t{max-width:none;padding-inline:6px}}
 
 /* ===== DARK LUXE (12-23): warm charcoal, ivory type, gold accents ===== */
-:root{--pr:18,17,15;--ir:236,230,220;--paper:#12110f;--paper2:#191815;--card:#201e1b;--ink:#ece6dc;--mute:rgba(236,230,220,.58);--line:rgba(236,230,220,.12);--gold:#b9a27c;--sky:#12110f}
+:root{--pr:11,11,10;--ir:243,228,200;--paper:#0b0b0a;--paper2:#131210;--card:#1a1815;--ink:#f3e4c8;--mute:rgba(243,228,200,.6);--line:rgba(243,228,200,.13);--gold:#d2a74a;--sky:#0b0b0a}
 html,body{background:var(--paper);color:var(--ink)}
-::selection{background:rgba(185,162,124,.35)}
+::selection{background:rgba(210,167,74,.35)}
 .hdr.solid .logo img,.pbar .logo img,#intro img{filter:none!important}
-.hdr.solid{background:rgba(18,17,15,.86)!important}
-.pbar{background:rgba(18,17,15,.86)!important;color:var(--ink)!important}
-.mqw,.mtc,.mnu,.wz-vf{background:#0b0b0a!important}
-.world{background:#0b0b0a}
-.ft{background:#0b0b0a}
+.hdr.solid{background:rgba(11,11,10,.88)!important}
+.pbar{background:rgba(11,11,10,.88)!important;color:var(--ink)!important}
+.mqw,.mtc,.mnu,.wz-vf{background:#060605!important}
+.world{background:#060605}
+.ft{background:#060605}
 .form input,.form textarea,.wz .fld input,.wz .fld textarea{color:var(--ink)!important;caret-color:var(--gold)}
-input::placeholder,textarea::placeholder{color:rgba(236,230,220,.35)!important}
+input::placeholder,textarea::placeholder{color:rgba(243,228,200,.35)!important}
 .wz .opts button[aria-pressed=true]{color:var(--gold)}
 #about figure img,#abFig img{box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
-footer{background:#0b0b0a!important}
+footer{background:#060605!important}
 .fplay{border-color:rgba(255,255,255,.75)}
-#about .about .lead{color:rgba(236,230,220,.82)!important}
+#about .about .lead{color:rgba(243,228,200,.84)!important}
 #about .about>div.rv h2,#about .about>div.rv .lead,#about .about>div.rv .lab,#about .about>div.rv .lnk{text-shadow:none!important}
 #abFig img,#about figure img{filter:brightness(.94)}
 </style>
