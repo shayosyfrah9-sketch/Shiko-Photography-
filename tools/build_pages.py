@@ -64,6 +64,8 @@ BUSINESS = {
  "image": SITE + "media/home/hero-fest.webp", "logo": SITE + "media/home/logo.png",
  "telephone": "+972544351955", "areaServed": {"@type": "Country", "name": "Israel"},
  "sameAs": ["https://instagram.com/shiko.photography_", "https://shikophotography.pixieset.com/"],
+ "hasMap": "https://www.google.com/maps?cid=3207911273965223498",
+ "openingHours": "Mo-Su 00:00-23:59",
  "founder": {"@type": "Person", "name": "Shay Ifrah", "alternateName": ["שי יפרח", "Shiko", "שיקו"], "jobTitle": "Photographer"},
  "description": "צלם פסטיבלים ומסיבות, ספורט, פורטרטים ווידאו. עובד בכל הארץ. Festival, sport, portrait and video photographer working across Israel.",
 }
