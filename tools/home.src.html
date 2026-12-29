@@ -1679,7 +1679,7 @@ document.addEventListener("visibilitychange",function(){ clearTimeout(stimer); i
 /* ---------- sound layer (off by default; nothing loads until it is turned on) ---------- */
 var SND=(function(){
   var AC=window.AudioContext||window.webkitAudioContext, ctx=null, on=false, cur="", T={}, btns=[].slice.call(document.querySelectorAll("[data-snd]")), hov="", hovT=0;
-  function trk(k){ if(T[k]) return T[k]; var a=new Audio(); a.src="media/sound/"+k+".m4a"; a.loop=true; a.preload="auto"; a.crossOrigin="anonymous";
+  function trk(k){ if(T[k]) return T[k]; var a=new Audio(); a.src="media/sound/"+k+".mp3"; a.loop=true; a.preload="auto"; a.crossOrigin="anonymous";
     var g=null; if(ctx){ try{ var src=ctx.createMediaElementSource(a); g=ctx.createGain(); g.gain.value=0; src.connect(g); g.connect(ctx.destination); }catch(e){ g=null; } }
     if(!g) a.volume=0; return T[k]={a:a,g:g,ps:0}; }
   function vol(t,v,dur){ var now=ctx?ctx.currentTime:0; if(t.g){ t.g.gain.cancelScheduledValues(now); t.g.gain.setValueAtTime(t.g.gain.value,now); t.g.gain.linearRampToValueAtTime(v,now+dur); }
