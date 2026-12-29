@@ -1240,6 +1240,30 @@ html[dir=ltr] .sty-pr b{transform-origin:left}
 }
 @media (prefers-reduced-motion:reduce){.sty{height:auto}.sty-st{position:relative;height:auto}.sty-ls{position:relative;display:grid;gap:4px}.sty-l{position:relative;height:70vh;clip-path:none!important}.sty-cap{position:relative;padding-top:40px}.sty-pr{display:none}.sty-go{position:relative;display:inline-block;opacity:1;inset:auto;margin:0 clamp(22px,5vw,72px) 40px;pointer-events:auto}
  .sty-tr{position:relative!important;overflow-x:auto;transform:none!important;height:76vh}}
+
+/* galleries with depth: computer = photos rise from depth, phone = photos "develop" like prints */
+::view-transition-group(shiko-lb){animation-duration:.65s;animation-timing-function:cubic-bezier(.7,0,.2,1)}
+.lb.vt,.lb.vt *{transition:none!important}
+@media (min-width:801px) and (hover:hover){
+ .pg .jg.ej{perspective:1600px}
+ .pg .ej .tile.rv{transform-origin:50% 100%;transition:opacity 1s ease calc(var(--i,0)*80ms),transform 1.3s cubic-bezier(.2,.75,.1,1) calc(var(--i,0)*80ms)!important}
+ .pg .ej .tile.rv:not(.in){opacity:0;transform:translate3d(0,56px,-60px) rotateX(10deg)!important}
+ .pg .ej .tile.rv.in{transform:none!important}
+}
+@media (max-width:800px),(hover:none){
+ .pg .ej .tile.rv{transition:opacity .5s ease!important}
+ .pg .ej .tile.rv img{transition:filter 1.6s cubic-bezier(.3,.6,.2,1) calc(var(--i,0)*60ms),opacity .5s ease!important}
+ .pg .ej .tile.rv:not(.in) img{filter:grayscale(1) blur(7px) brightness(.55) contrast(1.2)}
+}
+@media (prefers-reduced-motion:reduce){.pg .ej .tile.rv:not(.in){transform:none!important}.pg .ej .tile.rv:not(.in) img{filter:none}}
+
+/* lightbox in the dark theme (was still on the old ivory background) */
+.lb{background:rgba(6,6,5,.97)!important;color:var(--ink)}
+.lb .bar,.lb .cap{color:rgba(var(--ir),.6)}
+.lb .ctl{color:var(--ink);background:rgba(var(--ir),.07)}
+.lb .ctl:hover{background:rgba(var(--ir),.14)}
+.lb .cap a{color:var(--ink);border-color:rgba(210,167,74,.5)}
+html[dir=rtl] .lb .pv svg{transform:none!important}
 </style>
 </head>
 <body>
@@ -1914,7 +1938,11 @@ function step(d){ lbI=(lbI+d+lbList.length)%lbList.length; drawLb(); }
 function play(on){ clearInterval(playT); playT=on? setInterval(function(){ step(1); },3500) : 0; $("#lbPlay use").setAttribute("href",on?"#i-pause":"#i-play"); }
 document.addEventListener("click",function(ev){
   var b=ev.target.closest&&ev.target.closest(".tile"); if(!b) return;
-  openLb(b.dataset.l==="sel"? SELECTED.filter(function(x){ return PHOTO[x]; }) : LIST, +b.dataset.i);
+  var L2=b.dataset.l==="sel"? SELECTED.filter(function(x){ return PHOTO[x]; }) : LIST, i2=+b.dataset.i, ti=b.querySelector("img");
+  if(!document.startViewTransition||!ti||matchMedia("(prefers-reduced-motion:reduce)").matches){ openLb(L2,i2); return; }
+  ti.style.viewTransitionName="shiko-lb"; lb.classList.add("vt");
+  var vt=document.startViewTransition(function(){ ti.style.viewTransitionName=""; openLb(L2,i2); var lo=lbS.querySelector(".lo"); if(lo) lo.style.viewTransitionName="shiko-lb"; });
+  vt.finished.then(function(){ var lo=lbS.querySelector(".lo"); if(lo) lo.style.viewTransitionName=""; lb.classList.remove("vt"); },function(){ lb.classList.remove("vt"); });
 });
 strip.addEventListener("click",function(ev){ var b=ev.target.closest("button"); if(b){ lbI=+b.dataset.k; drawLb(); } });
 $("#lbX").addEventListener("click",function(){ closeLb(); });
