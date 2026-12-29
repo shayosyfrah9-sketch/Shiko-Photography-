@@ -1197,6 +1197,49 @@ html[dir=ltr] #about .tvig{background:linear-gradient(270deg,rgba(var(--pr),.86)
 .how-i h3{font-size:17px;font-weight:400;color:var(--ink);margin-bottom:10px;letter-spacing:.02em}
 .how-i p{font-size:15px;line-height:1.75;color:rgba(var(--ir),.66);font-weight:300;max-width:290px;margin:0 auto}
 @media (max-width:800px){.how-s{grid-template-columns:1fr;gap:38px}.how-l{margin-bottom:16px}}
+
+/* cinematic transitions + depth */
+.hgl{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;z-index:1}
+.hgl.on{opacity:1}
+.hero.snap .slide{transition:none!important}
+.hero.deep .slide{transition:opacity 1.6s ease,transform .25s linear;transform:translate3d(calc(var(--px,0)*-16px),calc(var(--py,0)*-11px),0) scale(1.035)}
+.hero::after{z-index:1}
+
+/* scroll story: desktop = layered curtain reveals, phone = sideways film driven by scroll */
+.sty{position:relative;height:440vh;background:#060605}
+.sty-st{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.sty-ls,.sty-l{position:absolute;inset:0}
+.sty-l{overflow:hidden;will-change:clip-path,transform}
+.sty-l i{position:absolute;inset:0;background:#060605 center/cover no-repeat;will-change:transform}
+.sty-l+.sty-l{clip-path:inset(100% 0 0 0)}
+.sty-st::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.45) 0,rgba(0,0,0,0) 26%,rgba(0,0,0,0) 66%,rgba(0,0,0,.55) 100%);z-index:2}
+.sty-cap{position:absolute;z-index:3;inset:auto 0 0;padding:0 clamp(22px,5vw,72px) clamp(56px,10vh,110px);color:#f6ead4;transition:opacity .6s,transform .8s}
+.sty-cap .lab{display:block;margin-bottom:12px;color:var(--gold)}
+.sty-cap h2{font-size:clamp(30px,4.4vw,58px);font-weight:300;letter-spacing:.04em;line-height:1}
+.sty-cap p{margin-top:10px;font-size:14px;letter-spacing:.2em;opacity:.7;font-weight:300}
+.sty.past .sty-cap{opacity:0;transform:translateY(14px)}
+.sty-go{position:absolute;z-index:3;inset-inline-start:clamp(22px,5vw,72px);bottom:clamp(56px,10vh,110px);color:#f6ead4;font-size:15px;letter-spacing:.08em;padding-bottom:6px;border-bottom:1px solid var(--gold);opacity:0;transform:translateY(14px);transition:opacity .6s,transform .8s;pointer-events:none}
+.sty.end .sty-go{opacity:1;transform:none;pointer-events:auto}
+.sty-pr{position:absolute;z-index:3;inset:auto clamp(22px,5vw,72px) 30px;height:1px;background:rgba(246,234,212,.18)}
+.sty-pr b{position:absolute;inset:0;background:var(--gold);transform:scaleX(var(--p,0));transform-origin:right}
+html[dir=ltr] .sty-pr b{transform-origin:left}
+.sty-tr{display:none}
+@media (max-width:800px){
+ .sty{height:400vh}
+ .sty-ls,.sty-go{display:none}
+ .sty-tr{display:flex;position:absolute;top:0;bottom:0;inset-inline-start:0;align-items:center;gap:14px;padding-inline:9vw;will-change:transform}
+ .sty-f{flex:0 0 76vw;height:min(62vh,136vw);margin-top:96px;position:relative;overflow:hidden;background:#141312}
+ .sty-f i{position:absolute;inset:0 -12%;background:center/cover no-repeat;will-change:transform}
+ .sty-end{flex:0 0 62vw;display:flex;align-items:center;justify-content:center;color:#f6ead4;font-size:16px;letter-spacing:.06em}
+ .sty-end span{padding-bottom:6px;border-bottom:1px solid var(--gold)}
+ .sty-cap{inset:0 0 auto;padding:calc(var(--hh,64px) + 14px) 9vw 0}
+ .sty-cap h2{font-size:30px}
+ .sty-st::after{background:linear-gradient(180deg,rgba(6,6,5,.9) 0,rgba(6,6,5,0) 30%)}
+ .sty.past .sty-cap{opacity:1;transform:none}
+ .sty-pr{inset:auto 9vw 26px}
+}
+@media (prefers-reduced-motion:reduce){.sty{height:auto}.sty-st{position:relative;height:auto}.sty-ls{position:relative;display:grid;gap:4px}.sty-l{position:relative;height:70vh;clip-path:none!important}.sty-cap{position:relative;padding-top:40px}.sty-pr{display:none}.sty-go{position:relative;display:inline-block;opacity:1;inset:auto;margin:0 clamp(22px,5vw,72px) 40px;pointer-events:auto}
+ .sty-tr{position:relative!important;overflow-x:auto;transform:none!important;height:76vh}}
 </style>
 </head>
 <body>
@@ -1278,6 +1321,14 @@ setTimeout(function(){d.classList.add("go");setTimeout(function(){d.remove();},1
 
 <div class="mqh w rv"><span class="lab" data-t="shotAt"></span></div>
 <div class="mqw"><div class="mq" aria-hidden="true"><div id="mq"></div></div></div>
+
+<section class="sty" id="story" aria-label="Ozora"><div class="sty-st">
+  <div class="sty-ls"><div class="sty-l" data-src="media/story/oz-d1.webp"><i></i></div><div class="sty-l" data-src="media/story/oz-d2.webp"><i></i></div><div class="sty-l" data-src="media/story/oz-d3.webp"><i></i></div><div class="sty-l" data-src="media/story/oz-d4.webp"><i></i></div><div class="sty-l" data-src="media/story/oz-d5.webp"><i></i></div><div class="sty-l" data-src="media/story/oz-d6.webp"><i></i></div></div>
+  <div class="sty-tr"><div class="sty-f"><i data-src="media/story/oz-m1.webp"></i></div><div class="sty-f"><i data-src="media/story/oz-m2.webp"></i></div><div class="sty-f"><i data-src="media/story/oz-m3.webp"></i></div><div class="sty-f"><i data-src="media/story/oz-m4.webp"></i></div><div class="sty-f"><i data-src="media/story/oz-m5.webp"></i></div><div class="sty-f"><i data-src="media/story/oz-m6.webp"></i></div><a class="sty-end" href="#/fest/ozora"><span data-t="styGo"></span></a></div>
+  <div class="sty-cap"><span class="lab" data-t="styLab"></span><h2>Ozora</h2><p data-t="styPl"></p></div>
+  <a class="sty-go" href="#/fest/ozora"><span data-t="styGo"></span></a>
+  <i class="sty-pr"><b></b></i>
+</div></section>
 
 <section class="tsec" id="about"><div class="tbg" aria-hidden="true"><div class="tst"><div class="tgrp"></div><div class="tvig"></div></div></div>
   <div class="w"><div class="about">
@@ -1420,7 +1471,7 @@ he:{spFest:"צלם פסטיבלים ומסיבות",spSport:"צלם ספורט",
  lName:"שם",lPhone:"טלפון",lType:"מה מצלמים?",lDate:"תאריך",dateP:"תאריך",lPlace:"מיקום",lMsg:"פרטים נוספים",send:"שליחה בוואטסאפ",
  types:["מסיבה / פסטיבל","ספורט","פורטרט / בוק","וידאו"],typesS:["פסטיבל","ספורט","פורטרט","וידאו"],m1:"היי שיקו, קוראים לי",m2:"ואני מחפש/ת צלם ל",m3:". האירוע ב־",m4:"ב",m5:"אפשר לחזור אליי ב־",pName:"השם שלך",pPlace:"מיקום",pPhone:"טלפון",errReq:"כדי שאוכל לחזור אליך, מלא שם, טלפון ואימייל.",lMail2:"אימייל",kMail:"אימייל",wzForm:"שליחת הטופס",okT:"קיבלתי, תודה!",okP:"הפרטים אצלי במייל. אחזור אליך בהקדם.",errSend:"משהו השתבש בשליחה. אפשר לנסות שוב או לשלוח בוואטסאפ.",sending:"שולח...",hi:"היי שיקו, אשמח לפרטים על צילום",kName:"שם",kPhone:"טלפון",kType:"סוג",kDate:"תאריך",kPlace:"מיקום",kMsg:"פרטים",
  ftBig:"יש לכם אירוע? בואו נדבר.",
- home:"בית",howLab:"איך זה עובד",howT:"משיחה אחת ועד גלריה מוכנה",how1:"שיחה קצרה",how1p:"מספרים לי מה מתכננים, ואני בונה הצעה סביב האירוע שלכם.",how2:"יום הצילום",how2p:"מגיע מוכן, עובד בשקט ותופס את הרגעים כשהם קורים.",how3:"גלריה מוכנה",how3p:"גלריה ערוכה ומלוטשת, מוכנה לשיתוף ולהורדה.",q1:"מה מצלמים?",q2:"מתי ואיפה?",q3:"עם מי אני מדבר?",q4:"משהו שכדאי שאדע?",q5:"זה הפריים שלכם",lDate2:"תאריך",dateP2:"למשל 12.3",lPlace2:"מקום",pPlace2:"עיר / מקום האירוע",lName2:"שם",lPhone2:"טלפון",lMsg2:"פרטים נוספים (לא חובה)",wzSend:"או בוואטסאפ",wzBack:"חזרה",wzNext:"המשך",wzDirect:"מעדיפים לדבר ישר?",mnTalk:"בואו נדבר",mtLab:"המיזם שלי",mtTxt:"אחרי האירוע, כל אורח מקבל בוואטסאפ גלריה פרטית עם התמונות שהוא מופיע בהן. סלפי אחד בהרשמה, ו־Matcha מוצאת אותו בכל תמונה.",mtGo:"לדף של Matcha",events:"אירועים",photos:"תמונות",full:"לגלריה המלאה",view:"לצפייה בגלריה",soon:"בקרוב",like:"רוצים צילום כזה?",likeT:"רוצים גלריה כזאת מהאירוע שלכם?",next:"האירוע הבא",back:"חזרה",share:"שיתוף",copied:"הקישור הועתק",fromEv:"מתוך",matcha:"הגלריות מוגשות ב־Matcha",waHi:"היי שיקו, ראיתי את האתר ואשמח לפרטים על צילום",waEv:"היי שיקו, ראיתי את הגלריה של {e} ואשמח לפרטים על צילום דומה"},
+ home:"בית",styLab:"סיפור מאירוע",styPl:"הונגריה",styGo:"לגלריה המלאה",howLab:"איך זה עובד",howT:"משיחה אחת ועד גלריה מוכנה",how1:"שיחה קצרה",how1p:"מספרים לי מה מתכננים, ואני בונה הצעה סביב האירוע שלכם.",how2:"יום הצילום",how2p:"מגיע מוכן, עובד בשקט ותופס את הרגעים כשהם קורים.",how3:"גלריה מוכנה",how3p:"גלריה ערוכה ומלוטשת, מוכנה לשיתוף ולהורדה.",q1:"מה מצלמים?",q2:"מתי ואיפה?",q3:"עם מי אני מדבר?",q4:"משהו שכדאי שאדע?",q5:"זה הפריים שלכם",lDate2:"תאריך",dateP2:"למשל 12.3",lPlace2:"מקום",pPlace2:"עיר / מקום האירוע",lName2:"שם",lPhone2:"טלפון",lMsg2:"פרטים נוספים (לא חובה)",wzSend:"או בוואטסאפ",wzBack:"חזרה",wzNext:"המשך",wzDirect:"מעדיפים לדבר ישר?",mnTalk:"בואו נדבר",mtLab:"המיזם שלי",mtTxt:"אחרי האירוע, כל אורח מקבל בוואטסאפ גלריה פרטית עם התמונות שהוא מופיע בהן. סלפי אחד בהרשמה, ו־Matcha מוצאת אותו בכל תמונה.",mtGo:"לדף של Matcha",events:"אירועים",photos:"תמונות",full:"לגלריה המלאה",view:"לצפייה בגלריה",soon:"בקרוב",like:"רוצים צילום כזה?",likeT:"רוצים גלריה כזאת מהאירוע שלכם?",next:"האירוע הבא",back:"חזרה",share:"שיתוף",copied:"הקישור הועתק",fromEv:"מתוך",matcha:"הגלריות מוגשות ב־Matcha",waHi:"היי שיקו, ראיתי את האתר ואשמח לפרטים על צילום",waEv:"היי שיקו, ראיתי את הגלריה של {e} ואשמח לפרטים על צילום דומה"},
 en:{spFest:"Festival photographer",spSport:"Sports photographer",spModel:"Portrait photographer",spVideo:"Videographer",h1:"Real moments. Full energy.",heroLead:"Festivals and parties, sport, portraits and video. Moments that happen once, in photos that stay.",bookWa:"Book on WhatsApp",bookShort:"Book",seeWork:"View galleries",scroll:"Scroll",
  navAbout:"About",navBook:"Booking",
  c:{fest:"Festivals",sport:"Sport",model:"Portraits",video:"Video"},
@@ -1438,7 +1489,7 @@ en:{spFest:"Festival photographer",spSport:"Sports photographer",spModel:"Portra
  lName:"Name",lPhone:"Phone",lType:"What are we shooting?",lDate:"Date",dateP:"date",lPlace:"Location",lMsg:"More details",send:"Send on WhatsApp",
  types:["Party / festival","Sport","Portrait / book","Video"],typesS:["festival","sport","portrait","video"],m1:"Hi Shiko, my name is",m2:"and I'm looking for a photographer for a",m3:". The event is on",m4:"in",m5:"You can reach me at",pName:"your name",pPlace:"location",pPhone:"phone",errReq:"Add your name, phone and email so I can get back to you.",lMail2:"Email",kMail:"Email",wzForm:"Send the form",okT:"Got it, thank you!",okP:"Your details are in my inbox. I'll get back to you soon.",errSend:"Something went wrong. Try again or send on WhatsApp.",sending:"Sending...",hi:"Hi Shiko, I'd like details about a shoot",kName:"Name",kPhone:"Phone",kType:"Type",kDate:"Date",kPlace:"Location",kMsg:"Details",
  ftBig:"Got an event? Let's talk.",
- home:"Home",howLab:"How it works",howT:"From one call to a finished gallery",how1:"A short call",how1p:"Tell me what you are planning, and I build a proposal around your event.",how2:"The shoot",how2p:"I arrive prepared, work quietly and catch the moments as they happen.",how3:"Your gallery",how3p:"An edited, polished gallery, ready to share and download.",q1:"What are we shooting?",q2:"When and where?",q3:"Who am I talking to?",q4:"Anything I should know?",q5:"This is your frame",lDate2:"Date",dateP2:"e.g. 12.3",lPlace2:"Place",pPlace2:"City / venue",lName2:"Name",lPhone2:"Phone",lMsg2:"More details (optional)",wzSend:"or on WhatsApp",wzBack:"Back",wzNext:"Next",wzDirect:"Rather talk directly?",mnTalk:"Let's talk",mtLab:"My venture",mtTxt:"After the event, every guest gets a private WhatsApp gallery with the photos they appear in. One selfie at sign-up, and Matcha finds them in every photo.",mtGo:"Visit Matcha",events:"events",photos:"photos",full:"Full gallery",view:"View gallery",soon:"Coming soon",like:"Want a shoot like this?",likeT:"Want a gallery like this from your event?",next:"Next event",back:"Back",share:"Share",copied:"Link copied",fromEv:"From",matcha:"Galleries served by Matcha",waHi:"Hi Shiko, I saw your site and I'd like details about a shoot",waEv:"Hi Shiko, I saw the {e} gallery and I'd like details about a similar shoot"}
+ home:"Home",styLab:"A story from the field",styPl:"Hungary",styGo:"See the full gallery",howLab:"How it works",howT:"From one call to a finished gallery",how1:"A short call",how1p:"Tell me what you are planning, and I build a proposal around your event.",how2:"The shoot",how2p:"I arrive prepared, work quietly and catch the moments as they happen.",how3:"Your gallery",how3p:"An edited, polished gallery, ready to share and download.",q1:"What are we shooting?",q2:"When and where?",q3:"Who am I talking to?",q4:"Anything I should know?",q5:"This is your frame",lDate2:"Date",dateP2:"e.g. 12.3",lPlace2:"Place",pPlace2:"City / venue",lName2:"Name",lPhone2:"Phone",lMsg2:"More details (optional)",wzSend:"or on WhatsApp",wzBack:"Back",wzNext:"Next",wzDirect:"Rather talk directly?",mnTalk:"Let's talk",mtLab:"My venture",mtTxt:"After the event, every guest gets a private WhatsApp gallery with the photos they appear in. One selfie at sign-up, and Matcha finds them in every photo.",mtGo:"Visit Matcha",events:"events",photos:"photos",full:"Full gallery",view:"View gallery",soon:"Coming soon",like:"Want a shoot like this?",likeT:"Want a gallery like this from your event?",next:"Next event",back:"Back",share:"Share",copied:"Link copied",fromEv:"From",matcha:"Galleries served by Matcha",waHi:"Hi Shiko, I saw your site and I'd like details about a shoot",waEv:"Hi Shiko, I saw the {e} gallery and I'd like details about a similar shoot"}
 };
 
 var L="he";
@@ -1495,6 +1546,66 @@ $("#mnuX").addEventListener("click",function(){ menu(false); });
 mnu.addEventListener("click",function(ev){ if(ev.target.closest("nav a")) menu(false); });
 
 /* ---------- hero slideshow ---------- */
+/* ---------- cinematic hero transitions (WebGL) ---------- */
+var HG=(function(){
+  var o={ok:false,busy:false,run:function(){return false;},finish:function(){}};
+  var hero=$(".hero"); if(!hero||matchMedia("(prefers-reduced-motion: reduce)").matches) return o;
+  var cv=document.createElement("canvas"); cv.className="hgl"; cv.setAttribute("aria-hidden","true");
+  var gl=cv.getContext("webgl",{premultipliedAlpha:false,antialias:false,alpha:false,preserveDrawingBuffer:true}); if(!gl) return o;
+  var vs="attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
+  var fs="precision mediump float;uniform sampler2D A,B;uniform vec4 ra,rb;uniform vec2 R;uniform float t,dpr,sd,md;"+
+  "float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}"+
+  "float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}"+
+  "float fb(vec2 p){return n(p)*.5+n(p*2.03+sd)*.3+n(p*4.1-sd)*.2;}"+
+  "vec4 tx(sampler2D s,vec4 r,vec2 c){vec2 u=(c-r.xy)/r.zw;return texture2D(s,clamp(u,.001,.999));}"+
+  "void main(){vec2 c=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y)/dpr;vec2 q=c/(R/dpr);vec2 d=q-.5;d.x*=R.x/R.y;"+
+  "float e=t*t*(3.-2.*t);float N=fb(q*3.2+sd);float D=mix(length(d)*.9+N*.55,(1.-q.y)*1.05+N*.42,md);float m=smoothstep(e*1.5-.12,e*1.5+.02,D);"+
+  "float edge=1.-abs(m*2.-1.);vec2 w=normalize(d+.0001)*(N-.5);"+
+  "vec2 ca=c+w*e*90.+d*e*40.;vec2 cb=c-w*(1.-e)*90.-d*(1.-e)*-30.;"+
+  "vec4 a=tx(A,ra,ca);vec4 b=vec4(tx(B,rb,cb+vec2(edge*6.,0.)).r,tx(B,rb,cb).g,tx(B,rb,cb-vec2(edge*6.,0.)).b,1.);"+
+  "vec4 col=mix(b,a,m);col.rgb+=edge*.10*vec3(1.,.86,.6);gl_FragColor=vec4(col.rgb,1.);}";
+  function sh(t,src){ var x=gl.createShader(t); gl.shaderSource(x,src); gl.compileShader(x); return gl.getShaderParameter(x,gl.COMPILE_STATUS)?x:null; }
+  var v=sh(gl.VERTEX_SHADER,vs), f=sh(gl.FRAGMENT_SHADER,fs); if(!v||!f) return o;
+  var pr=gl.createProgram(); gl.attachShader(pr,v); gl.attachShader(pr,f); gl.linkProgram(pr); if(!gl.getProgramParameter(pr,gl.LINK_STATUS)) return o;
+  gl.useProgram(pr); var b=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,b); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  var lp=gl.getAttribLocation(pr,"p"); gl.enableVertexAttribArray(lp); gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
+  var U={}; ["A","B","ra","rb","R","t","dpr","sd","md"].forEach(function(k){ U[k]=gl.getUniformLocation(pr,k); });
+  gl.uniform1i(U.A,0); gl.uniform1i(U.B,1);
+  function mk(){ var x=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,x); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE); return x; }
+  var TA=mk(), TB=mk();
+  function media(sl){ return sl.querySelector("video")||sl.querySelector("img:not(.lq)"); }
+  function up(unit,tex,el){ gl.activeTexture(unit); gl.bindTexture(gl.TEXTURE_2D,tex); try{ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,el); return true; }catch(e){ return false; } }
+  function rect(el,hr){ var r=el.getBoundingClientRect(), iw=el.videoWidth||el.naturalWidth, ih=el.videoHeight||el.naturalHeight; if(!iw||!ih) return null;
+    var sc=Math.max(r.width/iw,r.height/ih), dw=iw*sc, dh=ih*sc, op=(getComputedStyle(el).objectPosition||"50% 50%").split(" "), px=parseFloat(op[0])/100, py=parseFloat(op[1]||op[0])/100;
+    if(isNaN(px)) px=.5; if(isNaN(py)) py=.5; return [r.left-hr.left+(r.width-dw)*px, r.top-hr.top+(r.height-dh)*py, dw, dh]; }
+  var raf=0, done=null, cur=null;
+  function size(){ var d=Math.min(devicePixelRatio||1,1.5), w=hero.clientWidth, h=hero.clientHeight; cv.width=Math.round(w*d); cv.height=Math.round(h*d); gl.viewport(0,0,cv.width,cv.height); gl.uniform2f(U.R,cv.width,cv.height); gl.uniform1f(U.dpr,d); }
+  function end(){ cancelAnimationFrame(raf); if(!cur) return; var c=cur; cur=null; o.busy=false;
+    hero.classList.add("snap"); c.to.classList.add("on"); c.from.classList.remove("on"); c.cb&&c.cb();
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ cv.classList.remove("on"); hero.classList.remove("snap"); }); }); }
+  o.finish=end;
+  o.run=function(from,to,cb){
+    var ea=media(from), eb=media(to); if(!ea||!eb) return false;
+    var hr=hero.getBoundingClientRect(), ra=rect(ea,hr), rb=rect(eb,hr); if(!ra||!rb) return false;
+    size(); if(!up(gl.TEXTURE0,TA,ea)||!up(gl.TEXTURE1,TB,eb)) return false;
+    gl.uniform4f(U.ra,ra[0],ra[1],ra[2],ra[3]); gl.uniform4f(U.rb,rb[0],rb[1],rb[2],rb[3]); gl.uniform1f(U.sd,Math.random()*40); gl.uniform1f(U.md,matchMedia("(max-aspect-ratio: 1/1)").matches?1:0);
+    cur={from:from,to:to,cb:cb}; o.busy=true; var t0=performance.now(), DUR=1500;
+    (function fr(now){ if(!cur) return; var p=Math.min(1,(now-t0)/DUR);
+      if(ea.tagName==="VIDEO") up(gl.TEXTURE0,TA,ea); if(eb.tagName==="VIDEO") up(gl.TEXTURE1,TB,eb);
+      gl.uniform1f(U.t,p); gl.drawArrays(gl.TRIANGLE_STRIP,0,4); if(p===0||!cv.classList.contains("on")) cv.classList.add("on");
+      if(p<1) raf=requestAnimationFrame(fr); else end(); })(t0);
+    return true; };
+  hero.insertBefore(cv,hero.querySelector(".hcopy")); o.ok=true;
+  /* gentle depth: follows the mouse, or the phone's tilt where the browser allows it */
+  var tx=0,ty=0,cx=0,cy=0,pr2=0;
+  function tick(){ cx+=(tx-cx)*.06; cy+=(ty-cy)*.06; hero.style.setProperty("--px",cx.toFixed(4)); hero.style.setProperty("--py",cy.toFixed(4)); pr2=(Math.abs(tx-cx)+Math.abs(ty-cy)>.001)?requestAnimationFrame(tick):0; }
+  function aim(x,y){ tx=Math.max(-1,Math.min(1,x)); ty=Math.max(-1,Math.min(1,y)); if(!pr2) pr2=requestAnimationFrame(tick); }
+  hero.addEventListener("pointermove",function(e){ if(e.pointerType!=="mouse") return; var r=hero.getBoundingClientRect(); aim((e.clientX-r.left)/r.width*2-1,(e.clientY-r.top)/r.height*2-1); });
+  hero.addEventListener("pointerleave",function(){ aim(0,0); });
+  if(matchMedia("(hover: none)").matches){ var t1=performance.now(); (function dr(now){ if(!document.hidden&&hero.getBoundingClientRect().bottom>0){ var k=(now-t1)/1000; hero.style.setProperty("--px",(Math.sin(k*.21)*.7).toFixed(4)); hero.style.setProperty("--py",(Math.cos(k*.17)*.5).toFixed(4)); } setTimeout(function(){ requestAnimationFrame(dr); },66); })(t1); }
+  hero.classList.add("deep");
+  return o;
+})();
 var slides=$$(".slide"), si=0, stimer=0;
 var portrait=matchMedia("(max-aspect-ratio: 1/1)");
 function fillSlide(s){ if(s.firstChild) return; if(s.dataset.v){ var v=document.createElement("video"); v.muted=true; v.defaultMuted=true; v.setAttribute("muted",""); v.playsInline=true; v.setAttribute("playsinline",""); v.loop=true; v.preload="auto"; v.poster=s.dataset.po; v.src=s.dataset.v; s.appendChild(v); return; } if(!s.dataset.d) return; var im=new Image(); im.alt=""; im.decoding="async"; im.src=portrait.matches?s.dataset.m:s.dataset.d; s.appendChild(im); }
@@ -1504,9 +1615,12 @@ function buildDots(){
     var k=s.dataset.k; b.innerHTML="<i></i>"+esc(k==="surf"?t("g").surfing:t("c")[k]); b.setAttribute("aria-label",k); b.addEventListener("click",function(){ show(i); }); d.appendChild(b); });
 }
 function show(i){
-  var pv=slides[si].querySelector("video"); slides[si].classList.remove("on"); if(pv) setTimeout(function(){ pv.pause(); },1700);
-  si=(i+slides.length)%slides.length; fillSlide(slides[si]);
-  var go=function(){ slides[si].classList.add("on"); }; var im=slides[si].querySelector("img:not(.lq)"), vd=slides[si].querySelector("video");
+  if(HG.busy) HG.finish();
+  var from=slides[si], pv=from.querySelector("video");
+  si=(i+slides.length)%slides.length; var to=slides[si]; fillSlide(to);
+  var im=to.querySelector("img:not(.lq)"), vd=to.querySelector("video"), useGL=HG.ok&&!document.hidden&&from!==to;
+  if(!useGL){ from.classList.remove("on"); if(pv) setTimeout(function(){ pv.pause(); },1700); }
+  var go=function(){ if(go.d) return; go.d=1; if(useGL&&HG.run(from,to,function(){ if(pv) pv.pause(); })) return; from.classList.remove("on"); if(pv) setTimeout(function(){ pv.pause(); },1700); to.classList.add("on"); };
   if(vd){ try{ vd.currentTime=0; }catch(e){} var pp=vd.play(); if(pp&&pp.catch) pp.catch(function(){}); if(vd.readyState<2){ vd.addEventListener("canplay",go,{once:true}); setTimeout(go,900); } else go(); }
   else if(im&&!im.complete){ im.onload=go; setTimeout(go,900); } else go();
   $$(".dot").forEach(function(b,k){ b.classList.toggle("on",k===si); b.classList.toggle("done",k<si); var ii=b.querySelector("i"); ii.style.animation="none"; ii.offsetWidth; ii.style.animation=""; });
@@ -1516,6 +1630,29 @@ function show(i){
 addEventListener("load",function(){ fillSlide(slides[1]); clearTimeout(stimer); stimer=setTimeout(function(){ show(1); },6500); });
 document.addEventListener("visibilitychange",function(){ clearTimeout(stimer); if(!document.hidden) stimer=setTimeout(function(){ show(si+1); },6500); });
 
+
+/* ---------- scroll story ---------- */
+(function(){
+  var sec=$("#story"); if(!sec) return; var RMs=matchMedia("(prefers-reduced-motion: reduce)").matches, mob=matchMedia("(max-width:800px)");
+  var L=[].slice.call(sec.querySelectorAll(".sty-l")), F=[].slice.call(sec.querySelectorAll(".sty-f")), tr=sec.querySelector(".sty-tr"), pr=sec.querySelector(".sty-pr");
+  var loaded=false; function load(){ if(loaded) return; loaded=true; (mob.matches?sec.querySelectorAll(".sty-f i"):sec.querySelectorAll(".sty-l")).forEach(function(el){ var u=el.dataset.src, tgt=el.tagName==="I"?el:el.querySelector("i"); tgt.style.backgroundImage="url("+u+")"; }); }
+  mob.addEventListener&&mob.addEventListener("change",function(){ loaded=false; load(); upd(); });
+  var vis=false, raf=0; function cl(x){ return x<0?0:x>1?1:x; }
+  function upd(){ raf=0; var r=sec.getBoundingClientRect(), vh=innerHeight, P=cl(-r.top/(r.height-vh)); pr.style.setProperty("--p",P.toFixed(4));
+    sec.classList.toggle("past",P>.06); sec.classList.toggle("end",P>.9); if(RMs) return;
+    if(!mob.matches){ var n=L.length, x=P*(n-1)*1.08;
+      L.forEach(function(l,i){ var rv=i?cl(x-(i-1)):1, nx=i<n-1?cl(x-i):0, e=rv*rv*(3-2*rv);
+        if(i) l.style.clipPath="inset("+((1-e)*100).toFixed(2)+"% 0 0 0)";
+        l.style.transform="scale("+(1-nx*.07).toFixed(4)+")"; l.style.filter=nx>0?"brightness("+(1-nx*.55).toFixed(3)+")":"";
+        l.firstChild.style.transform="scale("+(1.16-.16*e).toFixed(4)+") translateY("+((1-e)*-4).toFixed(2)+"%)"; });
+    } else { var W=tr.scrollWidth, vw=innerWidth, rtl=document.documentElement.dir==="rtl", dx=P*(W-vw);
+      tr.style.transform="translate3d("+(rtl?dx:-dx).toFixed(1)+"px,0,0)";
+      F.forEach(function(f){ var b=f.getBoundingClientRect(), c=(b.left+b.width/2-vw/2)/vw; f.firstChild.style.transform="translate3d("+(c*-9).toFixed(2)+"%,0,0)"; }); } }
+  function q(){ if(!raf&&vis) raf=requestAnimationFrame(upd); }
+  if("IntersectionObserver" in window){ new IntersectionObserver(function(es){ if(es[0].isIntersecting) load(); },{rootMargin:"150% 0px"}).observe(sec);
+    new IntersectionObserver(function(es){ vis=es[0].isIntersecting; if(vis) q(); }).observe(sec); } else { load(); vis=true; }
+  addEventListener("scroll",q,{passive:true}); addEventListener("resize",q); upd();
+})();
 /* ---------- home sections ---------- */
 function buildStats(){
   var n=EV.reduce(function(a,e){ return a+e.p.length; },0);
