@@ -912,6 +912,7 @@ html[lang=he] .bk-form h3{letter-spacing:.1em}
 #work .shead .cam{display:none}
 #about.tsec{padding-bottom:clamp(20px,3vw,44px)!important}
 .fwa{inset-inline-start:auto!important;inset-inline-end:auto!important;left:16px!important;right:auto!important}
+html[dir=ltr] .fwa{left:auto!important;right:16px!important} /* English: keep it off the "Send the form" button */
 
 /* Matcha band */
 .mtc{background:#141312;color:#f7f4ef;padding:clamp(56px,8vw,104px) 22px}
@@ -1606,7 +1607,7 @@ function wzGo(n){
 }
 $("#wzNext").addEventListener("click",function(){ wzGo(wst+1); });
 $("#wzBack").addEventListener("click",function(){ wzGo(wst-1); });
-$("#form").addEventListener("input",wzView); wzView();
+$("#form").addEventListener("input",function(){ $("#err").textContent=""; wzView(); }); wzView();
 $("#form").addEventListener("keydown",function(ev){ if(ev.key==="Enter"&&ev.target.tagName==="INPUT"){ ev.preventDefault(); wzGo(wst+1); } });
 /* leads go out through lead.js: email + MASTER CONTROL */
 $("#form").addEventListener("submit",function(ev){
