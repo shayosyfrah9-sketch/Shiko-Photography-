@@ -832,9 +832,6 @@ html[lang=he] .form label{letter-spacing:.04em;font-size:12.5px!important}
 .bk-form .form{max-width:560px;gap:26px!important}
 .ty .tl{display:block;font-size:12.5px;color:var(--mute);margin-bottom:12px}
 .bk-form .btn-k{font-size:16px!important;padding:8px 0!important;margin-top:8px}
-.bk-wa{display:inline-flex;align-items:center;gap:10px;margin-top:34px;color:var(--mute);font-size:13px;letter-spacing:.06em;align-self:flex-start}
-.bk-wa .ico{width:18px;height:18px;color:#25d366}
-.bk-wa:hover{color:var(--ink)}
 @media (max-width:900px){.bk{grid-template-columns:1fr}.bk-img{min-height:88svh}.bk-cap .steps{grid-template-columns:1fr}.bk-form{padding:56px var(--pad) 70px}}
 .bk-img::after{background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.55) 62%,rgba(0,0,0,.85) 100%)!important}
 @media (max-width:900px){.bk-img{min-height:100svh}.bk-cap .steps{display:none}.bk-form .form,.bk-form .form .row2{gap:18px!important}}
@@ -914,8 +911,6 @@ html[lang=he] .bk-form h3{letter-spacing:.1em}
 .row .card .m{display:none!important}
 #work .shead .cam{display:none}
 #about.tsec{padding-bottom:clamp(20px,3vw,44px)!important}
-.bk-wa{background:none;border:0;cursor:pointer;font:inherit;margin-top:30px!important;color:var(--ink)!important;font-size:19px!important;letter-spacing:.08em!important;padding:0 0 8px!important;border-bottom:1px solid var(--ink)!important;display:inline-flex!important;gap:12px!important}
-.bk-wa .ico{width:22px!important;height:22px!important}
 .fwa{inset-inline-start:auto!important;inset-inline-end:auto!important;left:16px!important;right:auto!important}
 
 /* Matcha band */
@@ -1007,7 +1002,6 @@ html[dir=ltr] .wz .fld input[dir=ltr]{text-align:left}
 .wz .sum div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid rgba(var(--ir),.12)}
 .wz .sum dt{font-size:12px;letter-spacing:.14em;color:var(--mute)}
 .wz .sum dd{margin:0;font-weight:300;text-align:end}
-.wz .bk-wa span{font-size:17px}
 .wz-nav{display:flex;justify-content:flex-start;gap:34px;margin-top:12px}
 .wz-nav .wz-f{order:-1}
 .wz-nav button{background:none;border:0;padding:6px 0;font:inherit;font-size:14px;letter-spacing:.12em;color:var(--ink);cursor:pointer;border-bottom:1px solid transparent}
@@ -1120,9 +1114,6 @@ html[dir=ltr] .wz-nav .wz-f::after{content:" →"}
 .wz-go{background:none;border:0;border-bottom:1px solid var(--ink);padding:0 0 8px;font:inherit;font-size:19px;letter-spacing:.08em;color:var(--ink);cursor:pointer;transition:letter-spacing .5s var(--ease)}
 .wz-go:hover{letter-spacing:.14em}
 .wz-go:disabled{opacity:.5;cursor:wait}
-.wz-send .bk-wa{margin-top:0!important;font-size:14px!important;border-bottom-color:rgba(var(--ir),.25)!important;color:var(--mute)!important}
-.wz-send .bk-wa span{font-size:14px!important}
-.wz-send .bk-wa .ico{width:17px!important;height:17px!important}
 .wz-ok{margin-top:26px}
 .wz-ok b{display:block;font-weight:400;font-size:22px;margin-bottom:8px}
 .wz-ok b::after{content:"";display:block;width:34px;height:1px;background:var(--gold);margin-top:12px}
@@ -1352,8 +1343,8 @@ setTimeout(function(){d.classList.add("go");setTimeout(function(){d.remove();},1
       <fieldset class="st"><legend data-t="q4">משהו שכדאי שאדע?</legend>
         <label class="fld"><span data-t="lMsg2">פרטים נוספים (לא חובה)</span><textarea name="m" rows="3"></textarea></label></fieldset>
       <fieldset class="st"><legend data-t="q5">זה הפריים שלכם</legend><dl class="sum" id="wzSum"></dl>
-        <div class="wz-send"><button class="wz-go" type="submit" id="wzGo"><span data-t="wzForm">שליחת הטופס</span></button><button class="bk-wa" type="button" id="wzWa"><svg class="ico"><use href="#i-wa"/></svg><span data-t="wzSend">או בוואטסאפ</span></button></div>
-        <div class="wz-ok" id="wzOk" hidden><b data-t="okT">קיבלתי, תודה!</b><p data-t="okP">הפרטים אצלי במייל. אחזור אליך בהקדם.</p></div></fieldset>
+        <div class="wz-send"><button class="wz-go" type="submit" id="wzGo"><span data-t="wzForm">שליחת הטופס</span></button></div>
+        <div class="wz-ok" id="wzOk" hidden><b data-t="okT">קיבלתי, תודה!</b><p data-t="okP">הפרטים הגיעו אליי. אחזור אליך בהקדם.</p></div></fieldset>
       <p class="err" id="err" aria-live="polite"></p>
       <div class="wz-nav"><button type="button" class="wz-b" id="wzBack"><span data-t="wzBack">חזרה</span></button><button type="button" class="wz-f" id="wzNext"><span data-t="wzNext">המשך</span></button></div>
     </form>
@@ -1422,9 +1413,9 @@ he:{spFest:"צלם פסטיבלים ומסיבות",spSport:"צלם ספורט",
  bLab:"הזמנות",bTitle:"בואו נצלם",bLead:"הרגעים הכי טובים קורים פעם אחת. ספרו לי מה אתם מתכננים, פסטיבל, משחק, בוק או וידאו, ואחזור אליכם עם הצעה שמותאמת בדיוק לכם.",
  s1:"שולחים לי הודעה בוואטסאפ עם התאריך, המקום וסוג האירוע.",s2:"מתאמים יחד את הסגנון, הזמנים ומה הכי חשוב לכם.",s3:"יום הצילום: אני שם בשביל הרגעים, ואתם נהנים מהאירוע.",s4:"מקבלים גלריה אונליין מעוצבת, מוכנה לשיתוף ולהורדה.",shotAt:"אירועים שצילמתי",cview:"צפייה",p1:"צילום שמרגיש את האנרגיה, את הצבעים ואת האנשים, לא רק מתעד.",p2:"כל התמונות בגלריה מקוונת מעוצבת, מוכנה לשיתוף ולהורדה.",p3:"מדברים ישירות איתי בוואטסאפ, בלי טפסים מסובכים ובלי מתווכים.",
  lName:"שם",lPhone:"טלפון",lType:"מה מצלמים?",lDate:"תאריך",dateP:"תאריך",lPlace:"מיקום",lMsg:"פרטים נוספים",send:"שליחה בוואטסאפ",
- types:["מסיבה / פסטיבל","ספורט","פורטרט / בוק","וידאו"],typesS:["פסטיבל","ספורט","פורטרט","וידאו"],m1:"היי שיקו, קוראים לי",m2:"ואני מחפש/ת צלם ל",m3:". האירוע ב־",m4:"ב",m5:"אפשר לחזור אליי ב־",pName:"השם שלך",pPlace:"מיקום",pPhone:"טלפון",errReq:"כדי שאוכל לחזור אליך, מלא שם, טלפון ואימייל.",lMail2:"אימייל",kMail:"אימייל",wzForm:"שליחת הטופס",okT:"קיבלתי, תודה!",okP:"הפרטים אצלי במייל. אחזור אליך בהקדם.",errSend:"משהו השתבש בשליחה. אפשר לנסות שוב או לשלוח בוואטסאפ.",sending:"שולח...",hi:"היי שיקו, אשמח לפרטים על צילום",kName:"שם",kPhone:"טלפון",kType:"סוג",kDate:"תאריך",kPlace:"מיקום",kMsg:"פרטים",
+ types:["מסיבה / פסטיבל","ספורט","פורטרט / בוק","וידאו"],typesS:["פסטיבל","ספורט","פורטרט","וידאו"],m1:"היי שיקו, קוראים לי",m2:"ואני מחפש/ת צלם ל",m3:". האירוע ב־",m4:"ב",m5:"אפשר לחזור אליי ב־",pName:"השם שלך",pPlace:"מיקום",pPhone:"טלפון",errReq:"כדי שאוכל לחזור אליך, מלא שם, טלפון ואימייל.",lMail2:"אימייל",kMail:"אימייל",wzForm:"שליחת הטופס",okT:"קיבלתי, תודה!",okP:"הפרטים הגיעו אליי. אחזור אליך בהקדם.",errSend:"משהו השתבש בשליחה. אפשר לנסות שוב, או לכתוב לי בכפתור הוואטסאפ.",sending:"שולח...",hi:"היי שיקו, אשמח לפרטים על צילום",kName:"שם",kPhone:"טלפון",kType:"סוג",kDate:"תאריך",kPlace:"מיקום",kMsg:"פרטים",
  ftBig:"יש לכם אירוע? בואו נדבר.",
- home:"בית",howLab:"איך זה עובד",howT:"משיחה אחת ועד גלריה מוכנה",how1:"שיחה קצרה",how1p:"מספרים לי מה מתכננים, ואני בונה הצעה סביב האירוע שלכם.",how2:"יום הצילום",how2p:"מגיע מוכן, עובד בשקט ותופס את הרגעים כשהם קורים.",how3:"גלריה מוכנה",how3p:"גלריה ערוכה ומלוטשת, מוכנה לשיתוף ולהורדה.",q1:"מה מצלמים?",q2:"מתי ואיפה?",q3:"עם מי אני מדבר?",q4:"משהו שכדאי שאדע?",q5:"זה הפריים שלכם",lDate2:"תאריך",dateP2:"למשל 12.3",lPlace2:"מקום",pPlace2:"עיר / מקום האירוע",lName2:"שם",lPhone2:"טלפון",lMsg2:"פרטים נוספים (לא חובה)",wzSend:"או בוואטסאפ",wzBack:"חזרה",wzNext:"המשך",wzDirect:"מעדיפים לדבר ישר?",mnTalk:"בואו נדבר",mtLab:"המיזם שלי",mtTxt:"אחרי האירוע, כל אורח מקבל בוואטסאפ גלריה פרטית עם התמונות שהוא מופיע בהן. סלפי אחד בהרשמה, ו־Matcha מוצאת אותו בכל תמונה.",mtGo:"לדף של Matcha",events:"אירועים",photos:"תמונות",full:"לגלריה המלאה",view:"לצפייה בגלריה",soon:"בקרוב",like:"רוצים צילום כזה?",likeT:"רוצים גלריה כזאת מהאירוע שלכם?",next:"האירוע הבא",back:"חזרה",share:"שיתוף",copied:"הקישור הועתק",fromEv:"מתוך",matcha:"הגלריות מוגשות ב־Matcha",waHi:"היי שיקו, ראיתי את האתר ואשמח לפרטים על צילום",waEv:"היי שיקו, ראיתי את הגלריה של {e} ואשמח לפרטים על צילום דומה"},
+ home:"בית",howLab:"איך זה עובד",howT:"משיחה אחת ועד גלריה מוכנה",how1:"שיחה קצרה",how1p:"מספרים לי מה מתכננים, ואני בונה הצעה סביב האירוע שלכם.",how2:"יום הצילום",how2p:"מגיע מוכן, עובד בשקט ותופס את הרגעים כשהם קורים.",how3:"גלריה מוכנה",how3p:"גלריה ערוכה ומלוטשת, מוכנה לשיתוף ולהורדה.",q1:"מה מצלמים?",q2:"מתי ואיפה?",q3:"עם מי אני מדבר?",q4:"משהו שכדאי שאדע?",q5:"זה הפריים שלכם",lDate2:"תאריך",dateP2:"למשל 12.3",lPlace2:"מקום",pPlace2:"עיר / מקום האירוע",lName2:"שם",lPhone2:"טלפון",lMsg2:"פרטים נוספים (לא חובה)",wzBack:"חזרה",wzNext:"המשך",wzDirect:"מעדיפים לדבר ישר?",mnTalk:"בואו נדבר",mtLab:"המיזם שלי",mtTxt:"אחרי האירוע, כל אורח מקבל בוואטסאפ גלריה פרטית עם התמונות שהוא מופיע בהן. סלפי אחד בהרשמה, ו־Matcha מוצאת אותו בכל תמונה.",mtGo:"לדף של Matcha",events:"אירועים",photos:"תמונות",full:"לגלריה המלאה",view:"לצפייה בגלריה",soon:"בקרוב",like:"רוצים צילום כזה?",likeT:"רוצים גלריה כזאת מהאירוע שלכם?",next:"האירוע הבא",back:"חזרה",share:"שיתוף",copied:"הקישור הועתק",fromEv:"מתוך",matcha:"הגלריות מוגשות ב־Matcha",waHi:"היי שיקו, ראיתי את האתר ואשמח לפרטים על צילום",waEv:"היי שיקו, ראיתי את הגלריה של {e} ואשמח לפרטים על צילום דומה"},
 en:{spFest:"Festival photographer",spSport:"Sports photographer",spModel:"Portrait photographer",spVideo:"Videographer",h1:"Real moments. Full energy.",heroLead:"Festivals and parties, sport, portraits and video. Moments that happen once, in photos that stay.",bookWa:"Book on WhatsApp",bookShort:"Book",seeWork:"View galleries",scroll:"Scroll",
  navAbout:"About",navBook:"Booking",
  c:{fest:"Festivals",sport:"Sport",model:"Portraits",video:"Video"},
@@ -1440,9 +1431,9 @@ en:{spFest:"Festival photographer",spSport:"Sports photographer",spModel:"Portra
  bLab:"Booking",bTitle:"Let's shoot",bLead:"The best moments happen once. Tell me what you're planning, a festival, a game, a model book or video, and I'll get back to you with an offer built around it.",
  s1:"Send me a WhatsApp with the date, the place and the kind of event.",s2:"We agree on the style, the timing and what matters most to you.",s3:"Shoot day: I'm there for the moments, you enjoy the event.",s4:"You get a designed online gallery, ready to share and download.",shotAt:"Events I've shot",cview:"View",p1:"Photos that carry the energy, the colour and the people, not just a record.",p2:"Every shot in a designed online gallery, ready to share and download.",p3:"You talk to me directly on WhatsApp. No complicated forms, no middlemen.",
  lName:"Name",lPhone:"Phone",lType:"What are we shooting?",lDate:"Date",dateP:"date",lPlace:"Location",lMsg:"More details",send:"Send on WhatsApp",
- types:["Party / festival","Sport","Portrait / book","Video"],typesS:["festival","sport","portrait","video"],m1:"Hi Shiko, my name is",m2:"and I'm looking for a photographer for a",m3:". The event is on",m4:"in",m5:"You can reach me at",pName:"your name",pPlace:"location",pPhone:"phone",errReq:"Add your name, phone and email so I can get back to you.",lMail2:"Email",kMail:"Email",wzForm:"Send the form",okT:"Got it, thank you!",okP:"Your details are in my inbox. I'll get back to you soon.",errSend:"Something went wrong. Try again or send on WhatsApp.",sending:"Sending...",hi:"Hi Shiko, I'd like details about a shoot",kName:"Name",kPhone:"Phone",kType:"Type",kDate:"Date",kPlace:"Location",kMsg:"Details",
+ types:["Party / festival","Sport","Portrait / book","Video"],typesS:["festival","sport","portrait","video"],m1:"Hi Shiko, my name is",m2:"and I'm looking for a photographer for a",m3:". The event is on",m4:"in",m5:"You can reach me at",pName:"your name",pPlace:"location",pPhone:"phone",errReq:"Add your name, phone and email so I can get back to you.",lMail2:"Email",kMail:"Email",wzForm:"Send the form",okT:"Got it, thank you!",okP:"Your details reached me. I'll get back to you soon.",errSend:"Something went wrong. Try again, or message me with the WhatsApp button.",sending:"Sending...",hi:"Hi Shiko, I'd like details about a shoot",kName:"Name",kPhone:"Phone",kType:"Type",kDate:"Date",kPlace:"Location",kMsg:"Details",
  ftBig:"Got an event? Let's talk.",
- home:"Home",howLab:"How it works",howT:"From one call to a finished gallery",how1:"A short call",how1p:"Tell me what you are planning, and I build a proposal around your event.",how2:"The shoot",how2p:"I arrive prepared, work quietly and catch the moments as they happen.",how3:"Your gallery",how3p:"An edited, polished gallery, ready to share and download.",q1:"What are we shooting?",q2:"When and where?",q3:"Who am I talking to?",q4:"Anything I should know?",q5:"This is your frame",lDate2:"Date",dateP2:"e.g. 12.3",lPlace2:"Place",pPlace2:"City / venue",lName2:"Name",lPhone2:"Phone",lMsg2:"More details (optional)",wzSend:"or on WhatsApp",wzBack:"Back",wzNext:"Next",wzDirect:"Rather talk directly?",mnTalk:"Let's talk",mtLab:"My venture",mtTxt:"After the event, every guest gets a private WhatsApp gallery with the photos they appear in. One selfie at sign-up, and Matcha finds them in every photo.",mtGo:"Visit Matcha",events:"events",photos:"photos",full:"Full gallery",view:"View gallery",soon:"Coming soon",like:"Want a shoot like this?",likeT:"Want a gallery like this from your event?",next:"Next event",back:"Back",share:"Share",copied:"Link copied",fromEv:"From",matcha:"Galleries served by Matcha",waHi:"Hi Shiko, I saw your site and I'd like details about a shoot",waEv:"Hi Shiko, I saw the {e} gallery and I'd like details about a similar shoot"}
+ home:"Home",howLab:"How it works",howT:"From one call to a finished gallery",how1:"A short call",how1p:"Tell me what you are planning, and I build a proposal around your event.",how2:"The shoot",how2p:"I arrive prepared, work quietly and catch the moments as they happen.",how3:"Your gallery",how3p:"An edited, polished gallery, ready to share and download.",q1:"What are we shooting?",q2:"When and where?",q3:"Who am I talking to?",q4:"Anything I should know?",q5:"This is your frame",lDate2:"Date",dateP2:"e.g. 12.3",lPlace2:"Place",pPlace2:"City / venue",lName2:"Name",lPhone2:"Phone",lMsg2:"More details (optional)",wzBack:"Back",wzNext:"Next",wzDirect:"Rather talk directly?",mnTalk:"Let's talk",mtLab:"My venture",mtTxt:"After the event, every guest gets a private WhatsApp gallery with the photos they appear in. One selfie at sign-up, and Matcha finds them in every photo.",mtGo:"Visit Matcha",events:"events",photos:"photos",full:"Full gallery",view:"View gallery",soon:"Coming soon",like:"Want a shoot like this?",likeT:"Want a gallery like this from your event?",next:"Next event",back:"Back",share:"Share",copied:"Link copied",fromEv:"From",matcha:"Galleries served by Matcha",waHi:"Hi Shiko, I saw your site and I'd like details about a shoot",waEv:"Hi Shiko, I saw the {e} gallery and I'd like details about a similar shoot"}
 };
 
 var L="he";
@@ -1621,23 +1612,14 @@ $("#wzNext").addEventListener("click",function(){ wzGo(wst+1); });
 $("#wzBack").addEventListener("click",function(){ wzGo(wst-1); });
 $("#form").addEventListener("input",wzView); wzView();
 $("#form").addEventListener("keydown",function(ev){ if(ev.key==="Enter"&&ev.target.tagName==="INPUT"){ ev.preventDefault(); wzGo(wst+1); } });
-function leadMsg(){ var v=wzVal;
-  var m=t("hi")+(chosen<0?"":"\n"+t("kType")+": "+t("types")[chosen])+(v("n")?"\n"+t("kName")+": "+v("n"):"")+(v("p")?"\n"+t("kPhone")+": "+v("p"):"")+(v("e")?"\n"+t("kMail")+": "+v("e"):"");
-  if(v("d")) m+="\n"+t("kDate")+": "+v("d"); if(v("l")) m+="\n"+t("kPlace")+": "+v("l"); if(v("m")) m+="\n"+t("kMsg")+": "+v("m"); return m; }
-$("#wzWa").addEventListener("click",function(){ var ln=document.createElement("a"); ln.href=wa(leadMsg()); ln.target="_blank"; ln.rel="noopener"; document.body.appendChild(ln); ln.click(); ln.remove(); });
-/* leads by email (Web3Forms). LEAD_KEY = public access key from web3forms.com */
-var LEAD_KEY="";
+/* leads go out through lead.js: email + MASTER CONTROL */
 $("#form").addEventListener("submit",function(ev){
   ev.preventDefault(); var v=wzVal, er=$("#err"), b=$("#wzGo");
   if(!v("n")||!v("p")||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("e"))){ er.textContent=t("errReq"); wzGo(2); return; }
   er.textContent="";
-  if(!LEAD_KEY){ $("#wzWa").click(); return; }
-  var tp=chosen<0?"":t("typesS")[chosen];
-  var body={access_key:LEAD_KEY,subject:"ליד חדש מהאתר"+(tp?" · "+tp:"")+" · "+v("n"),from_name:"Shiko Photography website",replyto:v("e"),
-    "שם":v("n"),"טלפון":v("p"),"אימייל":v("e"),"סוג":tp,"תאריך":v("d"),"מקום":v("l"),"הודעה":v("m"),botcheck:""};
   b.disabled=true; var bl=b.querySelector("span"); bl.textContent=t("sending");
-  fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(body)})
-   .then(function(r){ return r.json(); }).then(function(j){ if(!j.success) throw 0;
+  Promise.resolve().then(function(){ return shikoLead({name:v("n"),phone:v("p"),email:v("e"),type:chosen<0?"":T.he.typesS[chosen],date:v("d"),place:v("l"),msg:v("m")}); })
+   .then(function(){
      $(".wz-send").hidden=true; $("#wzSum").hidden=true; $("#wzOk").hidden=false; $("#form").classList.add("done"); })
    .catch(function(){ er.textContent=t("errSend"); })
    .then(function(){ b.disabled=false; bl.textContent=t("wzForm"); });
@@ -1837,5 +1819,6 @@ applyLang(); observe(); onScroll(); route();
 })();
 </script>
 <script src="source.js" defer></script>
+<script src="lead.js" defer></script>
 </body>
 </html>

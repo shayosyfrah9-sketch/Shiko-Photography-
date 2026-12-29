@@ -295,7 +295,7 @@ footer{padding-block:30px;border-top:1px solid var(--line);display:flex;flex-wra
         <label><span data-t="lPlace">מיקום</span><input id="fPlace" name="place"></label>
         <label class="full"><span data-t="lMsg">פרטים נוספים</span><textarea id="fMsg" name="msg"></textarea></label>
         <p class="err" id="err" hidden></p>
-        <button class="pill fill full" type="submit" data-t="send">שליחה בוואטסאפ</button>
+        <button class="pill fill full" type="submit" data-t="send">שליחת הטופס</button>
       </form>
     </div>
   </section>
@@ -339,7 +339,7 @@ galLab:"עבודות נבחרות",galTitle:"פורטפוליו",cats:{all:"הכ
 fLab:"תחומים",abLab:"אודות",abTitle:"מאחורי העדשה",abP1:"אני שיקו, צלם וצלם וידאו. אני עובד במקומות שבהם הכל קורה מהר: על הקווים של מגרש הכדורגל והכדורסל, מול הבמה בפסטיבל, ובסטודיו מול דוגמנים ודוגמניות.",abP2:"מה שמחבר בין כל העולמות האלה הוא תזמון. לדעת מתי ללחוץ, איפה לעמוד, ואיך להפוך שבריר שנייה לתמונה שאנשים עוצרים עליה.",
 l1h:"קבוצות ומועדונים",l1p:"משחקים, אימונים ויום תמונות לקבוצה ולשחקנים.",l2h:"הפקות ופסטיבלים",l2p:"תיעוד מלא, אמנים, קהל ואפטרמובי.",l3h:"דוגמנים ודוגמניות",l3p:"בוק, טסט שוט ופורטרטים עם הכוונה מלאה.",
 bLab:"הזמנות",bTitle:"בואו נצלם",bLead:"משחק, אירוע או צילום בוק? שלחו הודעה ואחזור אליכם עם כל הפרטים.",waBig:"הודעה בוואטסאפ",
-lName:"שם",lPhone:"טלפון",lType:"מה מצלמים?",tSport:"ספורט",tFest:"מסיבה / פסטיבל",tModel:"דוגמנות",tVideo:"וידאו",lDate:"תאריך",lPlace:"מיקום",lMsg:"פרטים נוספים",send:"שליחה בוואטסאפ",foot:"ספורט · פסטיבלים · דוגמנות · וידאו",
+lName:"שם",lPhone:"טלפון",lType:"מה מצלמים?",tSport:"ספורט",tFest:"מסיבה / פסטיבל",tModel:"דוגמנות",tVideo:"וידאו",lDate:"תאריך",lPlace:"מיקום",lMsg:"פרטים נוספים",errSend:"משהו השתבש בשליחה. אפשר לנסות שוב, או לכתוב לי בוואטסאפ.",sending:"שולח...",sent:"הפרטים הגיעו אליי, תודה! אחזור אליכם בהקדם.",send:"שליחת הטופס",foot:"ספורט · פסטיבלים · דוגמנות · וידאו",
 errReq:"כדי שאוכל לחזור אליך, מלא שם וטלפון.",hi:"היי שיקו, אשמח לפרטים על צילום",kName:"שם",kPhone:"טלפון",kType:"סוג",kDate:"תאריך",kPlace:"מיקום",kMsg:"פרטים",
 soon:"בקרוב",photos:"תמונות",
 fields:[["ספורט","כדורגל וכדורסל. משחקים, אימונים, יום תמונות והיילייטס.","sport"],["פסטיבלים ומסיבות","רחבה, אורות, אמנים וקהל. סט תמונות ואפטרמובי לכל הפקה.","fest"],["דוגמנים ודוגמניות","בוקים, טסט שוטים ופורטרטים בסטודיו ובלוקיישן.","model"],["וידאו","שואוריל, רילסים, אפטרמוביז והיילייטס.","video"]]},
@@ -349,7 +349,7 @@ galLab:"Selected work",galTitle:"Portfolio",cats:{all:"All",sport:"Sports",fest:
 fLab:"Fields",abLab:"About",abTitle:"Behind the lens",abP1:"I'm Shiko, a photographer and videographer. I work where everything moves fast: on the touchline of football and basketball games, in front of festival stages, and in the studio with models.",abP2:"What connects these worlds is timing. Knowing when to press, where to stand, and how to turn a split second into an image people stop for.",
 l1h:"Teams & clubs",l1p:"Games, practices, and team and player photo days.",l2h:"Productions & festivals",l2p:"Full coverage, artists, crowd and aftermovie.",l3h:"Models",l3p:"Books, test shoots and portraits with full direction.",
 bLab:"Booking",bTitle:"Let's shoot",bLead:"A game, an event or a model book? Send a message and I'll get back to you with all the details.",waBig:"Message on WhatsApp",
-lName:"Name",lPhone:"Phone",lType:"What are we shooting?",tSport:"Sports",tFest:"Party / festival",tModel:"Model",tVideo:"Video",lDate:"Date",lPlace:"Location",lMsg:"More details",send:"Send on WhatsApp",foot:"Sports · Festivals · Models · Video",
+lName:"Name",lPhone:"Phone",lType:"What are we shooting?",tSport:"Sports",tFest:"Party / festival",tModel:"Model",tVideo:"Video",lDate:"Date",lPlace:"Location",lMsg:"More details",errSend:"Something went wrong. Try again, or message me on WhatsApp.",sending:"Sending...",sent:"Got it, thank you! I'll get back to you soon.",send:"Send the form",foot:"Sports · Festivals · Models · Video",
 errReq:"Add your name and phone so I can get back to you.",hi:"Hi Shiko, I'd like details about a shoot",kName:"Name",kPhone:"Phone",kType:"Type",kDate:"Date",kPlace:"Location",kMsg:"Details",
 soon:"Coming soon",photos:"photos",
 fields:[["Sports","Football and basketball. Games, practices, photo days and highlights.","sport"],["Festivals & parties","Dance floor, lights, artists and crowd. Photo sets and aftermovies.","fest"],["Models","Books, test shoots and portraits, in studio or on location.","model"],["Video","Showreels, reels, aftermovies and highlights.","video"]]}
@@ -449,20 +449,21 @@ $("lang").onclick=function(){ lang=lang==="he"?"en":"he"; try{localStorage.setIt
 var hdr=$("hdr"); function sc(){ hdr.classList.toggle("solid",scrollY>60); } sc(); addEventListener("scroll",sc,{passive:true});
 $("yr").textContent=new Date().getFullYear();
 
-/* Form -> WhatsApp */
+/* Form -> email + MASTER CONTROL (lead.js) */
 $("form").addEventListener("submit",function(e){
   e.preventDefault(); var d=T[lang], f=e.target, name=f.name.value.trim(), phone=f.phone.value.trim();
   if(!name||!phone){ $("err").textContent=d.errReq; $("err").hidden=false; (name?f.phone:f.name).focus(); return; }
   $("err").hidden=true;
-  var t=f.querySelector("input[name=type]:checked").nextElementSibling.textContent;
-  var L=[d.hi+":",d.kName+": "+name,d.kPhone+": "+phone,d.kType+": "+t];
-  if(f.date.value) L.push(d.kDate+": "+f.date.value); if(f.place.value.trim()) L.push(d.kPlace+": "+f.place.value.trim()); if(f.msg.value.trim()) L.push(d.kMsg+": "+f.msg.value.trim());
-  var a=document.createElement("a"); a.href=waBase+"?text="+encodeURIComponent(L.join("\n")); a.target="_blank"; a.rel="noopener"; document.body.appendChild(a); a.click(); a.remove();
+  var b=f.querySelector("button[type=submit]"); if(b.disabled) return; b.disabled=true; b.textContent=d.sending;
+  Promise.resolve().then(function(){ return shikoLead({name:name,phone:phone,type:{fest:"פסטיבל",sport:"ספורט",model:"פורטרט",video:"וידאו"}[f.type.value],date:f.date.value,place:f.place.value.trim(),msg:f.msg.value.trim()}); })
+   .then(function(){ f.reset(); return "sent"; },function(){ return "errSend"; })
+   .then(function(k){ b.disabled=false; b.textContent=T[lang].send; $("err").textContent=T[lang][k]; $("err").hidden=false; });
 });
 
 applyLang();
 })();
 </script>
 
+<script src="lead.js" defer></script>
 </body>
 </html>
