@@ -1336,6 +1336,22 @@ html[dir=rtl] .lb .pv svg{transform:none!important}
 #lxFlash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:90}#lxFlash.go{animation:lxf .5s ease-out}@keyframes lxf{0%{opacity:.75}100%{opacity:0}}
 @media (max-width:800px){.lx-st{height:min(80vh,740px)}}
 @media (prefers-reduced-motion:reduce){#lxFlash.go{animation:none}}
+
+/* phone story: plain vertical scroll (he found the sideways film confusing); poster: no repeated date/credit on phone */
+@media (max-width:800px){
+ .sty{height:auto!important}
+ .sty-st{position:relative;height:auto;overflow:visible;display:flex;flex-direction:column}
+ .sty-cap{order:-1}
+ .sty-st::after{display:none}
+ .sty-cap{position:relative;inset:auto;padding:56px 6vw 22px;opacity:1!important;transform:none!important}
+ .sty-tr{position:relative!important;display:flex;flex-direction:column;gap:6px;padding:0;transform:none!important;inset:auto}
+ .sty-f{flex:none;width:100%;height:auto;aspect-ratio:2/3;margin:0}
+ .sty-f i{inset:-8% 0}
+ .sty-end{flex:none;width:auto;padding:30px 0 50px}
+ .sty-pr{display:none}
+ .lx-ev .lx-sub{display:none}
+ .lx-ev .lx-big{bottom:7%}
+}
 </style>
 </head>
 <body>
@@ -1939,9 +1955,7 @@ let lw=innerWidth; addEventListener('resize',function(){ if(innerWidth===lw) ret
         if(i) l.style.clipPath="inset("+((1-e)*100).toFixed(2)+"% 0 0 0)";
         l.style.transform="scale("+(1-nx*.07).toFixed(4)+")"; l.style.filter=nx>0?"brightness("+(1-nx*.55).toFixed(3)+")":"";
         l.firstChild.style.transform="scale("+(1.16-.16*e).toFixed(4)+") translateY("+((1-e)*-4).toFixed(2)+"%)"; });
-    } else { var W=tr.scrollWidth, vw=innerWidth, rtl=document.documentElement.dir==="rtl", dx=P*(W-vw);
-      tr.style.transform="translate3d("+(rtl?dx:-dx).toFixed(1)+"px,0,0)";
-      F.forEach(function(f){ var b=f.getBoundingClientRect(), c=(b.left+b.width/2-vw/2)/vw; f.firstChild.style.transform="translate3d("+(c*-9).toFixed(2)+"%,0,0)"; }); } }
+    } else { var vh2=innerHeight; F.forEach(function(f){ var b=f.getBoundingClientRect(); if(b.bottom<-50||b.top>vh2+50) return; var c=(b.top+b.height/2-vh2/2)/vh2; f.firstChild.style.transform="translate3d(0,"+(c*-7).toFixed(2)+"%,0)"; }); } }
   function q(){ if(!raf&&vis) raf=requestAnimationFrame(upd); }
   if("IntersectionObserver" in window){ new IntersectionObserver(function(es){ if(es[0].isIntersecting) load(false); },{rootMargin:"90% 0px"}).observe(sec);
     new IntersectionObserver(function(es){ vis=es[0].isIntersecting; if(vis){ load(true); q(); } }).observe(sec); } else { load(true); vis=true; }
