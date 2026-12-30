@@ -1282,6 +1282,60 @@ html[dir=rtl] .lb .pv svg{transform:none!important}
 }
 @media (prefers-reduced-motion:reduce){[aria-pressed=true] .eq i{animation:none;height:9px}}
 @media (prefers-reduced-motion:reduce) and (max-width:800px){.sty-ls{display:none!important}.sty-cap{order:-1}}
+
+/* play with the photos: eye, fire, dance, colours, poster (computer and phone versions) */
+.lx{padding:clamp(64px,9vw,120px) 0 clamp(30px,4vw,50px)}
+.lx [hidden]{display:none!important}
+.lx-h{margin-bottom:26px}
+.lx-h .lab{display:block;margin-bottom:12px}
+.lx-p{max-width:62ch;color:rgba(var(--ir),.72);font-weight:300;font-size:16px;line-height:1.7}
+.lx-st{position:relative;overflow:hidden;background:#060605;width:100%;height:min(78vh,820px);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.lx canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lx-mid{position:absolute;bottom:22px;inset-inline:0;margin:auto;width:max-content;max-width:90%;color:#fff;text-shadow:0 1px 8px #000,0 0 3px #000;z-index:2}
+.lx-shut{width:84px;height:84px;border-radius:50%;border:2px solid #f3e4c8;padding:7px;background:none;cursor:pointer}
+.lx-shut::before{content:"";display:block;width:100%;height:100%;border-radius:50%;background:#f3e4c8}
+.lx-shut:active::before{transform:scale(.9)}
+.lx-ln{background:none;border:0;border-bottom:1px solid var(--gold);color:#f3e4c8;font:inherit;font-size:16px;padding:0 0 6px;cursor:pointer;min-height:44px}
+#lxFiA{font-weight:400;font-size:19px;text-shadow:0 0 4px #000,0 0 12px #000,0 0 20px #000}
+.lx-me:not(.ph) .lx-run{height:300vh}
+.lx-me:not(.ph) .lx-st{position:sticky;top:0;height:100vh;height:100svh}
+.lx-me .lx-st{background:#f2ece4}
+.lx-me .lx-shut{border-color:#0b0b0a;box-shadow:0 0 0 3px #f3e4c8;touch-action:none}
+.lx-tabs{display:flex;flex-wrap:wrap;gap:6px 28px;margin:4px 0 16px}
+.lx-tabs button{background:none;border:0;border-bottom:1px solid transparent;color:rgba(var(--ir),.62);font:inherit;font-size:16px;padding:0 0 6px;cursor:pointer;min-height:40px;transition:color .3s,border-color .3s}
+.lx-tabs [aria-selected=true]{color:var(--ink);border-color:var(--gold)}
+#lxFi .lx-st{cursor:none;touch-action:pan-y}#lxFi .lx-st.live{touch-action:none}
+#lxBe .lx-st{cursor:ew-resize;touch-action:pan-y}
+#lxPads{position:absolute;inset:0;display:none;grid-template:1fr 1fr/1fr 1fr;gap:4px}
+.lx-play.ph #lxPads{display:grid}.lx-play.ph #lxBc{display:none}
+#lxPads button{position:relative;overflow:hidden;height:auto;background:none;border:0;padding:0}
+#lxPads img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.55);transform:scale(calc(1.02 + var(--p,0)*.16))}
+#lxPads [aria-pressed=true] img{filter:brightness(calc(1 + var(--p,0)*.6))}
+#lxPads span{position:absolute;bottom:10px;inset-inline-start:14px;color:#fff;text-shadow:0 1px 6px #000}
+#lxCo .lx-st{touch-action:pan-y}
+#lxHue{position:absolute;inset-inline:16px;bottom:14px;width:calc(100% - 32px);height:52px;margin:0;-webkit-appearance:none;appearance:none;background:none;border:0;direction:ltr;touch-action:pan-y;display:none}
+.lx-play.ph #lxHue{display:block}
+#lxHue::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:linear-gradient(90deg,hsl(0 80% 55%),hsl(60 80% 55%),hsl(120 60% 45%),hsl(180 70% 45%),hsl(240 80% 62%),hsl(300 70% 55%),hsl(360 80% 55%))}
+#lxHue::-moz-range-track{height:10px;border-radius:5px;background:linear-gradient(90deg,hsl(0 80% 55%),hsl(60 80% 55%),hsl(120 60% 45%),hsl(180 70% 45%),hsl(240 80% 62%),hsl(300 70% 55%),hsl(360 80% 55%))}
+#lxHue::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-12px;border-radius:50%;background:#fff;border:3px solid #0b0b0a}
+#lxHue::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:#fff;border:3px solid #0b0b0a}
+#lxPick{position:absolute;inset:0;padding:12px;display:grid;gap:8px;pointer-events:none}
+.lx-play:not(.ph) #lxPick{inset-inline:auto 0;left:auto;right:0;width:38%;grid-template:repeat(3,minmax(0,1fr))/repeat(3,minmax(0,1fr))}
+.lx-play.ph #lxPick{grid-template:repeat(4,minmax(0,1fr))/repeat(3,minmax(0,1fr));bottom:76px}
+#lxPick img{width:100%;height:100%;object-fit:cover}
+.lx-form{display:flex;flex-wrap:wrap;gap:16px 32px;margin-bottom:22px}
+.lx-form label{display:grid;flex:1 1 200px;font-size:13px;color:rgba(var(--ir),.6);letter-spacing:.04em}
+.lx-form input,.lx-form select{font:300 17px Rubik,Arial,sans-serif;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--gold);border-radius:0;height:44px;padding:0;color-scheme:dark}
+.lx-form select option{background:#0b0b0a}
+.lx-pst img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s}
+.lx-pst::after{content:"";position:absolute;inset:0;background:linear-gradient(#0007,#0000 35%,#0000 50%,#000b);pointer-events:none}
+.lx-big{position:absolute;z-index:1;inset-inline:5%;bottom:12%;text-align:center;font-weight:700;line-height:1;color:#fff;white-space:nowrap;text-shadow:0 2px 30px #0008}
+.lx-sub{position:absolute;z-index:1;inset-inline:5%;bottom:6%;text-align:center;color:#fff;font-size:14px;letter-spacing:.08em}
+.lx-ev.ph .lx-pst{width:min(100%,420px);height:min(78vh,746px);margin:auto}
+.lx-go{margin-top:22px;text-align:center}
+#lxFlash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:90}#lxFlash.go{animation:lxf .5s ease-out}@keyframes lxf{0%{opacity:.75}100%{opacity:0}}
+@media (max-width:800px){.lx-st{height:min(80vh,740px)}}
+@media (prefers-reduced-motion:reduce){#lxFlash.go{animation:none}}
 </style>
 </head>
 <body>
@@ -1373,6 +1427,8 @@ setTimeout(function(){d.classList.add("go");setTimeout(function(){d.remove();},1
   <i class="sty-pr"><b></b></i>
 </div></section>
 
+<section class="lx lx-me" id="lxMe" aria-label="Shiko"><div class="w lx-h"><span class="lab" data-t="lxMeLab"></span><p class="lx-p" id="lxMeT"></p></div><div class="lx-run"><div class="lx-st"><canvas role="img" aria-label="Shiko"></canvas><button class="lx-mid lx-shut" id="lxMeB" type="button" aria-label="Hold"></button></div></div></section>
+
 <section class="tsec" id="about"><div class="tbg" aria-hidden="true"><div class="tst"><div class="tgrp"></div><div class="tvig"></div></div></div>
   <div class="w"><div class="about">
     <figure class="rv" id="abFig"><img src="media/home/about.webp" alt="Shiko" loading="lazy" decoding="async" width="800" height="1000"></figure>
@@ -1396,12 +1452,23 @@ setTimeout(function(){d.classList.add("go");setTimeout(function(){d.remove();},1
   <div class="jg" id="sel" hidden></div>
 </section>
 
+<section class="lx lx-play" id="lxPlay"><div class="w lx-h"><span class="lab" data-t="lxPlayLab"></span><div class="lx-tabs" role="tablist"><button type="button" role="tab" data-x="fi" aria-selected="true" data-t="lxFi"></button><button type="button" role="tab" data-x="be" aria-selected="false" data-t="lxBe"></button><button type="button" role="tab" data-x="co" aria-selected="false" data-t="lxCo"></button></div><p class="lx-p" id="lxTxt"></p></div>
+<div class="lx-pane" id="lxFi"><div class="lx-st"><canvas role="img" aria-label="Fire"></canvas><button class="lx-mid lx-shut" id="lxFiB" type="button" aria-label="Open shutter"></button><button class="lx-mid lx-ln" id="lxFiA" type="button" hidden data-t="lxAgain"></button></div></div>
+<div class="lx-pane" id="lxBe" hidden><div class="lx-st"><canvas id="lxBc" role="img" aria-label="Dance"></canvas><div id="lxPads"></div><button class="lx-mid lx-ln" id="lxBeB" type="button" data-t="lxPlayM"></button></div></div>
+<div class="lx-pane" id="lxCo" hidden><div class="lx-st"><canvas role="img" aria-label="Colours"></canvas><div id="lxPick"></div><input id="lxHue" type="range" min="0" max="359" value="205" aria-label="Colour"></div></div>
+</section>
+
 <section class="mtc" id="matcha"><div class="mtc-in rv">
   <span class="lab" data-t="mtLab"></span>
   <img class="mtc-logo" src="a3/matcha-logo-w.webp" alt="Matcha" width="720" height="143" loading="lazy" decoding="async">
   <p class="mtc-t" data-t="mtTxt"></p>
   <a class="mtc-go" href="https://matcha.photo" target="_blank" rel="noopener"><span data-t="mtGo"></span></a>
 </div></section>
+
+<section class="lx lx-ev" id="lxEv"><div class="w lx-h"><span class="lab" data-t="lxEvLab"></span><p class="lx-p" id="lxEvT"></p></div>
+<div class="w lx-form"><label><span data-t="lxEvN"></span><input id="lxN" maxlength="32" autocomplete="off"></label><label><span data-t="lxEvD"></span><input id="lxD" type="date"></label><label><span data-t="lxEvK"></span><select id="lxK"><option value="fest" data-t="lxOf"></option><option value="sport" data-t="lxOs"></option><option value="port" data-t="lxOp"></option></select></label></div>
+<div class="lx-st lx-pst"><img id="lxPs" alt=""><div class="lx-big" id="lxBig" dir="auto"></div><div class="lx-sub" id="lxSub"></div></div>
+<div class="w lx-go"><button type="button" class="lx-ln" id="lxSend" data-t="lxSend"></button></div></section>
 
 <section class="how" id="how"><div class="how-in w">
   <div class="how-h rv"><span class="lab" data-t="howLab"></span><h2 data-t="howT"></h2></div>
@@ -1466,6 +1533,7 @@ setTimeout(function(){d.classList.add("go");setTimeout(function(){d.remove();},1
 </footer>
 
 <button class="fsnd" type="button" data-snd aria-pressed="false" aria-label="Sound"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="fsnd-t" data-t="sndOn"></span></button>
+<div id="lxFlash" aria-hidden="true"></div>
 <a class="fwa" id="fwa" href="#" data-wa><svg class="ico"><use href="#i-wa"/></svg><span class="sr" data-t="bookShort"></span></a>
 
 <div class="pg" id="pg"></div>
@@ -1515,7 +1583,7 @@ he:{spFest:"צלם פסטיבלים ומסיבות",spSport:"צלם ספורט",
  lName:"שם",lPhone:"טלפון",lType:"מה מצלמים?",lDate:"תאריך",dateP:"תאריך",lPlace:"מיקום",lMsg:"פרטים נוספים",send:"שליחה בוואטסאפ",
  types:["מסיבה / פסטיבל","ספורט","פורטרט / בוק","וידאו"],typesS:["פסטיבל","ספורט","פורטרט","וידאו"],m1:"היי שיקו, קוראים לי",m2:"ואני מחפש/ת צלם ל",m3:". האירוע ב־",m4:"ב",m5:"אפשר לחזור אליי ב־",pName:"השם שלך",pPlace:"מיקום",pPhone:"טלפון",errReq:"כדי שאוכל לחזור אליך, מלא שם, טלפון ואימייל.",lMail2:"אימייל",kMail:"אימייל",wzForm:"שליחת הטופס",okT:"קיבלתי, תודה!",okP:"הפרטים אצלי במייל. אחזור אליך בהקדם.",errSend:"משהו השתבש בשליחה. אפשר לנסות שוב או לשלוח בוואטסאפ.",sending:"שולח...",hi:"היי שיקו, אשמח לפרטים על צילום",kName:"שם",kPhone:"טלפון",kType:"סוג",kDate:"תאריך",kPlace:"מיקום",kMsg:"פרטים",
  ftBig:"יש לכם אירוע? בואו נדבר.",
- home:"בית",sndOn:"צלילים",styLab:"סיפור מאירוע",styPl:"הונגריה",styGo:"לגלריה המלאה",howLab:"איך זה עובד",howT:"משיחה אחת ועד גלריה מוכנה",how1:"שיחה קצרה",how1p:"מספרים לי מה מתכננים, ואני בונה הצעה סביב האירוע שלכם.",how2:"יום הצילום",how2p:"מגיע מוכן, עובד בשקט ותופס את הרגעים כשהם קורים.",how3:"גלריה מוכנה",how3p:"גלריה ערוכה ומלוטשת, מוכנה לשיתוף ולהורדה.",q1:"מה מצלמים?",q2:"מתי ואיפה?",q3:"עם מי אני מדבר?",q4:"משהו שכדאי שאדע?",q5:"זה הפריים שלכם",lDate2:"תאריך",dateP2:"למשל 12.3",lPlace2:"מקום",pPlace2:"עיר / מקום האירוע",lName2:"שם",lPhone2:"טלפון",lMsg2:"פרטים נוספים (לא חובה)",wzSend:"או בוואטסאפ",wzBack:"חזרה",wzNext:"המשך",wzDirect:"מעדיפים לדבר ישר?",mnTalk:"בואו נדבר",mtLab:"המיזם שלי",mtTxt:"אחרי האירוע, כל אורח מקבל בוואטסאפ גלריה פרטית עם התמונות שהוא מופיע בהן. סלפי אחד בהרשמה, ו־Matcha מוצאת אותו בכל תמונה.",mtGo:"לדף של Matcha",events:"אירועים",photos:"תמונות",full:"לגלריה המלאה",view:"לצפייה בגלריה",soon:"בקרוב",like:"רוצים צילום כזה?",likeT:"רוצים גלריה כזאת מהאירוע שלכם?",next:"האירוע הבא",back:"חזרה",share:"שיתוף",copied:"הקישור הועתק",fromEv:"מתוך",matcha:"הגלריות מוגשות ב־Matcha",waHi:"היי שיקו, ראיתי את האתר ואשמח לפרטים על צילום",waEv:"היי שיקו, ראיתי את הגלריה של {e} ואשמח לפרטים על צילום דומה"},
+ home:"בית",lxMeLab:"העין של שיקו",lxPlayLab:"לשחק עם התמונות",lxFi:"לצייר באש",lxBe:"התמונה שרוקדת",lxCo:"גלגל הצבעים",lxAgain:"עוד פעם",lxPlayM:"להפעיל את המוזיקה",lxEvLab:"הפוסטר של האירוע שלכם",lxEvN:"שם האירוע",lxEvD:"תאריך",lxEvK:"מה מצלמים",lxOf:"פסטיבל",lxOs:"ספורט",lxOp:"פורטרט",lxSend:"לשלוח לשיקו",sndOn:"צלילים",styLab:"סיפור מאירוע",styPl:"הונגריה",styGo:"לגלריה המלאה",howLab:"איך זה עובד",howT:"משיחה אחת ועד גלריה מוכנה",how1:"שיחה קצרה",how1p:"מספרים לי מה מתכננים, ואני בונה הצעה סביב האירוע שלכם.",how2:"יום הצילום",how2p:"מגיע מוכן, עובד בשקט ותופס את הרגעים כשהם קורים.",how3:"גלריה מוכנה",how3p:"גלריה ערוכה ומלוטשת, מוכנה לשיתוף ולהורדה.",q1:"מה מצלמים?",q2:"מתי ואיפה?",q3:"עם מי אני מדבר?",q4:"משהו שכדאי שאדע?",q5:"זה הפריים שלכם",lDate2:"תאריך",dateP2:"למשל 12.3",lPlace2:"מקום",pPlace2:"עיר / מקום האירוע",lName2:"שם",lPhone2:"טלפון",lMsg2:"פרטים נוספים (לא חובה)",wzSend:"או בוואטסאפ",wzBack:"חזרה",wzNext:"המשך",wzDirect:"מעדיפים לדבר ישר?",mnTalk:"בואו נדבר",mtLab:"המיזם שלי",mtTxt:"אחרי האירוע, כל אורח מקבל בוואטסאפ גלריה פרטית עם התמונות שהוא מופיע בהן. סלפי אחד בהרשמה, ו־Matcha מוצאת אותו בכל תמונה.",mtGo:"לדף של Matcha",events:"אירועים",photos:"תמונות",full:"לגלריה המלאה",view:"לצפייה בגלריה",soon:"בקרוב",like:"רוצים צילום כזה?",likeT:"רוצים גלריה כזאת מהאירוע שלכם?",next:"האירוע הבא",back:"חזרה",share:"שיתוף",copied:"הקישור הועתק",fromEv:"מתוך",matcha:"הגלריות מוגשות ב־Matcha",waHi:"היי שיקו, ראיתי את האתר ואשמח לפרטים על צילום",waEv:"היי שיקו, ראיתי את הגלריה של {e} ואשמח לפרטים על צילום דומה"},
 en:{spFest:"Festival photographer",spSport:"Sports photographer",spModel:"Portrait photographer",spVideo:"Videographer",h1:"Real moments. Full energy.",heroLead:"Festivals and parties, sport, portraits and video. Moments that happen once, in photos that stay.",bookWa:"Book on WhatsApp",bookShort:"Book",seeWork:"View galleries",scroll:"Scroll",
  navAbout:"About",navBook:"Booking",
  c:{fest:"Festivals",sport:"Sport",model:"Portraits",video:"Video"},
@@ -1533,7 +1601,7 @@ en:{spFest:"Festival photographer",spSport:"Sports photographer",spModel:"Portra
  lName:"Name",lPhone:"Phone",lType:"What are we shooting?",lDate:"Date",dateP:"date",lPlace:"Location",lMsg:"More details",send:"Send on WhatsApp",
  types:["Party / festival","Sport","Portrait / book","Video"],typesS:["festival","sport","portrait","video"],m1:"Hi Shiko, my name is",m2:"and I'm looking for a photographer for a",m3:". The event is on",m4:"in",m5:"You can reach me at",pName:"your name",pPlace:"location",pPhone:"phone",errReq:"Add your name, phone and email so I can get back to you.",lMail2:"Email",kMail:"Email",wzForm:"Send the form",okT:"Got it, thank you!",okP:"Your details are in my inbox. I'll get back to you soon.",errSend:"Something went wrong. Try again or send on WhatsApp.",sending:"Sending...",hi:"Hi Shiko, I'd like details about a shoot",kName:"Name",kPhone:"Phone",kType:"Type",kDate:"Date",kPlace:"Location",kMsg:"Details",
  ftBig:"Got an event? Let's talk.",
- home:"Home",sndOn:"Sound",styLab:"A story from the field",styPl:"Hungary",styGo:"See the full gallery",howLab:"How it works",howT:"From one call to a finished gallery",how1:"A short call",how1p:"Tell me what you are planning, and I build a proposal around your event.",how2:"The shoot",how2p:"I arrive prepared, work quietly and catch the moments as they happen.",how3:"Your gallery",how3p:"An edited, polished gallery, ready to share and download.",q1:"What are we shooting?",q2:"When and where?",q3:"Who am I talking to?",q4:"Anything I should know?",q5:"This is your frame",lDate2:"Date",dateP2:"e.g. 12.3",lPlace2:"Place",pPlace2:"City / venue",lName2:"Name",lPhone2:"Phone",lMsg2:"More details (optional)",wzSend:"or on WhatsApp",wzBack:"Back",wzNext:"Next",wzDirect:"Rather talk directly?",mnTalk:"Let's talk",mtLab:"My venture",mtTxt:"After the event, every guest gets a private WhatsApp gallery with the photos they appear in. One selfie at sign-up, and Matcha finds them in every photo.",mtGo:"Visit Matcha",events:"events",photos:"photos",full:"Full gallery",view:"View gallery",soon:"Coming soon",like:"Want a shoot like this?",likeT:"Want a gallery like this from your event?",next:"Next event",back:"Back",share:"Share",copied:"Link copied",fromEv:"From",matcha:"Galleries served by Matcha",waHi:"Hi Shiko, I saw your site and I'd like details about a shoot",waEv:"Hi Shiko, I saw the {e} gallery and I'd like details about a similar shoot"}
+ home:"Home",lxMeLab:"Shiko's eye",lxPlayLab:"Play with the photos",lxFi:"Paint with fire",lxBe:"The photo that dances",lxCo:"Colour wheel",lxAgain:"Again",lxPlayM:"Play the music",lxEvLab:"Your event poster",lxEvN:"Event name",lxEvD:"Date",lxEvK:"What are we shooting",lxOf:"Festival",lxOs:"Sport",lxOp:"Portrait",lxSend:"Send to Shiko",sndOn:"Sound",styLab:"A story from the field",styPl:"Hungary",styGo:"See the full gallery",howLab:"How it works",howT:"From one call to a finished gallery",how1:"A short call",how1p:"Tell me what you are planning, and I build a proposal around your event.",how2:"The shoot",how2p:"I arrive prepared, work quietly and catch the moments as they happen.",how3:"Your gallery",how3p:"An edited, polished gallery, ready to share and download.",q1:"What are we shooting?",q2:"When and where?",q3:"Who am I talking to?",q4:"Anything I should know?",q5:"This is your frame",lDate2:"Date",dateP2:"e.g. 12.3",lPlace2:"Place",pPlace2:"City / venue",lName2:"Name",lPhone2:"Phone",lMsg2:"More details (optional)",wzSend:"or on WhatsApp",wzBack:"Back",wzNext:"Next",wzDirect:"Rather talk directly?",mnTalk:"Let's talk",mtLab:"My venture",mtTxt:"After the event, every guest gets a private WhatsApp gallery with the photos they appear in. One selfie at sign-up, and Matcha finds them in every photo.",mtGo:"Visit Matcha",events:"events",photos:"photos",full:"Full gallery",view:"View gallery",soon:"Coming soon",like:"Want a shoot like this?",likeT:"Want a gallery like this from your event?",next:"Next event",back:"Back",share:"Share",copied:"Link copied",fromEv:"From",matcha:"Galleries served by Matcha",waHi:"Hi Shiko, I saw your site and I'd like details about a shoot",waEv:"Hi Shiko, I saw the {e} gallery and I'd like details about a similar shoot"}
 };
 
 var L="he";
@@ -1701,6 +1769,157 @@ var SND=(function(){
   if(matchMedia("(hover:hover) and (min-width:981px)").matches) document.addEventListener("mouseover",function(e){ var f=e.target.closest&&e.target.closest(".ft[data-c]"); var k=f?f.dataset.c:""; if(k==="video") k="village";
     if(k){ clearTimeout(hovT); if(hov!==k){ hov=k; sync(); } } else if(hov){ clearTimeout(hovT); hovT=setTimeout(function(){ hov=""; sync(); },900); } });
   return {set:set,sync:sync,get on(){ return on; }};
+})();
+/* ---------- play with the photos (eye, fire, dance, colours, poster). Each part loads only near the screen ---------- */
+(function(){
+const q=function(s){ return document.querySelector(s); }, calm=matchMedia('(prefers-reduced-motion:reduce)').matches, clamp=function(v,a,b){ a=a||0; b=b==null?1:b; return Math.min(b,Math.max(a,v)); };
+const MQ=matchMedia('(max-width:800px)'); let phone=MQ.matches;
+const EN=function(){ return document.documentElement.lang==='en'; };
+const LX='media/lab/', img=function(n,cb){ const i=new Image; i.onload=function(){ cb&&cb(i); }; i.src=LX+n+'.webp'; return i; }, ok=function(i){ return i&&i.complete&&i.naturalWidth; };
+const flash=function(){ const f=q('#lxFlash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); };
+const fit=function(c){ const d=Math.min(2,devicePixelRatio||1),w=c.clientWidth,h=c.clientHeight; if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){ c.width=Math.round(w*d); c.height=Math.round(h*d); } const x=c.getContext('2d'); x.setTransform(d,0,0,d,0,0); return [x,w,h,d]; };
+const cover=function(x,i,w,h,py){ py=py==null?.5:py; const s=Math.max(w/i.naturalWidth,h/i.naturalHeight),a=i.naturalWidth*s,b=i.naturalHeight*s; x.drawImage(i,(w-a)/2,(h-b)*py,a,b); };
+const near={},hooks={};
+const eyeOb=new IntersectionObserver(function(es){ es.forEach(function(e){ const k=e.target.dataset.lx; near[k]=e.isIntersecting; hooks[k]&&hooks[k](e.isIntersecting); }); },{rootMargin:'250px'});
+
+/* 1. the eye */
+const GW=100,GH=60,EX=44,EY=19,M={}; let mp=0,mt=0,mr=0,held=false;
+const mc=q('#lxMe canvas'),run=q('#lxMe .lx-run');
+function drawMe(){ const f=fit(mc),x=f[0],w=f[1],h=f[2],end=Math.max(h/GH,w/GW),start=Math.max(w,h)*1.02,p=mp*mp*(3-2*mp),s=start*Math.pow(end/start,p);
+  const k=(1/s-1/start)/(1/end-1/start),fx=w/2+(((EX+.5)-GW/2)*end)*k,fy=h/2+(((EY+.5)-GH/2)*end)*k,ox=fx-(EX+.5)*s,oy=fy-(EY+.5)*s;
+  x.fillStyle='#f2ece4'; x.fillRect(0,0,w,h); x.imageSmoothingQuality='high';
+  if(ok(M.a)) x.drawImage(M.a,ox,oy,GW*s,GH*s);
+  if(ok(M.b)&&s>40){ x.globalAlpha=clamp((s-40)/40); x.drawImage(M.b,ox+(EX-5)*s,oy+(EY-5)*s,11*s,11*s); }
+  if(ok(M.c)&&s>110){ x.globalAlpha=clamp((s-110)/260); x.drawImage(M.c,ox+EX*s,oy+EY*s,s,s); }
+  x.globalAlpha=1; }
+function meTick(){ mr=0; if(phone){ mt=clamp(mt+(held?.0065:0)); mp=mt; } else { const r=run.getBoundingClientRect(),g=r.height-innerHeight; mt=clamp(-r.top/Math.max(1,g)); mp=calm?mt:mp+(mt-mp)*.16; }
+  drawMe(); if(near.me&&(held||Math.abs(mt-mp)>.0005)) mr=requestAnimationFrame(meTick); }
+const meGo=function(){ if(!mr) mr=requestAnimationFrame(meTick); };
+hooks.me=function(on){ if(on){ if(!M.c){ M.c=img('mos3',meGo); M.b=img('mos2',meGo); M.a=img('mos',meGo); } meGo(); } else held=false; };
+addEventListener('scroll',function(){ if(near.me&&!phone) meGo(); },{passive:true});
+const mb=q('#lxMeB'),mDown=function(){ if(mt>=1) mt=0; held=true; meGo(); },mUp=function(){ held=false; };
+mb.addEventListener('pointerdown',function(e){ e.preventDefault(); mb.setPointerCapture(e.pointerId); mDown(); }); ['pointerup','pointercancel','blur'].forEach(function(t){ mb.addEventListener(t,mUp); });
+mb.addEventListener('contextmenu',function(e){ e.preventDefault(); });
+mb.addEventListener('keydown',function(e){ if((e.key===' '||e.key==='Enter')&&!e.repeat){ e.preventDefault(); mDown(); } }); mb.addEventListener('keyup',mUp);
+
+/* 2. painting with fire */
+const fc=q('#lxFi canvas'),fst=q('#lxFi .lx-st'),F={}; let mask,trail,sparks=[],last=null,open=false,done=false,t0=0,fr=0,lit=0;
+const layer=function(){ const c=document.createElement('canvas'); c.width=fc.width; c.height=fc.height; return c; };
+function fiReset(){ fit(fc); mask=layer(); trail=layer(); sparks=[]; last=null; open=done=false; lit=0; fst.classList.remove('live'); q('#lxFiB').hidden=!phone; q('#lxFiA').hidden=true; fiDraw(); }
+function fiDraw(){ const f=fit(fc),x=f[0],w=f[1],h=f[2],d=f[3],i=F[phone?'m':'d']; x.globalCompositeOperation='source-over'; x.fillStyle='#040302'; x.fillRect(0,0,w,h); if(!ok(i)||!mask) return;
+  x.globalAlpha=done?.12+.88*lit:.12; cover(x,i,w,h); x.globalAlpha=1;
+  if(!done||lit<1){ const m=layer(),g=m.getContext('2d'); g.drawImage(mask,0,0); g.globalCompositeOperation='source-in'; g.setTransform(d,0,0,d,0,0); cover(g,i,w,h); x.drawImage(m,0,0,w,h); }
+  x.globalCompositeOperation='lighter'; x.drawImage(trail,0,0,w,h);
+  sparks.forEach(function(p){ x.globalAlpha=p.l; x.fillStyle='#ffb347'; x.beginPath(); x.arc(p.x,p.y,p.r,0,7); x.fill(); }); x.globalAlpha=1;
+  if(last){ const g2=x.createRadialGradient(last.x,last.y,0,last.x,last.y,46); g2.addColorStop(0,'#fff6d0'); g2.addColorStop(.2,'#ffb03a99'); g2.addColorStop(1,'#ff6a0000'); x.fillStyle=g2; x.fillRect(last.x-46,last.y-46,92,92); }
+  if(open&&phone){ x.globalCompositeOperation='source-over'; x.strokeStyle='#d2a74a'; x.lineWidth=4; x.beginPath(); x.moveTo(0,h-2); x.lineTo(w*(1-(performance.now()-t0)/6000),h-2); x.stroke(); } }
+function fiTick(){ fr=0; sparks.forEach(function(p){ p.x+=p.vx; p.y+=p.vy; p.vy+=.06; p.l-=.03; }); sparks=sparks.filter(function(p){ return p.l>0; });
+  if(open&&phone&&performance.now()-t0>6000) shut(); if(done&&lit<1) lit=clamp(lit+(calm?1:.02)); fiDraw();
+  if(near.fi&&(open||sparks.length||done&&lit<1)) fr=requestAnimationFrame(fiTick); }
+const fiGo=function(){ if(!fr) fr=requestAnimationFrame(fiTick); };
+function stroke(a,b){ const d=fc.width/fc.clientWidth,m=mask.getContext('2d'),t=trail.getContext('2d'); m.setTransform(d,0,0,d,0,0); t.setTransform(d,0,0,d,0,0);
+  const R=phone?95:170,n=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)/(R/6)));
+  for(let i=1;i<=n;i++){ const X=a.x+(b.x-a.x)*i/n,Y=a.y+(b.y-a.y)*i/n,g=m.createRadialGradient(X,Y,0,X,Y,R); g.addColorStop(0,'rgba(255,255,255,.28)'); g.addColorStop(1,'rgba(255,255,255,0)'); m.fillStyle=g; m.fillRect(X-R,Y-R,R*2,R*2); }
+  t.globalCompositeOperation='lighter'; t.lineCap='round';
+  [['rgba(255,80,0,.10)',26],['rgba(255,140,20,.30)',11],['rgba(255,225,150,.85)',3]].forEach(function(cw){ t.strokeStyle=cw[0]; t.lineWidth=cw[1]; t.beginPath(); t.moveTo(a.x,a.y); t.lineTo(b.x,b.y); t.stroke(); });
+  if(!calm&&sparks.length<140) for(let i=0;i<2;i++) sparks.push({x:b.x,y:b.y,vx:(Math.random()-.5)*3,vy:-Math.random()*2.5,r:Math.random()*1.6+.5,l:1}); }
+const at=function(e){ const r=fc.getBoundingClientRect(); return {x:e.clientX-r.left,y:e.clientY-r.top}; };
+function shut(){ if(!open) return; open=false; last=null; fst.classList.remove('live'); done=true; lit=calm?1:0; flash(); q('#lxFiA').hidden=false; fiGo(); }
+fst.addEventListener('pointerdown',function(e){ if(e.target.closest('button')||done||!mask) return; if(!phone){ open=true; fst.setPointerCapture(e.pointerId); } if(open){ last=at(e); stroke(last,last); fiGo(); } });
+fst.addEventListener('pointermove',function(e){ if(done||!mask) return; const p=at(e); if(open&&last){ stroke(last,p); last=p; } else if(!phone){ last=p; } fiGo(); });
+fst.addEventListener('pointerup',function(){ if(!phone) shut(); else last=null; }); fst.addEventListener('pointercancel',function(){ if(!phone) shut(); else last=null; });
+fst.addEventListener('pointerleave',function(){ if(!open){ last=null; fiGo(); } });
+q('#lxFiB').addEventListener('click',function(){ fiReset(); open=true; t0=performance.now(); fst.classList.add('live'); q('#lxFiB').hidden=true; fiGo(); });
+q('#lxFiA').addEventListener('click',fiReset);
+hooks.fi=function(on){ if(on){ const k=phone?'m':'d'; if(!F[k]) F[k]=img(phone?'fire-m':'fire',function(){ fiReset(); }); else if(!mask) fiReset(); } };
+
+/* 3. the photo that dances (sound made in the browser) */
+let ac,out,filt,an,seq=0,nextT=0,clock=0,playing=false,br=0,bImg,bins,noise; const on=[1,1,1,1],pulse=[0,0,0,0],N=32,lev=new Float32Array(N);
+const NM={he:['קיק','בס','מצילות','מלודיה'],en:['Kick','Bass','Hats','Melody']};
+q('#lxPads').innerHTML=[0,1,2,3].map(function(i){ return '<button type="button" aria-pressed="false"><img src="'+LX+'p'+i+'.webp" loading="lazy" alt=""><span></span></button>'; }).join('');
+const pads=[].slice.call(q('#lxPads').children);
+function audio(){ if(ac) return; ac=new(window.AudioContext||window.webkitAudioContext)(); filt=ac.createBiquadFilter(); filt.type='lowpass'; filt.frequency.value=9000; an=ac.createAnalyser(); an.fftSize=512; an.smoothingTimeConstant=.72; bins=new Uint8Array(an.frequencyBinCount); out=ac.createGain(); out.gain.value=.55; const cp=ac.createDynamicsCompressor(); filt.connect(cp).connect(an); an.connect(out).connect(ac.destination); }
+function tone(type,f,t,len,v,f2,cut){ const o=ac.createOscillator(),g=ac.createGain(); o.type=type; o.frequency.setValueAtTime(f,t); if(f2) o.frequency.exponentialRampToValueAtTime(f2,t+len*.6); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+.004); g.gain.exponentialRampToValueAtTime(.001,t+len); let n=o; if(cut){ const l=ac.createBiquadFilter(); l.type='lowpass'; l.Q.value=7; l.frequency.setValueAtTime(cut,t); l.frequency.exponentialRampToValueAtTime(180,t+len); o.connect(l); n=l; } n.connect(g).connect(filt); o.start(t); o.stop(t+len+.02); }
+function hat(t){ if(!noise){ noise=ac.createBuffer(1,ac.sampleRate*.08,ac.sampleRate); const d=noise.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3); } const s=ac.createBufferSource(),h=ac.createBiquadFilter(),g=ac.createGain(); s.buffer=noise; h.type='highpass'; h.frequency.value=7000; g.gain.value=.35; s.connect(h).connect(g).connect(filt); s.start(t); }
+const MEL=[0,3,7,10,12,10,7,3,0,3,8,12,15,12,8,5];
+function sched(){ const st=60/138/4; while(nextT<ac.currentTime+.12){ const qq=seq%16,hit=function(i){ setTimeout(function(){ pulse[i]=1; },Math.max(0,(nextT-ac.currentTime)*1000)); };
+  if(on[0]&&qq%4===0){ tone('sine',165,nextT,.24,.95,45); hit(0); } if(on[1]&&qq%4){ tone('sawtooth',55*(seq%64<48?1:1.189),nextT,.11,.5,0,900); hit(1); }
+  if(on[2]&&qq%4===2){ hat(nextT); hit(2); } if(on[3]&&(qq*5)%16<9){ tone('square',440*Math.pow(2,MEL[(seq*3)%16]/12),nextT,.16,.09,0,2600); hit(3); }
+  seq++; nextT+=st; } }
+const beLabel=function(){ q('#lxBeB').textContent=playing?(EN()?'Mute':'להשתיק'):(EN()?'Play the music':'להפעיל את המוזיקה'); };
+function play(){ audio(); try{ if(typeof SND!=='undefined'&&SND.on) SND.set(false); }catch(e){} return ac.resume().then(function(){ if(playing) return; playing=true; nextT=ac.currentTime+.05; clock=setInterval(sched,30); beLabel(); beGo(); }); }
+function stop(){ if(!playing) return; playing=false; clearInterval(clock); ac.suspend(); beLabel(); if(phone){ on.fill(0); padsUi(); } beGo(); }
+const padsUi=function(){ pads.forEach(function(p,i){ p.setAttribute('aria-pressed',!!(on[i]&&playing)); }); };
+pads.forEach(function(p,i){ p.addEventListener('click',function(){ const go=function(){ pulse[i]=1; padsUi(); if(!on.some(Boolean)) stop(); }; if(!playing){ on.fill(0); on[i]=1; play().then(go); } else { on[i]=on[i]?0:1; go(); } }); });
+q('#lxBeB').addEventListener('click',function(){ if(playing) stop(); else { on.fill(1); play(); } });
+q('#lxBe .lx-st').addEventListener('pointermove',function(e){ const r=e.currentTarget.getBoundingClientRect(),mx=clamp((e.clientX-r.left)/r.width); if(filt&&!phone) filt.frequency.setTargetAtTime(250*Math.pow(44,mx),ac.currentTime,.05); beGo(); });
+function beTick(){ br=0; let busy=playing; if(playing) an.getByteFrequencyData(bins);
+  for(let i=0;i<4;i++){ pulse[i]*=.88; if(pulse[i]>.01) busy=true; if(phone) pads[i].style.setProperty('--p',calm?0:pulse[i].toFixed(3)); }
+  if(!phone){ const f=fit(q('#lxBc')),x=f[0],w=f[1],h=f[2]; x.fillStyle='#060605'; x.fillRect(0,0,w,h);
+    if(ok(bImg)){ const iw=bImg.naturalWidth,ih=bImg.naturalHeight,s=Math.max(w/iw,h/ih),sw=w/s,sh=h/s,sx=(iw-sw)/2,sy=(ih-sh)/2;
+      for(let i=0;i<N;i++){ const c=Math.abs(i-(N-1)/2)/(N/2),b=playing?bins[Math.floor(1+Math.pow(c,1.6)*90)]/255:0; lev[i]+=(b-lev[i])*.45; if(lev[i]>.01) busy=true;
+        const k=calm?0:lev[i],z=1+k*.42,H=h*z; x.drawImage(bImg,sx+sw*i/N,sy,sw/N,sh,Math.floor(w*i/N),(h-H)*.62,Math.ceil(w/N)+(k<.02?1:-1),H); }
+      if(playing&&!calm){ x.globalCompositeOperation='lighter'; x.fillStyle='rgba(255,170,60,'+(pulse[0]*.13)+')'; x.fillRect(0,0,w,h); x.globalCompositeOperation='source-over'; } } }
+  if(near.be&&busy) br=requestAnimationFrame(beTick); }
+const beGo=function(){ if(!br) br=requestAnimationFrame(beTick); };
+hooks.be=function(v){ if(v){ bImg=bImg||img('beat',beGo); beGo(); } else stop(); };
+document.addEventListener('visibilitychange',function(){ if(document.hidden) stop(); });
+
+/* 4. the poster, which becomes the booking request */
+const eN=q('#lxN'),eD=q('#lxD'),eK=q('#lxK'),big=q('#lxBig');
+(function(){ const d=new Date(); d.setDate(d.getDate()+60); eD.value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); })();
+const pdate=function(){ const a=(eD.value||'').split('-'); return a[0]?(+a[2])+'.'+(+a[1])+'.'+a[0]:''; };
+function poster(){ const n=eN.value.trim()||(EN()?'Your event':'שם האירוע'),dt=pdate(); big.textContent=n; q('#lxSub').textContent=[dt,(EN()?'Photos: ':'צילום: ')+'Shiko Photography'].filter(Boolean).join('  ·  ');
+  const src=LX+eK.value+(phone?'-m':'')+'.webp',ps=q('#lxPs'); if(near.ev&&ps.getAttribute('src')!==src) ps.src=src;
+  big.style.fontSize='100px'; const r=document.createRange(); r.selectNodeContents(big); const tw=r.getBoundingClientRect().width||1; big.style.fontSize=Math.min(phone?96:170,100*big.clientWidth/tw)+'px'; }
+[eN,eD,eK].forEach(function(e){ e.addEventListener('input',poster); }); hooks.ev=function(v){ v&&poster(); }; document.fonts&&document.fonts.ready.then(poster);
+q('#lxSend').addEventListener('click',function(){
+  const ci={fest:0,sport:1,port:2}[eK.value], f=q('#form'); if(!f) return;
+  const set=function(nm,v){ const el=f.elements[nm]; if(el&&v){ el.value=v; el.dispatchEvent(new Event('input',{bubbles:true})); } };
+  set('d',pdate()); const n=eN.value.trim(); if(n) set('m',(EN()?'Event: ':'האירוע: ')+n);
+  const chip=document.querySelectorAll('#chips button')[ci]; q('#book').scrollIntoView({behavior:calm?'auto':'smooth',block:'start'}); if(chip) setTimeout(function(){ chip.click(); },calm?0:500); });
+
+/* 5. colour wheel */
+const C=[[3,35],[5,28],[5,6],[6,17],[7,19],[7,15],[7,9],[8,17],[8,14],[8,12],[9,18],[9,5],[10,20],[10,13],[12,13],[13,29],[13,12],[13,10],[14,18],[14,13],[17,36],[19,34],[20,34],[21,35],[24,39],[25,41],[27,43],[27,35],[28,47],[28,45],[28,42],[28,41],[29,37],[29,36],[29,34],[30,40],[30,39],[30,36],[30,36],[30,35],[30,33],[30,31],[31,38],[31,38],[31,37],[32,45],[32,44],[32,34],[33,49],[39,43],[49,24],[50,35],[51,17],[51,15],[51,14],[51,14],[52,30],[52,21],[52,16],[52,14],[52,12],[53,30],[53,21],[53,8],[54,17],[55,15],[55,12],[55,11],[61,14],[62,8],[63,13],[68,15],[73,14],[75,28],[75,23],[75,11],[77,17],[77,11],[78,11],[79,8],[86,17],[87,31],[88,29],[88,12],[89,16],[90,23],[91,3],[93,9],[100,9],[101,23],[161,14],[163,21],[163,15],[163,1],[174,19],[183,11],[184,9],[186,28],[188,21],[188,20],[189,26],[190,26],[193,27],[196,24],[196,20],[197,28],[198,36],[198,19],[198,19],[199,53],[199,46],[199,25],[200,31],[200,22],[201,25],[201,20],[201,18],[203,24],[205,34],[206,45],[207,22],[207,19],[208,38],[208,18],[209,32],[209,25],[209,22],[210,32],[210,31],[210,30],[210,28],[210,23],[210,22],[210,21],[210,21],[210,20],[210,20],[211,24],[211,20],[212,35],[212,27],[212,23],[212,21],[214,33],[214,30],[217,23],[220,26],[220,26],[220,23],[220,22],[220,20],[226,8],[232,27],[242,32],[269,27],[281,32],[294,0],[294,0],[294,0],[294,0],[294,0],[294,0],[294,0],[316,4],[342,9],[345,4],[354,11],[356,8]],cc=q('#lxCo canvas'),hue=q('#lxHue'); let atlas,spots=[],cr=0,cur=-1,hs=[];
+function layout(){ const w=cc.clientWidth,h=cc.clientHeight,left=phone?0:w*.6,R=Math.min(left/2-20,h/2-14); if(R<0){ spots=[]; return; }
+  const cx=left/2,cy=h/2,rings=[24,31,36,39,38],r0=.36; let k=0; const by=C.map(function(c,i){ return [c[1],i]; }).sort(function(a,b){ return a[0]-b[0]; }); spots=[];
+  rings.forEach(function(n,ri){ const rr=R*(r0+(1-r0)*(ri+.5)/5),size=R*(1-r0)/5*.96,it=by.slice(k,k+n).map(function(a){ return a[1]; }).sort(function(a,b){ return C[a][0]-C[b][0]; }); k+=n;
+    it.forEach(function(i,j){ const a=(j+.5)/it.length*Math.PI*2-Math.PI/2; spots.push({i:i,x:cx+Math.cos(a)*rr,y:cy+Math.sin(a)*rr,a:a,s:Math.min(size,2*Math.PI*rr/it.length*.96)}); }); }); }
+function coDraw(){ cr=0; if(phone){ fit(cc)[0].clearRect(0,0,9999,9999); return; } const x=fit(cc)[0]; x.clearRect(0,0,9999,9999); if(!ok(atlas)) return; let busy=false;
+  spots.forEach(function(p){ const t=hs.indexOf(p.i)>=0?1.32:1; p.z=(p.z||1)+(t-(p.z||1))*(calm?1:.2); if(Math.abs(t-p.z)>.004) busy=true; });
+  spots.slice().sort(function(a,b){ return a.z-b.z; }).forEach(function(p){ const s=p.s*p.z; x.save(); x.translate(p.x,p.y); x.rotate(p.a+Math.PI/2); if(Math.cos(p.a+Math.PI/2)<0) x.rotate(Math.PI); x.drawImage(atlas,p.i%16*128,Math.floor(p.i/16)*128,128,128,-s/2,-s/2,s,s); x.restore(); });
+  if(near.co&&busy) cr=requestAnimationFrame(coDraw); }
+const coGo=function(){ if(!cr) cr=requestAnimationFrame(coDraw); };
+const packs={},pic=function(i){ const g=Math.floor(i/14); packs[g]=packs[g]||fetch(LX+'set'+g+'.json').then(function(r){ if(!r.ok) throw 0; return r.json(); }); return packs[g].then(function(a){ return 'data:image/webp;base64,'+a[i%14]; }); };
+function choose(list){ const key=list.join(); if(key===cur) return; cur=key; hs=list; const box=q('#lxPick');
+  list.forEach(function(i,n){ let e=box.children[n]; if(!e){ e=new Image; e.alt=''; box.append(e); } if(e.dataset.k!==String(i)){ e.dataset.k=i; pic(i).then(function(u){ if(e.dataset.k===String(i)) e.src=u; }).catch(function(){}); if(!calm&&e.animate) e.animate([{opacity:0,transform:'scale(.9)'},{opacity:1,transform:'none'}],{duration:320,delay:n*22,fill:'backwards',easing:'ease-out'}); } });
+  while(box.children.length>list.length) box.lastChild.remove(); coGo(); }
+const SAT=C.map(function(c){ return c[1]; }).sort(function(a,b){ return a-b; })[Math.floor(C.length*.3)],gap=function(a,b){ return Math.min(Math.abs(a-b),360-Math.abs(a-b)); };
+const byHue=function(h,n){ return C.map(function(c,i){ return [c[1]<SAT?999:gap(c[0],h),i]; }).sort(function(a,b){ return a[0]-b[0]; }).slice(0,n).map(function(a){ return a[1]; }).sort(function(a,b){ return a-b; }); };
+const like=function(k,n){ return C[k][1]>=SAT?[k].concat(byHue(C[k][0],n+1).filter(function(i){ return i!==k; })).slice(0,n):[k].concat(C.map(function(c,i){ return [c[1],i]; }).filter(function(a){ return a[1]!==k; }).sort(function(a,b){ return a[0]-b[0]; }).map(function(a){ return a[1]; })).slice(0,n); };
+q('#lxCo .lx-st').addEventListener('pointermove',function(e){ if(phone) return; const r=cc.getBoundingClientRect(),X=e.clientX-r.left,Y=e.clientY-r.top; let b=null,bd=1e9; spots.forEach(function(p){ const d=Math.hypot(p.x-X,p.y-Y); if(d<bd){ bd=d; b=p; } }); if(b&&bd<b.s) choose(like(b.i,9)); });
+hue.addEventListener('input',function(){ choose(byHue(+hue.value,12)); });
+function coInit(){ cur=-1; layout(); choose(phone?byHue(+hue.value,12):byHue(205,9)); coGo(); }
+hooks.co=function(v){ if(v){ if(!atlas&&!phone) atlas=img('atlas',coGo); if(cur===-1) coInit(); else coGo(); } };
+
+/* tabs + texts for the two versions */
+const TX={me:[['גללו למטה. מתחילים בתוך תמונה אחת, ומתרחקים עד שמתגלה מי צילם את כולן.','החזיקו את הכפתור. מתחילים בתוך תמונה אחת, ומתרחקים עד שמתגלה מי צילם את כולן.'],['Scroll down. Start inside one photo and pull back until you see who took them all.','Hold the button. Start inside one photo and pull back until you see who took them all.']],
+ fi:[['לחצו וגררו את העכבר בחושך. האש מאירה את התמונה, וכשמשחררים הצמצם נסגר והכל נחשף.','לחצו על הצילום. יש שש שניות לצייר עם האצבע בחושך, ואז הצמצם נסגר והתמונה נחשפת.'],['Click and drag in the dark. The fire lights the photo, and when you let go the shutter closes and it all appears.','Tap the shutter. You have six seconds to paint with your finger in the dark, then the photo appears.']],
+ be:[['רחבת הריקודים זזה לפי הקצב. הזיזו את העכבר לצדדים כדי לפתוח ולסגור את הסאונד, כמו תקליטן.','ארבע תמונות שהן ארבעה כלים. נגיעה מוסיפה או מורידה כלי מהקצב. כדאי לבדוק שהטלפון לא על שקט.'],['The dance floor moves with the beat. Move the mouse sideways to open and close the sound, like a DJ.','Four photos are four instruments. Tap to add or remove one from the beat. Check that your phone is not on silent.']],
+ co:[['התמונות מסודרות לפי הצבע שלהן. מעבירים את העכבר, והתמונות באותו צבע נפתחות בצד.','מחליקים על פס הצבע, והתמונות באותו צבע מתחלפות.'],['The photos are arranged by colour. Move the mouse, and photos of the same colour open on the side.','Slide along the colour bar and the photos of that colour change.']],
+ ev:[['כותבים שם ותאריך, והפוסטר של האירוע נבנה מול העיניים. בלחיצה אחת הפרטים עוברים לטופס ההזמנה.','כותבים שם, ומקבלים פוסטר בגודל של סטורי. בלחיצה אחת הפרטים עוברים לטופס ההזמנה.'],['Type a name and date and your event poster builds itself. One click moves the details into the booking form.','Type a name and get a story-sized poster. One click moves the details into the booking form.']]};
+let tab='fi';
+function texts(){ const L=EN()?1:0,V=phone?1:0; q('#lxMeT').textContent=TX.me[L][V]; q('#lxTxt').textContent=TX[tab][L][V]; q('#lxEvT').textContent=TX.ev[L][V];
+  pads.forEach(function(p,i){ p.querySelector('span').textContent=NM[EN()?'en':'he'][i]; }); beLabel(); poster(); }
+document.querySelectorAll('.lx-tabs button').forEach(function(b){ b.addEventListener('click',function(){ tab=b.dataset.x; stop();
+  document.querySelectorAll('.lx-tabs button').forEach(function(x){ x.setAttribute('aria-selected',x===b); });
+  ['fi','be','co'].forEach(function(k){ q('#lx'+k.charAt(0).toUpperCase()+k.slice(1)).hidden=k!==tab; }); texts(); }); });
+function mode(p){ stop(); phone=p; held=false; q('#lxMe').classList.toggle('ph',p); q('#lxPlay').classList.toggle('ph',p); q('#lxEv').classList.toggle('ph',p); q('#lxMeB').hidden=!p; q('#lxBeB').hidden=p;
+  mt=mp=0; if(near.me) meGo(); mask=null; if(near.fi) hooks.fi(true); cur=-1; if(near.co) hooks.co(true); padsUi(); if(near.be) beGo(); texts(); }
+mode(phone); [['me','#lxMe'],['fi','#lxFi'],['be','#lxBe'],['co','#lxCo'],['ev','#lxEv']].forEach(function(a){ const el=q(a[1]); el.dataset.lx=a[0]; eyeOb.observe(el); });
+MQ.addEventListener&&MQ.addEventListener('change',function(e){ mode(e.matches); });
+const lng=q('#lng'); if(lng) lng.addEventListener('click',function(){ setTimeout(texts,30); });
+let lw=innerWidth; addEventListener('resize',function(){ if(innerWidth===lw) return; lw=innerWidth; if(near.me) meGo(); if(mask&&!open) fiReset(); beGo(); poster(); if(cur!==-1){ layout(); coGo(); } });
 })();
 /* ---------- scroll story ---------- */
 (function(){
