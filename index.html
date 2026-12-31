@@ -1347,11 +1347,17 @@ html[dir=rtl] .lb .pv svg{transform:none!important}
  .sty-tr{position:relative!important;display:flex;flex-direction:column;gap:6px;padding:0;transform:none!important;inset:auto}
  .sty-f{flex:none;width:100%;height:auto;aspect-ratio:2/3;margin:0}
  .sty-f i{inset:-8% 0}
+ .sty-f.wd{aspect-ratio:3/2}
+ .sty-f.wd i{inset:0;transform:none!important}
  .sty-end{flex:none;width:auto;padding:30px 0 50px}
  .sty-pr{display:none}
  .lx-ev .lx-sub{display:none}
  .lx-ev .lx-big{bottom:7%}
 }
+
+/* whole photos: wide photo in a tall frame shows entire, over a darkened copy */
+img.fw,video.fw{object-fit:contain!important;background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important}
+#lxPick img{object-fit:contain;background:#0d0c0b}
 </style>
 </head>
 <body>
@@ -1437,7 +1443,7 @@ setTimeout(function(){d.classList.add("go");setTimeout(function(){d.remove();},1
 
 <section class="sty" id="story" aria-label="Ozora"><div class="sty-st">
   <div class="sty-ls"><div class="sty-l" data-src="media/story/oz-d1.webp"><i></i></div><div class="sty-l" data-src="media/story/oz-d2.webp"><i></i></div><div class="sty-l" data-src="media/story/oz-d3.webp"><i></i></div><div class="sty-l" data-src="media/story/oz-d4.webp"><i></i></div><div class="sty-l" data-src="media/story/oz-d5.webp"><i></i></div><div class="sty-l" data-src="media/story/oz-d6.webp"><i></i></div></div>
-  <div class="sty-tr"><div class="sty-f"><i data-src="media/story/oz-m1.webp"></i></div><div class="sty-f"><i data-src="media/story/oz-m2.webp"></i></div><div class="sty-f"><i data-src="media/story/oz-m3.webp"></i></div><div class="sty-f"><i data-src="media/story/oz-m4.webp"></i></div><div class="sty-f"><i data-src="media/story/oz-m5.webp"></i></div><div class="sty-f"><i data-src="media/story/oz-m6.webp"></i></div><a class="sty-end" href="#/fest/ozora"><span data-t="styGo">לגלריה המלאה</span></a></div>
+  <div class="sty-tr"><div class="sty-f"><i data-src="media/story/oz-m1.webp"></i></div><div class="sty-f wd"><i data-src="media/story/oz-d2.webp"></i></div><div class="sty-f"><i data-src="media/story/oz-m3.webp"></i></div><div class="sty-f wd"><i data-src="media/story/oz-d3.webp"></i></div><div class="sty-f"><i data-src="media/story/oz-m5.webp"></i></div><div class="sty-f"><i data-src="media/story/oz-m6.webp"></i></div><a class="sty-end" href="#/fest/ozora"><span data-t="styGo">לגלריה המלאה</span></a></div>
   <div class="sty-cap"><span class="lab" data-t="styLab">סיפור מאירוע</span><h2>Ozora</h2><p data-t="styPl">הונגריה</p></div>
   <a class="sty-go" href="#/fest/ozora"><span data-t="styGo">לגלריה המלאה</span></a>
   <i class="sty-pr"><b></b></i>
@@ -1940,6 +1946,23 @@ mode(phone); [['me','#lxMe'],['fi','#lxFi'],['be','#lxBe'],['co','#lxCo'],['ev',
 MQ.addEventListener&&MQ.addEventListener('change',function(e){ mode(e.matches); });
 const lng=q('#lng'); if(lng) lng.addEventListener('click',function(){ setTimeout(texts,30); });
 let lw=innerWidth; addEventListener('resize',function(){ if(innerWidth===lw) return; lw=innerWidth; if(near.me) meGo(); if(mask&&!open) fiReset(); beGo(); poster(); if(cur!==-1){ layout(); coGo(); } });
+})();
+
+/* ---------- whole photos everywhere: a wide photo in a tall frame is shown whole over a dark copy of itself ---------- */
+(function(){
+  var SEL=".ths img,.ths video,.im img,.cover img,.card img,#lxPick img";
+  function chk(el){ if(!el||!el.matches||!el.matches(SEL)) return; var w=el.naturalWidth||el.videoWidth, h=el.naturalHeight||el.videoHeight; if(!w||!h) return;
+    var b=el.getBoundingClientRect(); if(!b.width||!b.height){ var p=el.parentElement; b=p?p.getBoundingClientRect():b; } if(!b.width||!b.height) return;
+    var ar=w/h, br=b.width/b.height, loss=1-Math.min(ar,br)/Math.max(ar,br), fw=loss>.22;
+    if(fw===el.classList.contains("fw")) return; el.classList.toggle("fw",fw);
+    var u=el.currentSrc||el.src||el.poster; el.style.backgroundImage=fw&&u?'linear-gradient(rgba(6,6,5,.8),rgba(6,6,5,.8)),url("'+u+'")':""; }
+  document.addEventListener("load",function(e){ var t=e.target; chk(t); setTimeout(function(){ chk(t); },400); },true);
+  document.addEventListener("loadedmetadata",function(e){ chk(e.target); },true);
+  var rt=0; addEventListener("resize",function(){ clearTimeout(rt); rt=setTimeout(function(){ document.querySelectorAll(SEL).forEach(function(el){ el.classList.remove("fw"); chk(el); }); },200); });
+  window.fwScan=function(root){ (root||document).querySelectorAll(SEL).forEach(function(el){ if(el.naturalWidth||el.videoWidth) chk(el); }); };
+  setTimeout(function(){ window.fwScan(); },1500);
+  var st=0, sq=function(){ if(st) return; st=setTimeout(function(){ st=0; window.fwScan(); },450); };
+  addEventListener("scroll",sq,{passive:true}); document.addEventListener("scroll",sq,{passive:true,capture:true}); addEventListener("hashchange",function(){ setTimeout(window.fwScan,700); });
 })();
 /* ---------- scroll story ---------- */
 (function(){
