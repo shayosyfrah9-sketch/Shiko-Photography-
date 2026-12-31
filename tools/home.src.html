@@ -1365,6 +1365,52 @@ img.fw,video.fw{object-fit:contain!important;background-position:center!importan
 /* poster on phone: whole photo (keeps the logo), smaller title above it */
 .lx-ev.ph .lx-pst{height:auto;aspect-ratio:2/3;max-height:80vh;width:min(100%,420px,calc(80vh*2/3))}
 .lx-ev .lx-big{bottom:15%!important;letter-spacing:.02em;font-weight:600}
+
+/* story picker + per-story frames */
+.sty-tabs{position:absolute;z-index:4;top:calc(var(--hh,72px) + 22px);inset-inline:0;display:flex;justify-content:center;gap:clamp(18px,3vw,40px)}
+.sty-tabs button{background:none;border:0;padding:0 0 6px;color:rgba(246,234,212,.62);font:inherit;font-size:14px;letter-spacing:.14em;cursor:pointer;border-bottom:1px solid transparent;transition:color .3s,border-color .3s}
+.sty-tabs button[aria-selected=true]{color:#f6ead4;border-bottom-color:var(--gold)}
+.sty-tabs button:hover{color:#f6ead4}
+.sty-l b{position:absolute;inset:-6%;background:center/cover no-repeat;filter:blur(38px) brightness(.38) saturate(1.1)}
+.sty-l.vt i{background-size:contain}
+.sty-card{display:none}
+.sty-tr{display:none!important}
+@media (max-width:800px){
+ .sty-ls{display:none!important}
+ .sty-tabs{position:relative;top:auto;order:0;justify-content:flex-start;gap:22px;padding:0 6vw 16px;overflow-x:auto;scrollbar-width:none}
+ .sty-tabs::-webkit-scrollbar{display:none}
+ .sty-tabs button{font-size:14px;white-space:nowrap}
+ .sty-cap{order:-1}
+ .sty-card{display:block;order:1;position:relative;width:100%;aspect-ratio:2/3;max-height:82svh;overflow:hidden;background:#060605;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+ .sty-fr,.sfr{position:absolute;inset:0}
+ .sfr{opacity:0;transition:opacity .55s ease}
+ .sfr.on{opacity:1}
+ .sfr i,.sfr b{position:absolute;inset:0;background:center/cover no-repeat}
+ .sfr.wd i{background-size:contain}
+ .sfr.wd b{inset:-8%;filter:blur(30px) brightness(.38)}
+ .sfr.on i{animation:styKb 6.5s ease-out both}
+ .sty-card.hold .sfr.on i{animation-play-state:paused}
+ @keyframes styKb{from{transform:scale(1.07)}to{transform:scale(1)}}
+ .sty-card::before{content:"";position:absolute;inset:0 0 auto;height:22%;z-index:1;pointer-events:none;background:linear-gradient(rgba(6,6,5,.55),rgba(6,6,5,0))}
+ .sty-bars{position:absolute;z-index:2;top:12px;inset-inline:12px;display:flex;gap:4px;pointer-events:none}
+ .sty-bars span{flex:1;height:2px;background:rgba(246,234,212,.28);overflow:hidden}
+ .sty-bars b{display:block;height:100%;background:#f6ead4;transform:scaleX(0);transform-origin:right}
+ html[dir=ltr] .sty-bars b{transform-origin:left}
+ .sty-endc{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:rgba(6,6,5,.72);opacity:0;pointer-events:none;transition:opacity .5s}
+ .sty-card.end .sty-endc{opacity:1;pointer-events:auto}
+ .sty-endc a,.sty-endc button{background:none;border:0;font:inherit;color:#f6ead4;font-size:16px;letter-spacing:.08em;padding:0 0 6px;border-bottom:1px solid var(--gold);cursor:pointer}
+ .sty-endc button{color:rgba(246,234,212,.75);border-bottom-color:rgba(246,234,212,.35);font-size:14px}
+ .sty-pr{display:none}
+}
+@media (max-width:800px) and (prefers-reduced-motion:reduce){ .sfr.on i{animation:none} }
+
+.sty-tabs{flex-direction:column;align-items:center;gap:12px}
+.sty-g,.sty-sub{display:flex;justify-content:center;gap:clamp(18px,3vw,40px)}
+.sty-sub button{font-size:12.5px;letter-spacing:.08em}
+.sty-cap p:empty{display:none}
+@media (max-width:800px){ .sty-tabs{align-items:stretch;gap:10px} .sty-g,.sty-sub{justify-content:flex-start;gap:22px;overflow-x:auto;scrollbar-width:none} .sty-sub button{font-size:13px;white-space:nowrap} }
+
+@media (max-aspect-ratio:1/1){ .hbot .dots{flex:1;min-width:0;gap:5px!important;margin-inline-end:18px} .hbot .dot{flex:1 1 0;min-width:0!important;width:auto} .hero{cursor:pointer} }
 </style>
 </head>
 <body>
@@ -1411,23 +1457,23 @@ img.fw,video.fw{object-fit:contain!important;background-position:center!importan
 setTimeout(function(){d.classList.add("go");setTimeout(function(){d.remove();},1300);},1500);})();</script>
 <main>
 <section class="hero" id="top">
-  <div class="slide on" data-k="fest">
+  <div class="slide on" data-k="fest" data-pd="2w2a9805" data-pm="2w2a3212">
     <img class="lq" alt="" aria-hidden="true" src="data:image/webp;base64,@LQIP@">
     <picture><source media="(max-aspect-ratio: 1/1)" srcset="media/home/hero-01-m.webp"><img src="media/home/hero-01.webp" alt="" fetchpriority="high" decoding="async" onload="this.parentNode.previousElementSibling.remove()"></picture>
   </div>
-  <div class="slide" data-k="sport" data-d="media/home/hero-02.webp" data-m="media/home/hero-02-m.webp"></div>
-  <div class="slide" data-k="model" data-d="media/home/hero-03.webp" data-m="media/home/hero-03-m.webp"></div>
+  <div class="slide" data-k="sport" data-d="media/home/hero-02.webp" data-pd="2w2a0676" data-pm="2w2a0518" data-m="media/home/hero-02-m.webp"></div>
+  <div class="slide" data-k="model" data-d="media/home/hero-03.webp" data-pd="2w2a5757" data-pm="2w2a6069" data-m="media/home/hero-03-m.webp"></div>
   <div class="slide" data-k="video" data-v="media/home/hv-yuval.mp4" data-po="media/home/hv-yuval.webp"></div>
-  <div class="slide" data-k="fest" data-d="media/home/hero-04.webp" data-m="media/home/hero-04-m.webp"></div>
-  <div class="slide" data-k="sport" data-d="media/home/hero-05.webp" data-m="media/home/hero-05-m.webp"></div>
-  <div class="slide" data-k="model" data-d="media/home/hero-06.webp" data-m="media/home/hero-06-m.webp"></div>
-  <div class="slide" data-k="fest" data-d="media/home/hero-07.webp" data-m="media/home/hero-07-m.webp"></div>
-  <div class="slide" data-k="sport" data-d="media/home/hero-08.webp" data-m="media/home/hero-08-m.webp"></div>
+  <div class="slide" data-k="fest" data-d="media/home/hero-04.webp" data-pd="2w2a4100" data-pm="2w2a5837" data-m="media/home/hero-04-m.webp"></div>
+  <div class="slide" data-k="sport" data-d="media/home/hero-05.webp" data-pd="2w2a8099" data-pm="2w2a7022" data-m="media/home/hero-05-m.webp"></div>
+  <div class="slide" data-k="model" data-d="media/home/hero-06.webp" data-pd="2w2a0443" data-pm="2w2a0430" data-m="media/home/hero-06-m.webp"></div>
+  <div class="slide" data-k="fest" data-d="media/home/hero-07.webp" data-pd="2w2a4574" data-pm="2w2a2634" data-m="media/home/hero-07-m.webp"></div>
+  <div class="slide" data-k="sport" data-d="media/home/hero-08.webp" data-pd="surf0003" data-pm="surf0001" data-m="media/home/hero-08-m.webp"></div>
   <div class="slide" data-k="video" data-v="media/home/hv-untamed.mp4" data-po="media/home/hv-untamed.webp"></div>
-  <div class="slide" data-k="model" data-d="media/home/hero-09.webp" data-m="media/home/hero-09-m.webp"></div>
-  <div class="slide" data-k="fest" data-d="media/home/hero-10.webp" data-m="media/home/hero-10-m.webp"></div>
-  <div class="slide" data-k="sport" data-d="media/home/hero-11.webp" data-m="media/home/hero-11-m.webp"></div>
-  <div class="slide" data-k="model" data-d="media/home/hero-12.webp" data-m="media/home/hero-12-m.webp"></div>
+  <div class="slide" data-k="model" data-d="media/home/hero-09.webp" data-pd="yuv4571" data-pm="2w2a3620" data-m="media/home/hero-09-m.webp"></div>
+  <div class="slide" data-k="fest" data-d="media/home/hero-10.webp" data-pd="2w2a3767" data-pm="2w2a6354" data-m="media/home/hero-10-m.webp"></div>
+  <div class="slide" data-k="sport" data-d="media/home/hero-11.webp" data-pd="2w2a0492" data-pm="2w2a0827" data-m="media/home/hero-11-m.webp"></div>
+  <div class="slide" data-k="model" data-d="media/home/hero-12.webp" data-pd="2w2a8704" data-pm="yuv4590" data-m="media/home/hero-12-m.webp"></div>
   <div class="hcopy w">
     <span class="lab">Shiko Photography</span>
     <h1 class="h1" id="h1"></h1>
@@ -1449,9 +1495,10 @@ setTimeout(function(){d.classList.add("go");setTimeout(function(){d.remove();},1
 <div class="mqw"><div class="mq" aria-hidden="true"><div id="mq"></div></div></div>
 
 <section class="sty" id="story" aria-label="Ozora"><div class="sty-st">
-  <div class="sty-ls"><div class="sty-l" data-src="media/story/oz-d1.webp"><i></i></div><div class="sty-l" data-src="media/story/oz-d2.webp"><i></i></div><div class="sty-l" data-src="media/story/oz-d3.webp"><i></i></div><div class="sty-l" data-src="media/story/oz-d4.webp"><i></i></div><div class="sty-l" data-src="media/story/oz-d5.webp"><i></i></div><div class="sty-l" data-src="media/story/oz-d6.webp"><i></i></div></div>
-  <div class="sty-tr"><div class="sty-f"><i data-src="media/story/oz-m1.webp"></i></div><div class="sty-f wd"><i data-src="media/story/oz-d2.webp"></i></div><div class="sty-f"><i data-src="media/story/oz-m3.webp"></i></div><div class="sty-f wd"><i data-src="media/story/oz-d3.webp"></i></div><div class="sty-f"><i data-src="media/story/oz-m5.webp"></i></div><div class="sty-f"><i data-src="media/story/oz-m6.webp"></i></div><a class="sty-end" href="#/fest/ozora"><span data-t="styGo"></span></a></div>
-  <div class="sty-cap"><span class="lab" data-t="styLab"></span><h2>Ozora</h2><p data-t="styPl"></p></div>
+  <div class="sty-tabs" role="tablist"></div>
+  <div class="sty-ls"></div>
+  <div class="sty-card"><div class="sty-bars"></div><div class="sty-fr"></div><div class="sty-endc"><a class="sty-go2" href="#/fest/ozora"><span data-t="styGo"></span></a><button type="button" class="sty-nx"><span data-t="styNx"></span></button></div></div>
+  <div class="sty-cap"><span class="lab" data-t="styLab"></span><h2></h2><p></p></div>
   <a class="sty-go" href="#/fest/ozora"><span data-t="styGo"></span></a>
   <i class="sty-pr"><b></b></i>
 </div></section>
@@ -1612,7 +1659,7 @@ he:{spFest:"צלם פסטיבלים ומסיבות",spSport:"צלם ספורט",
  lName:"שם",lPhone:"טלפון",lType:"מה מצלמים?",lDate:"תאריך",dateP:"תאריך",lPlace:"מיקום",lMsg:"פרטים נוספים",send:"שליחה בוואטסאפ",
  types:["מסיבה / פסטיבל","ספורט","פורטרט / בוק","וידאו"],typesS:["פסטיבל","ספורט","פורטרט","וידאו"],m1:"היי שיקו, קוראים לי",m2:"ואני מחפש/ת צלם ל",m3:". האירוע ב־",m4:"ב",m5:"אפשר לחזור אליי ב־",pName:"השם שלך",pPlace:"מיקום",pPhone:"טלפון",errReq:"כדי שאוכל לחזור אליך, מלא שם, טלפון ואימייל.",lMail2:"אימייל",kMail:"אימייל",wzForm:"שליחת הטופס",okT:"קיבלתי, תודה!",okP:"הפרטים אצלי במייל. אחזור אליך בהקדם.",errSend:"משהו השתבש בשליחה. אפשר לנסות שוב או לשלוח בוואטסאפ.",sending:"שולח...",hi:"היי שיקו, אשמח לפרטים על צילום",kName:"שם",kPhone:"טלפון",kType:"סוג",kDate:"תאריך",kPlace:"מיקום",kMsg:"פרטים",
  ftBig:"יש לכם אירוע? בואו נדבר.",
- home:"בית",lxMeLab:"העין של שיקו",lxPlayLab:"לשחק עם התמונות",lxFi:"לצייר באש",lxBe:"התמונה שרוקדת",lxCo:"גלגל הצבעים",lxAgain:"עוד פעם",lxPlayM:"להפעיל את המוזיקה",lxEvLab:"הפוסטר של האירוע שלכם",lxEvN:"שם האירוע",lxEvD:"תאריך",lxEvK:"מה מצלמים",lxOf:"פסטיבל",lxOs:"ספורט",lxOp:"פורטרט",lxSend:"לשלוח לשיקו",sndOn:"צלילים",styLab:"סיפור מאירוע",styPl:"הונגריה",styGo:"לגלריה המלאה",howLab:"איך זה עובד",howT:"משיחה אחת ועד גלריה מוכנה",how1:"שיחה קצרה",how1p:"מספרים לי מה מתכננים, ואני בונה הצעה סביב האירוע שלכם.",how2:"יום הצילום",how2p:"מגיע מוכן, עובד בשקט ותופס את הרגעים כשהם קורים.",how3:"גלריה מוכנה",how3p:"גלריה ערוכה ומלוטשת, מוכנה לשיתוף ולהורדה.",q1:"מה מצלמים?",q2:"מתי ואיפה?",q3:"עם מי אני מדבר?",q4:"משהו שכדאי שאדע?",q5:"זה הפריים שלכם",lDate2:"תאריך",dateP2:"למשל 12.3",lPlace2:"מקום",pPlace2:"עיר / מקום האירוע",lName2:"שם",lPhone2:"טלפון",lMsg2:"פרטים נוספים (לא חובה)",wzSend:"או בוואטסאפ",wzBack:"חזרה",wzNext:"המשך",wzDirect:"מעדיפים לדבר ישר?",mnTalk:"בואו נדבר",mtLab:"המיזם שלי",mtTxt:"אחרי האירוע, כל אורח מקבל בוואטסאפ גלריה פרטית עם התמונות שהוא מופיע בהן. סלפי אחד בהרשמה, ו־Matcha מוצאת אותו בכל תמונה.",mtGo:"לדף של Matcha",events:"אירועים",photos:"תמונות",full:"לגלריה המלאה",view:"לצפייה בגלריה",soon:"בקרוב",like:"רוצים צילום כזה?",likeT:"רוצים גלריה כזאת מהאירוע שלכם?",next:"האירוע הבא",back:"חזרה",share:"שיתוף",copied:"הקישור הועתק",fromEv:"מתוך",matcha:"הגלריות מוגשות ב־Matcha",waHi:"היי שיקו, ראיתי את האתר ואשמח לפרטים על צילום",waEv:"היי שיקו, ראיתי את הגלריה של {e} ואשמח לפרטים על צילום דומה"},
+ home:"בית",lxMeLab:"העין של שיקו",lxPlayLab:"לשחק עם התמונות",lxFi:"לצייר באש",lxBe:"התמונה שרוקדת",lxCo:"גלגל הצבעים",lxAgain:"עוד פעם",lxPlayM:"להפעיל את המוזיקה",lxEvLab:"הפוסטר של האירוע שלכם",lxEvN:"שם האירוע",lxEvD:"תאריך",lxEvK:"מה מצלמים",lxOf:"פסטיבל",lxOs:"ספורט",lxOp:"פורטרט",lxSend:"לשלוח לשיקו",sndOn:"צלילים",styLab:"סיפור מאירוע",styPl:"הונגריה",styGo:"לגלריה המלאה",styNx:"לסיפור הבא",howLab:"איך זה עובד",howT:"משיחה אחת ועד גלריה מוכנה",how1:"שיחה קצרה",how1p:"מספרים לי מה מתכננים, ואני בונה הצעה סביב האירוע שלכם.",how2:"יום הצילום",how2p:"מגיע מוכן, עובד בשקט ותופס את הרגעים כשהם קורים.",how3:"גלריה מוכנה",how3p:"גלריה ערוכה ומלוטשת, מוכנה לשיתוף ולהורדה.",q1:"מה מצלמים?",q2:"מתי ואיפה?",q3:"עם מי אני מדבר?",q4:"משהו שכדאי שאדע?",q5:"זה הפריים שלכם",lDate2:"תאריך",dateP2:"למשל 12.3",lPlace2:"מקום",pPlace2:"עיר / מקום האירוע",lName2:"שם",lPhone2:"טלפון",lMsg2:"פרטים נוספים (לא חובה)",wzSend:"או בוואטסאפ",wzBack:"חזרה",wzNext:"המשך",wzDirect:"מעדיפים לדבר ישר?",mnTalk:"בואו נדבר",mtLab:"המיזם שלי",mtTxt:"אחרי האירוע, כל אורח מקבל בוואטסאפ גלריה פרטית עם התמונות שהוא מופיע בהן. סלפי אחד בהרשמה, ו־Matcha מוצאת אותו בכל תמונה.",mtGo:"לדף של Matcha",events:"אירועים",photos:"תמונות",full:"לגלריה המלאה",view:"לצפייה בגלריה",soon:"בקרוב",like:"רוצים צילום כזה?",likeT:"רוצים גלריה כזאת מהאירוע שלכם?",next:"האירוע הבא",back:"חזרה",share:"שיתוף",copied:"הקישור הועתק",fromEv:"מתוך",matcha:"הגלריות מוגשות ב־Matcha",waHi:"היי שיקו, ראיתי את האתר ואשמח לפרטים על צילום",waEv:"היי שיקו, ראיתי את הגלריה של {e} ואשמח לפרטים על צילום דומה"},
 en:{spFest:"Festival photographer",spSport:"Sports photographer",spModel:"Portrait photographer",spVideo:"Videographer",h1:"Real moments. Full energy.",heroLead:"Festivals and parties, sport, portraits and video. Moments that happen once, in photos that stay.",bookWa:"Book on WhatsApp",bookShort:"Book",seeWork:"View galleries",scroll:"Scroll",
  navAbout:"About",navBook:"Booking",
  c:{fest:"Festivals",sport:"Sport",model:"Portraits",video:"Video"},
@@ -1630,7 +1677,7 @@ en:{spFest:"Festival photographer",spSport:"Sports photographer",spModel:"Portra
  lName:"Name",lPhone:"Phone",lType:"What are we shooting?",lDate:"Date",dateP:"date",lPlace:"Location",lMsg:"More details",send:"Send on WhatsApp",
  types:["Party / festival","Sport","Portrait / book","Video"],typesS:["festival","sport","portrait","video"],m1:"Hi Shiko, my name is",m2:"and I'm looking for a photographer for a",m3:". The event is on",m4:"in",m5:"You can reach me at",pName:"your name",pPlace:"location",pPhone:"phone",errReq:"Add your name, phone and email so I can get back to you.",lMail2:"Email",kMail:"Email",wzForm:"Send the form",okT:"Got it, thank you!",okP:"Your details are in my inbox. I'll get back to you soon.",errSend:"Something went wrong. Try again or send on WhatsApp.",sending:"Sending...",hi:"Hi Shiko, I'd like details about a shoot",kName:"Name",kPhone:"Phone",kType:"Type",kDate:"Date",kPlace:"Location",kMsg:"Details",
  ftBig:"Got an event? Let's talk.",
- home:"Home",lxMeLab:"Shiko's eye",lxPlayLab:"Play with the photos",lxFi:"Paint with fire",lxBe:"The photo that dances",lxCo:"Colour wheel",lxAgain:"Again",lxPlayM:"Play the music",lxEvLab:"Your event poster",lxEvN:"Event name",lxEvD:"Date",lxEvK:"What are we shooting",lxOf:"Festival",lxOs:"Sport",lxOp:"Portrait",lxSend:"Send to Shiko",sndOn:"Sound",styLab:"A story from the field",styPl:"Hungary",styGo:"See the full gallery",howLab:"How it works",howT:"From one call to a finished gallery",how1:"A short call",how1p:"Tell me what you are planning, and I build a proposal around your event.",how2:"The shoot",how2p:"I arrive prepared, work quietly and catch the moments as they happen.",how3:"Your gallery",how3p:"An edited, polished gallery, ready to share and download.",q1:"What are we shooting?",q2:"When and where?",q3:"Who am I talking to?",q4:"Anything I should know?",q5:"This is your frame",lDate2:"Date",dateP2:"e.g. 12.3",lPlace2:"Place",pPlace2:"City / venue",lName2:"Name",lPhone2:"Phone",lMsg2:"More details (optional)",wzSend:"or on WhatsApp",wzBack:"Back",wzNext:"Next",wzDirect:"Rather talk directly?",mnTalk:"Let's talk",mtLab:"My venture",mtTxt:"After the event, every guest gets a private WhatsApp gallery with the photos they appear in. One selfie at sign-up, and Matcha finds them in every photo.",mtGo:"Visit Matcha",events:"events",photos:"photos",full:"Full gallery",view:"View gallery",soon:"Coming soon",like:"Want a shoot like this?",likeT:"Want a gallery like this from your event?",next:"Next event",back:"Back",share:"Share",copied:"Link copied",fromEv:"From",matcha:"Galleries served by Matcha",waHi:"Hi Shiko, I saw your site and I'd like details about a shoot",waEv:"Hi Shiko, I saw the {e} gallery and I'd like details about a similar shoot"}
+ home:"Home",lxMeLab:"Shiko's eye",lxPlayLab:"Play with the photos",lxFi:"Paint with fire",lxBe:"The photo that dances",lxCo:"Colour wheel",lxAgain:"Again",lxPlayM:"Play the music",lxEvLab:"Your event poster",lxEvN:"Event name",lxEvD:"Date",lxEvK:"What are we shooting",lxOf:"Festival",lxOs:"Sport",lxOp:"Portrait",lxSend:"Send to Shiko",sndOn:"Sound",styLab:"A story from the field",styPl:"Hungary",styGo:"See the full gallery",styNx:"Next story",howLab:"How it works",howT:"From one call to a finished gallery",how1:"A short call",how1p:"Tell me what you are planning, and I build a proposal around your event.",how2:"The shoot",how2p:"I arrive prepared, work quietly and catch the moments as they happen.",how3:"Your gallery",how3p:"An edited, polished gallery, ready to share and download.",q1:"What are we shooting?",q2:"When and where?",q3:"Who am I talking to?",q4:"Anything I should know?",q5:"This is your frame",lDate2:"Date",dateP2:"e.g. 12.3",lPlace2:"Place",pPlace2:"City / venue",lName2:"Name",lPhone2:"Phone",lMsg2:"More details (optional)",wzSend:"or on WhatsApp",wzBack:"Back",wzNext:"Next",wzDirect:"Rather talk directly?",mnTalk:"Let's talk",mtLab:"My venture",mtTxt:"After the event, every guest gets a private WhatsApp gallery with the photos they appear in. One selfie at sign-up, and Matcha finds them in every photo.",mtGo:"Visit Matcha",events:"events",photos:"photos",full:"Full gallery",view:"View gallery",soon:"Coming soon",like:"Want a shoot like this?",likeT:"Want a gallery like this from your event?",next:"Next event",back:"Back",share:"Share",copied:"Link copied",fromEv:"From",matcha:"Galleries served by Matcha",waHi:"Hi Shiko, I saw your site and I'd like details about a shoot",waEv:"Hi Shiko, I saw the {e} gallery and I'd like details about a similar shoot"}
 };
 
 var L="he";
@@ -1749,6 +1796,8 @@ var HG=(function(){
 })();
 var slides=$$(".slide"), si=0, stimer=0;
 var portrait=matchMedia("(max-aspect-ratio: 1/1)");
+/* phone (portrait screen): the two wide film clips stay on computer only, the phone opening is upright photos */
+if(portrait.matches){ slides.forEach(function(s){ if(s.dataset.v) s.remove(); }); slides=slides.filter(function(s){ return !s.dataset.v; }); }
 function fillSlide(s){ if(s.firstChild) return; if(s.dataset.v){ var v=document.createElement("video"); v.muted=true; v.defaultMuted=true; v.setAttribute("muted",""); v.playsInline=true; v.setAttribute("playsinline",""); v.loop=true; v.preload="auto"; v.poster=s.dataset.po; v.src=s.dataset.v; s.appendChild(v); return; } if(!s.dataset.d) return; var im=new Image(); im.alt=""; im.decoding="async"; im.src=portrait.matches?s.dataset.m:s.dataset.d; s.appendChild(im); }
 function buildDots(){
   var d=$("#dots"); d.innerHTML="";
@@ -1782,7 +1831,7 @@ var SND=(function(){
   function vol(t,v,dur){ var now=ctx?ctx.currentTime:0; if(t.g){ t.g.gain.cancelScheduledValues(now); t.g.gain.setValueAtTime(t.g.gain.value,now); t.g.gain.linearRampToValueAtTime(v,now+dur); }
     else { var s0=t.a.volume, t0=performance.now(); (function st(n){ var p=Math.min(1,(n-t0)/(dur*1000)); t.a.volume=s0+(v-s0)*p; if(p<1) requestAnimationFrame(st); })(t0); } }
   function want(){ var r=(typeof curRoute==="string"&&curRoute)?curRoute.split("/")[0]:"";
-    if(r) return r==="video"?"village":r; if(hov) return hov; var st=document.getElementById("story"); if(st){ var b=st.getBoundingClientRect(); if(b.top<innerHeight*.5&&b.bottom>innerHeight*.5) return "fest"; } return "village"; }
+    if(r) return r==="video"?"village":r; if(hov) return hov; var st=document.getElementById("story"); if(st){ var b=st.getBoundingClientRect(); if(b.top<innerHeight*.5&&b.bottom>innerHeight*.5) return window.__styK||"fest"; } return "village"; }
   function sync(){ if(!on) return; var k=want(); if(k===cur) return; var old=T[cur]; cur=k; var t=trk(k);
     if(old){ vol(old,0,1.4); clearTimeout(old.ps); old.ps=setTimeout(function(){ if(cur!==k||old!==T[cur]) old.a.pause(); },1600); }
     clearTimeout(t.ps); var p=t.a.play(); if(p&&p.catch) p.catch(function(){}); vol(t,.55,1.6); }
@@ -1967,25 +2016,86 @@ let lw=innerWidth; addEventListener('resize',function(){ if(innerWidth===lw) ret
   var st=0, sq=function(){ if(st) return; st=setTimeout(function(){ st=0; window.fwScan(); },450); };
   addEventListener("scroll",sq,{passive:true}); document.addEventListener("scroll",sq,{passive:true,capture:true}); addEventListener("hashchange",function(){ setTimeout(window.fwScan,700); });
 })();
-/* ---------- scroll story ---------- */
+
+/* phone opening: tap left = next photo, tap right = previous, tap the middle = that photo's event gallery */
+(function(){ var hero=$(".hero"); if(!hero) return;
+  function evOfPhoto(id){ for(var i=0;i<EV.length;i++){ if(EV[i].p&&EV[i].p.indexOf(id)>=0) return EV[i]; } return null; }
+  hero.addEventListener("click",function(e){ if(!portrait.matches||e.target.closest("a,button,.hcopy .btn")) return;
+    var r=hero.getBoundingClientRect(), x=(e.clientX-r.left)/r.width;
+    if(x<.3){ show(si+1); } else if(x>.7){ show(si-1); }
+    else { var s=slides[si], ev=evOfPhoto(portrait.matches?s.dataset.pm:s.dataset.pd); if(ev) location.hash="#/"+ev.c+"/"+ev.id; } });
+})();
+/* ---------- event stories: one per field. computer = scroll curtains, phone = tap-through story card ---------- */
 (function(){
   var sec=$("#story"); if(!sec) return; var RMs=matchMedia("(prefers-reduced-motion: reduce)").matches, mob=matchMedia("(max-width:800px)");
-  var L=[].slice.call(sec.querySelectorAll(".sty-l")), F=[].slice.call(sec.querySelectorAll(".sty-f")), tr=sec.querySelector(".sty-tr"), pr=sec.querySelector(".sty-pr");
-  var loaded=0; function load(all){ var n=all?99:(mob.matches?2:1); if(loaded>=n) return; loaded=n; [].slice.call(mob.matches?sec.querySelectorAll(".sty-f i"):sec.querySelectorAll(".sty-l"),0,n).forEach(function(el){ var u=el.dataset.src, tgt=el.tagName==="I"?el:el.querySelector("i"); if(!tgt.style.backgroundImage) tgt.style.backgroundImage="url("+u+")"; }); }
-  mob.addEventListener&&mob.addEventListener("change",function(){ loaded=0; load(vis); upd(); });
-  var vis=false, raf=0; function cl(x){ return x<0?0:x>1?1:x; }
-  function upd(){ raf=0; var r=sec.getBoundingClientRect(), vh=innerHeight, P=cl(-r.top/(r.height-vh)); pr.style.setProperty("--p",P.toFixed(4));
-    sec.classList.toggle("past",P>.06); sec.classList.toggle("end",P>.9); if(RMs) return;
-    if(!mob.matches){ var n=L.length, x=P*(n-1)*1.08;
-      L.forEach(function(l,i){ var rv=i?cl(x-(i-1)):1, nx=i<n-1?cl(x-i):0, e=rv*rv*(3-2*rv);
-        if(i) l.style.clipPath="inset("+((1-e)*100).toFixed(2)+"% 0 0 0)";
-        l.style.transform="scale("+(1-nx*.07).toFixed(4)+")"; l.style.filter=nx>0?"brightness("+(1-nx*.55).toFixed(3)+")":"";
-        l.firstChild.style.transform="scale("+(1.16-.16*e).toFixed(4)+") translateY("+((1-e)*-4).toFixed(2)+"%)"; });
-    } else { var vh2=innerHeight; F.forEach(function(f){ var b=f.getBoundingClientRect(); if(b.bottom<-50||b.top>vh2+50) return; var c=(b.top+b.height/2-vh2/2)/vh2; f.firstChild.style.transform="translate3d(0,"+(c*-7).toFixed(2)+"%,0)"; }); } }
+  var P_="media/story/";
+  var G=[["פסטיבלים","Festivals"],["ספורט","Sport"],["פורטרטים","Portraits"]];
+  /* STORY PICKS: his choice 31.12, in his order. Regenerate with tools/make-story.py <key> <ids...> */
+  var STY=[
+    {g:0,k:"fest",r:"#/fest/ozora",n:"Ozora",pl:["הונגריה","Hungary"],d:[["oz-d1"],["oz-d2",1],["oz-d3"],["oz-d4"],["oz-d5"]],m:[["oz-m1",1],["oz-m2"],["oz-m3",1],["oz-m4",1],["oz-m5",1]]},
+    {g:0,k:"fest",r:"#/fest/freeearth",n:"FreeEarth",pl:["",""],d:[["fe-d1",1],["fe-d2",1],["fe-d3",1],["fe-d4",1],["fe-d5",1]],m:[["fe-m1"],["fe-m2"],["fe-m3"],["fe-m4"],["fe-m5"]]},
+    {g:1,k:"sport",r:"#/sport/matchday",n:"מכבי תל אביב",pl:["בלומפילד, תל אביב","Bloomfield, Tel Aviv"],d:[["mc-d1",1],["mc-d2",1],["mc-d3"],["mc-d4"],["mc-d5"]],m:[["mc-m1"],["mc-m2"],["mc-m3",1],["mc-m4",1],["mc-m5",1]]},
+    {g:1,k:"sport",r:"#/sport/miluim2",n:"ליגת המילואימניקים - כדורסל",pl:["",""],d:[["ml-d1"],["ml-d2"],["ml-d3"],["ml-d4"],["ml-d5"]],m:[["ml-m1",1],["ml-m2",1],["ml-m3",1],["ml-m4",1],["ml-m5",1]]},
+    {g:2,k:"model",r:"#/model/shira",n:"Shira",pl:["",""],d:[["sh-d1"],["sh-d2",1],["sh-d3"],["sh-d4"],["sh-d5",1]],m:[["sh-m1",1],["sh-m2"],["sh-m3",1],["sh-m4",1],["sh-m5"]]},
+    {g:2,k:"model",r:"#/model/yuval",n:"Yuval Portraits",pl:["",""],d:[["yv-d1"],["yv-d2",1],["yv-d3"],["yv-d4",1],["yv-d5",1]],m:[["yv-m1",1],["yv-m2"],["yv-m3",1],["yv-m4"],["yv-m5"]]}
+  ];
+  var tabs=sec.querySelector(".sty-tabs"), ls=sec.querySelector(".sty-ls"), card=sec.querySelector(".sty-card"), bars=sec.querySelector(".sty-bars"), fr=sec.querySelector(".sty-fr"),
+      cap=sec.querySelector(".sty-cap"), go=sec.querySelector(".sty-go"), go2=sec.querySelector(".sty-go2"), nx=sec.querySelector(".sty-nx"), pr=sec.querySelector(".sty-pr");
+  var cur=0, L=[], FR=[], vis=false, near=false, raf=0, idx=0, el=0, last=0, run=false, hold=false, DUR=5200;
+  function en(){ return document.documentElement.lang==="en"; }
+  function cl(x){ return x<0?0:x>1?1:x; }
+  function u(f){ return "url("+P_+f+".webp)"; }
+  function btn(txt,on,f,cls){ var b=document.createElement("button"); b.type="button"; b.setAttribute("role","tab"); b.setAttribute("aria-selected",on?"true":"false"); if(cls) b.className=cls; b.textContent=txt; b.addEventListener("click",f); return b; }
+  function tabsDraw(){ tabs.innerHTML=""; var g=STY[cur].g, row=document.createElement("div"), sub=document.createElement("div"); row.className="sty-g"; sub.className="sty-sub";
+    G.forEach(function(t,gi){ row.appendChild(btn(t[en()?1:0],gi===g,function(){ if(gi!==STY[cur].g) pick(STY.findIndex(function(x){ return x.g===gi; }),true); })); });
+    STY.forEach(function(st,i){ if(st.g===g) sub.appendChild(btn(st.n,i===cur,function(){ pick(i,true); })); });
+    tabs.appendChild(row); tabs.appendChild(sub); }
+  function capDraw(){ var st=STY[cur]; cap.querySelector("h2").textContent=st.n; cap.querySelector("p").textContent=st.pl[en()?1:0]; go.setAttribute("href",st.r); go2.setAttribute("href",st.r); sec.setAttribute("aria-label",st.n); window.__styK=st.k; }
+  function paint(x){ if(x.dataset.f&&!x.dataset.ok){ x.dataset.ok=1; [].forEach.call(x.querySelectorAll("i,b"),function(e){ e.style.backgroundImage=u(x.dataset.f); }); } }
+  function build(){ var st=STY[cur];
+    ls.innerHTML=""; L=st.d.map(function(f){ var l=document.createElement("div"); l.className="sty-l"+(f[1]?" vt":""); l.dataset.f=f[0]; l.innerHTML=(f[1]?"<b></b>":"")+"<i></i>"; ls.appendChild(l); return l; });
+    fr.innerHTML=""; bars.innerHTML=""; FR=st.m.map(function(f){ var d=document.createElement("div"); d.className="sfr"+(f[1]?" wd":""); d.dataset.f=f[0]; d.innerHTML=(f[1]?"<b></b>":"")+"<i></i>"; fr.appendChild(d); var s=document.createElement("span"); s.appendChild(document.createElement("b")); bars.appendChild(s); return d; });
+    card.classList.remove("end"); idx=0; el=0; load(); show(0); upd(); }
+  function load(){ if(!near) return; if(mob.matches){ FR.slice(0,Math.min(FR.length,idx+2)).forEach(paint); } else L.forEach(paint); }
+  function pick(i,user){ if(i===cur&&user) return; cur=i; tabsDraw(); capDraw(); build();
+    if(user&&!mob.matches){ var r=sec.getBoundingClientRect(); if(r.top<-10) scrollTo(0,scrollY+r.top); }
+    if(window.SND&&SND.sync) SND.sync(); }
+  /* ---- phone story card ---- */
+  function show(n){ idx=n; el=0; FR.forEach(function(f,k){ f.classList.toggle("on",k===n); f.classList.toggle("was",k<n); });
+    [].forEach.call(bars.children,function(s,k){ s.className=k<n?"done":k===n?"now":""; s.firstChild.style.transform=k<n?"scaleX(1)":"scaleX(0)"; });
+    if(FR[n]) paint(FR[n]); if(FR[n+1]) paint(FR[n+1]); }
+  function next(){ if(idx<FR.length-1) show(idx+1); else { card.classList.add("end"); [].forEach.call(bars.children,function(s){ s.className="done"; s.firstChild.style.transform="scaleX(1)"; }); } }
+  function prev(){ if(card.classList.contains("end")){ card.classList.remove("end"); show(FR.length-1); return; } if(idx>0) show(idx-1); else show(0); }
+  function tick(t){ if(!run) return; var dt=last?Math.min(100,t-last):0; last=t;
+    if(!hold&&!document.hidden&&!card.classList.contains("end")&&!RMs){ el+=dt; var b=bars.children[idx]; if(b) b.firstChild.style.transform="scaleX("+cl(el/DUR).toFixed(4)+")"; if(el>=DUR) next(); }
+    requestAnimationFrame(tick); }
+  function play(v){ if(v===run) return; run=v; last=0; if(v) requestAnimationFrame(tick); }
+  var downT=0, downX=0, moved=false;
+  card.addEventListener("pointerdown",function(e){ if(e.target.closest("a,button")) return; downT=performance.now(); downX=e.clientX; moved=false; hold=true; card.classList.add("hold"); });
+  function up(){ hold=false; card.classList.remove("hold"); }
+  card.addEventListener("pointercancel",function(){ moved=true; up(); }); card.addEventListener("pointerleave",up);
+  card.addEventListener("pointerup",function(e){ if(e.target.closest("a,button")){ up(); return; } var long=performance.now()-downT>320; up(); if(moved||long) return;
+    var r=card.getBoundingClientRect(), x=(e.clientX-r.left)/r.width, fwd=en()?x>.7:x<.3, back=en()?x<.3:x>.7; if(back) prev(); else if(fwd) next(); else location.hash=STY[cur].r; });
+  nx.addEventListener("click",function(){ pick((cur+1)%STY.length,true); show(0); });
+  /* ---- computer scroll curtains ---- */
+  function upd(){ raf=0; var r=sec.getBoundingClientRect(), vh=innerHeight;
+    if(mob.matches){ pr.style.setProperty("--p","0"); return; }
+    var P=cl(-r.top/(r.height-vh)); pr.style.setProperty("--p",P.toFixed(4)); sec.classList.toggle("past",P>.06); sec.classList.toggle("end",P>.9); if(RMs) return;
+    var n=L.length, x=P*(n-1)*1.08;
+    L.forEach(function(l,i){ var rv=i?cl(x-(i-1)):1, nx2=i<n-1?cl(x-i):0, e=rv*rv*(3-2*rv);
+      if(i) l.style.clipPath="inset("+((1-e)*100).toFixed(2)+"% 0 0 0)";
+      l.style.transform="scale("+(1-nx2*.07).toFixed(4)+")"; l.style.filter=nx2>0?"brightness("+(1-nx2*.55).toFixed(3)+")":"";
+      l.lastChild.style.transform="scale("+(1.16-.16*e).toFixed(4)+") translateY("+((1-e)*-4).toFixed(2)+"%)"; }); }
   function q(){ if(!raf&&vis) raf=requestAnimationFrame(upd); }
-  if("IntersectionObserver" in window){ new IntersectionObserver(function(es){ if(es[0].isIntersecting) load(false); },{rootMargin:"90% 0px"}).observe(sec);
-    new IntersectionObserver(function(es){ vis=es[0].isIntersecting; if(vis){ load(true); q(); } }).observe(sec); } else { load(true); vis=true; }
-  addEventListener("scroll",q,{passive:true}); addEventListener("resize",q); upd();
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(function(es){ if(es[0].isIntersecting){ near=true; load(); } },{rootMargin:"90% 0px"}).observe(sec);
+    new IntersectionObserver(function(es){ vis=es[0].isIntersecting; if(vis){ near=true; load(); q(); } }).observe(sec);
+    new IntersectionObserver(function(es){ play(es[0].isIntersecting&&mob.matches); },{threshold:.55}).observe(card);
+  } else { near=true; vis=true; }
+  mob.addEventListener&&mob.addEventListener("change",function(){ [].forEach.call(sec.querySelectorAll("[data-ok]"),function(x){}); load(); upd(); });
+  new MutationObserver(function(){ tabsDraw(); capDraw(); }).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+  addEventListener("scroll",q,{passive:true}); addEventListener("resize",q);
+  tabsDraw(); capDraw(); build();
 })();
 /* ---------- home sections ---------- */
 function buildStats(){
