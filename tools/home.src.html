@@ -2030,14 +2030,14 @@ let lw=innerWidth; addEventListener('resize',function(){ if(innerWidth===lw) ret
   var sec=$("#story"); if(!sec) return; var RMs=matchMedia("(prefers-reduced-motion: reduce)").matches, mob=matchMedia("(max-width:800px)");
   var P_="media/story/";
   var G=[["פסטיבלים","Festivals"],["ספורט","Sport"],["פורטרטים","Portraits"]];
-  /* STORY PICKS (temporary until he chooses 5 each): regenerate with tools/make-story.py <key> <ids...> */
+  /* STORY PICKS: his choice 31.12, in his order. Regenerate with tools/make-story.py <key> <ids...> */
   var STY=[
-    {g:0,k:"fest",r:"#/fest/ozora",n:"Ozora",pl:["הונגריה","Hungary"],d:[["oz-d1",1],["oz-d2"],["oz-d3"],["oz-d4",1],["oz-d5"]],m:[["oz-m1"],["oz-m2",1],["oz-m3",1],["oz-m4"],["oz-m5",1]]},
+    {g:0,k:"fest",r:"#/fest/ozora",n:"Ozora",pl:["הונגריה","Hungary"],d:[["oz-d1"],["oz-d2",1],["oz-d3"],["oz-d4"],["oz-d5"]],m:[["oz-m1",1],["oz-m2"],["oz-m3",1],["oz-m4",1],["oz-m5",1]]},
     {g:0,k:"fest",r:"#/fest/freeearth",n:"FreeEarth",pl:["",""],d:[["fe-d1",1],["fe-d2",1],["fe-d3",1],["fe-d4",1],["fe-d5",1]],m:[["fe-m1"],["fe-m2"],["fe-m3"],["fe-m4"],["fe-m5"]]},
-    {g:1,k:"sport",r:"#/sport/matchday",n:"מכבי תל אביב",pl:["בלומפילד, תל אביב","Bloomfield, Tel Aviv"],d:[["mc-d1"],["mc-d2",1],["mc-d3"],["mc-d4",1],["mc-d5"]],m:[["mc-m1",1],["mc-m2"],["mc-m3",1],["mc-m4"],["mc-m5",1]]},
+    {g:1,k:"sport",r:"#/sport/matchday",n:"מכבי תל אביב",pl:["בלומפילד, תל אביב","Bloomfield, Tel Aviv"],d:[["mc-d1",1],["mc-d2",1],["mc-d3"],["mc-d4"],["mc-d5"]],m:[["mc-m1"],["mc-m2"],["mc-m3",1],["mc-m4",1],["mc-m5",1]]},
     {g:1,k:"sport",r:"#/sport/miluim2",n:"ליגת המילואימניקים - כדורסל",pl:["",""],d:[["ml-d1"],["ml-d2"],["ml-d3"],["ml-d4"],["ml-d5"]],m:[["ml-m1",1],["ml-m2",1],["ml-m3",1],["ml-m4",1],["ml-m5",1]]},
-    {g:2,k:"model",r:"#/model/shira",n:"Shira",pl:["",""],d:[["sh-d1",1],["sh-d2",1],["sh-d3",1],["sh-d4",1],["sh-d5",1]],m:[["sh-m1"],["sh-m2"],["sh-m3"],["sh-m4"],["sh-m5"]]},
-    {g:2,k:"model",r:"#/model/yuval",n:"Yuval Portraits",pl:["",""],d:[["yv-d1",1],["yv-d2",1],["yv-d3",1],["yv-d4",1],["yv-d5"]],m:[["yv-m1"],["yv-m2"],["yv-m3"],["yv-m4"],["yv-m5",1]]}
+    {g:2,k:"model",r:"#/model/shira",n:"Shira",pl:["",""],d:[["sh-d1"],["sh-d2",1],["sh-d3"],["sh-d4"],["sh-d5",1]],m:[["sh-m1",1],["sh-m2"],["sh-m3",1],["sh-m4",1],["sh-m5"]]},
+    {g:2,k:"model",r:"#/model/yuval",n:"Yuval Portraits",pl:["",""],d:[["yv-d1"],["yv-d2",1],["yv-d3"],["yv-d4",1],["yv-d5",1]],m:[["yv-m1",1],["yv-m2"],["yv-m3",1],["yv-m4"],["yv-m5"]]}
   ];
   var tabs=sec.querySelector(".sty-tabs"), ls=sec.querySelector(".sty-ls"), card=sec.querySelector(".sty-card"), bars=sec.querySelector(".sty-bars"), fr=sec.querySelector(".sty-fr"),
       cap=sec.querySelector(".sty-cap"), go=sec.querySelector(".sty-go"), go2=sec.querySelector(".sty-go2"), nx=sec.querySelector(".sty-nx"), pr=sec.querySelector(".sty-pr");
